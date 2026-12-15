@@ -1,0 +1,46 @@
+# Provider-Vorlage: Telekom privat (IP-Anschluss, z. B. MagentaZuhause). Interne ID „telekom“ bleibt.
+#
+# STATUS: im Alltag getestet (privater Telekom-IP-Anschluss, mehrere Rufnummern).
+
+id: telekom
+order: 10
+status: getestet
+name: Telekom privat (IP-Anschluss)
+description: Festnetz-Rufnummern eines Telekom-Anschlusses, jede Rufnummer meldet sich einzeln an.
+hint: Das Passwort ist das „Persönliche Kennwort“ bzw. Telefonie-Passwort aus dem Telekom-Kundencenter.
+
+# Was die Oberfläche beim Anlegen fragt
+ask:
+  - key: numbers
+    label: Rufnummern
+    help: Alle Rufnummern deines Anschlusses, mit Vorwahl.
+  - key: auth_password
+    label: Passwort
+    secret: true
+
+sip:
+  server: tel.t-online.de
+  outbound_proxy: null
+  transport: tcp
+  register_per_number: true      # jede Rufnummer eigene Leitung/Registrierung
+  registration_expiration: 480
+  qualify_frequency: 60
+  retry_interval: 60
+  forbidden_retry_interval: 300
+  fatal_retry_interval: 300
+  username_format: e164          # username und contact_user: +49...
+  contact_user_format: e164      # eingehende DID kommt als +49... an
+  from_user_format: national     # 0414...
+  from_domain: tel.t-online.de
+  auth_username: anonymous@t-online.de   # so in FreePBX eingetragen
+  codecs: [g722, alaw, ulaw]
+  dtmf_mode: auto
+  rewrite_contact: true
+  rtp_symmetric: true
+  force_rport: true
+  direct_media: false
+
+known_issues:
+  - Die Telekom verteilt Anmeldungen per DNS auf wechselnde Server. Geht ein ausgehender
+    Anruf an einen anderen Server als die Anmeldung, kommt "403 Forbidden".
+    In Etappe 1 nachstellen und eine Lösung in diese Vorlage aufnehmen.

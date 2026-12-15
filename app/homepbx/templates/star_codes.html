@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Sterncodes & Umleitung") }}{% endblock %}
+{% block content %}
+<h1>{{ _("Sterncodes & Umleitung") }}</h1>
+<p class="muted">{{ _("Diese Codes wählst du am Telefon wie eine normale Nummer. „Nicht stören“ und Umleitung wirken sofort und gelten nur für das Telefon, an dem du sie wählst.") }}</p>
+
+<h2>{{ _("Status je Telefon") }}</h2>
+{% if ami_error %}<p class="warn">{{ _("Asterisk nicht erreichbar:") }} {{ ami_error }}</p>{% endif %}
+<table class="list">
+  <tr><th>{{ _("Telefon") }}</th><th>{{ _("Nicht stören") }}</th><th>{{ _("Umleitung") }}</th></tr>
+  {% for e in extensions %}
+  <tr>
+    <td class="title">{{ e.internal_number }} {{ e.name }}</td>
+    <td data-label="{{ _('Nicht stören') }}">
+      <form method="post" action="/sterncodes/{{ e.id }}/nicht-stoeren" class="inline">
+        {% if e.dnd %}<span class="badge bad">{{ _("an") }}</span> <input type="hidden" name="on" value="0"><button type="submit">{{ _("Ausschalten") }}</button>
+        {% else %}<span class="muted">{{ _("aus") }}</span> <input type="hidden" name="on" value="1"><button type="submit">{{ _("Einschalten") }}</button>{% endif %}
+      </form>
+    </td>
+    <td data-label="{{ _('Umleitung') }}" class="m-stack">
+      {% if e.cf %}
+      <form method="post" action="/sterncodes/{{ e.id }}/umleitung" class="inline">
+        <span class="badge warn">→ {{ e.cf }}</span> <input type="hidden" name="off" value="1"><button type="submit">{{ _("Ausschalten") }}</button>
+      </form>
+      {% else %}
+      <form method="post" action="/sterncodes/{{ e.id }}/umleitung" class="inline input-row">
+        <input name="target" placeholder="{{ _('Nummer, z. B. 0170… oder 101') }}" size="18" inputmode="tel"> <button type="submit">{{ _("Umleiten") }}</button>
+      </form>
+      {% endif %}
+    </td>
+  </tr>
+  {% else %}
+  <tr><td class="empty" colspan="3">{{ _("Noch kein Telefon.") }}</td></tr>
+  {% endfor %}
+</table>
+
+<h2>{{ _("Alle Sterncodes") }}</h2>
+{% for group, items in codes %}
+<h3>{{ group }}</h3>
+<table class="list">
+  <tr><th>{{ _("Code") }}</th><th>{{ _("Was passiert") }}</th><th>{{ _("Hinweis") }}</th></tr>
+  {% for code, what, hint in items %}
+  <tr><td class="title"><code>{{ code }}</code></td><td data-label="{{ _('Was passiert') }}" class="m-stack">{{ what }}</td><td data-label="{{ _('Hinweis') }}" class="muted m-stack">{{ hint }}</td></tr>
+  {% endfor %}
+</table>
+{% endfor %}
+<p class="muted">{{ _("Umgeleitete Anrufe nach extern gehen über die Rufnummer raus, mit der das Telefon sonst anruft. Gruppen lassen Telefone mit „Nicht stören“ aus. Eine Umleitung nach extern kostet wie ein normaler Anruf.") }}</p>
+{% endblock %}

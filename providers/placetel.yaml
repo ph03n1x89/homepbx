@@ -1,0 +1,20 @@
+# Provider-Vorlage: Placetel (SIP-Trunk / Nebenstelle)
+# STATUS: UNGETESTET. Server nach gängigen Anleitungen; bitte mit dem Placetel-Portal abgleichen.
+id: placetel
+order: 80
+status: ungetestet
+name: Placetel
+description: Placetel-Trunk oder -Nebenstelle. Anmeldung mit dem SIP-Benutzernamen aus dem Portal.
+hint: SIP-Benutzername, Server und Passwort stehen im Placetel-Portal bei der Nebenstelle bzw. beim Trunk unter „Zugangsdaten“.
+ask:
+  - {key: numbers, label: Rufnummern}
+  - {key: server, label: Server}
+  - {key: auth_username, label: SIP-Benutzername}
+  - {key: auth_password, label: SIP-Passwort, secret: true}
+sip:
+  server: fpbx.de
+  transport: udp
+  register_per_number: false
+  from_domain: fpbx.de
+  codecs: [g722, alaw, ulaw]
+  dtmf_mode: rfc4733

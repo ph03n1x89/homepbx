@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "_macros.html" import target_select %}
+{% block title %}{{ plan.name if plan else _('Neuer Zeitplan') }}{% endblock %}
+{% block content %}
+<h1>{{ plan.name if plan else _('Neuer Zeitplan') }}</h1>
+<form method="post" action="{{ '/zeitplaene/%d' % plan.id if plan else '/zeitplaene/neu' }}" class="card wide">
+  <label>{{ _("Name") }} <input name="name" value="{{ plan.name if plan else '' }}" required placeholder="{{ _('z. B. Bürozeiten') }}"></label>
+  <fieldset><legend>{{ _("Zeiten, die als „in der Zeit“ gelten") }}</legend>
+    <table class="list">
+      <tr><th>{{ _("Tage") }}</th><th>{{ _("von") }}</th><th>{{ _("bis") }}</th></tr>
+      {% for r in rules %}
+      {% set i = loop.index0 %}
+      {% set days = r.days.split('&') %}
+      <tr>
+        <td data-label="{{ _('Tage') }}">{% for d, label in day_labels.items() %}<label class="check day"><input type="checkbox" name="days_{{ i }}" value="{{ d }}" {{ 'checked' if d in days }}> {{ label }}</label>{% endfor %}</td>
+        <td data-label="{{ _('von') }}"><input type="time" name="start_{{ i }}" value="{{ r.start }}" aria-label="{{ _('von, Zeile %(n)s', n=loop.index) }}"></td>
+        <td data-label="{{ _('bis') }}"><input type="time" name="end_{{ i }}" value="{{ r.end }}" aria-label="{{ _('bis, Zeile %(n)s', n=loop.index) }}"></td>
+      </tr>
+      {% endfor %}
+    </table>
+    <p class="hint">{{ _("Leere Zeilen werden ignoriert. Für mehr Zeilen einfach speichern, dann erscheinen neue.") }}</p>
+  </fieldset>
+  <label>{{ _("In der Zeit geht der Anruf an") }} {{ target_select('open_target', targets, plan.open_type if plan else 'hangup', plan.open_id if plan else None) }}</label>
+  <label>{{ _("Außerhalb geht der Anruf an") }} {{ target_select('closed_target', targets, plan.closed_type if plan else 'hangup', plan.closed_id if plan else None) }}</label>
+  <label>{{ _("Schalter") }}
+    <select name="mode">
+      <option value="auto" {{ 'selected' if not plan or plan.mode == 'auto' }}>{{ _("nach Zeitplan") }}</option>
+      <option value="open" {{ 'selected' if plan and plan.mode == 'open' }}>{{ _("immer „in der Zeit“") }}</option>
+      <option value="closed" {{ 'selected' if plan and plan.mode == 'closed' }}>{{ _("immer „außerhalb“") }}</option>
+    </select>
+  </label>
+  <div class="actions"><button class="primary">{{ _("Speichern") }}</button><a class="button" href="/zeitplaene">{{ _("Abbrechen") }}</a></div>
+</form>
+{% if plan %}<form method="post" action="/zeitplaene/{{ plan.id }}/loeschen" class="danger-zone"><button class="danger">{{ _("Zeitplan löschen") }}</button></form>{% endif %}
+{% endblock %}

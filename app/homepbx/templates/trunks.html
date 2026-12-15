@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status %}
+{% block title %}{{ _("Leitungen") }}{% endblock %}
+{% block content %}
+<h1>{{ _("Leitungen & Nummern") }}</h1>
+<p class="muted">{{ _("Eine Leitung ist dein Konto bei einem Telefonanbieter, mit einer oder mehreren Rufnummern.") }}</p>
+<div class="toolbar">
+  <a class="button primary" href="/leitungen/neu">{{ _("+ Leitung hinzufügen") }}</a>
+</div>
+{% if ami_error %}<p class="warn">{{ _("Asterisk ist gerade nicht erreichbar. Ob die Rufnummern angemeldet sind, lässt sich deshalb nicht anzeigen.") }}</p>{% endif %}
+{% for t in trunks %}
+<section class="trunk" aria-labelledby="trunk-{{ t.id }}">
+  <div class="trunk-head">
+    <div class="trunk-title">
+      <h2 id="trunk-{{ t.id }}">{{ t.name }}</h2>
+      <p class="trunk-meta">
+        <span>{{ t.provider_name }}</span>
+        {% if t.server %}<span>{% if t.transport %}{{ _("Server %(server)s über %(transport)s", server=('<code>%s</code>' | format(t.server | e)) | safe, transport=t.transport) }}{% else %}{{ _("Server %(server)s", server=('<code>%s</code>' | format(t.server | e)) | safe) }}{% endif %}</span>{% endif %}
+        {% if t.auth_username %}<span>{{ _("Benutzer") }} <code>{{ t.auth_username }}</code></span>{% endif %}
+      </p>
+    </div>
+    <div class="actions">
+      {% if not t.enabled %}<span class="badge">{{ _("Leitung aus") }}</span>
+      {% elif t.active %}<span class="badge {{ 'ok' if t.registered == t.active else 'bad' }}">{{ _("%(n)s von %(total)s angemeldet", n=t.registered, total=t.active) }}</span>{% endif %}
+      <a class="button small" href="/leitungen/{{ t.id }}">{{ _("Bearbeiten") }}</a>
+    </div>
+  </div>
+  {% if t.numbers %}
+  <table class="list trunk-numbers">
+    <tr><th>{{ _("Rufnummer") }}</th><th>{{ _("Status") }}</th><th>{{ _("Bei Anruf") }}</th><th>{{ _("Rufen damit nach außen an") }}</th></tr>
+    {% for n in t.numbers %}
+    <tr>
+      <td class="title"><span class="tn-number">{{ n.e164 | pretty }}</span>{% if n.label %}<span class="tn-label">{{ n.label }}</span>{% endif %}</td>
+      <td data-label="{{ _('Status') }}">{{ status(n.status) }}</td>
+      <td data-label="{{ _('Bei Anruf') }}">{% if not n.enabled %}<span class="muted">–</span>
+        {% elif n.target %}{% if n.target.href %}<a class="tn-target" href="{{ n.target.href }}">{% else %}<span class="tn-target">{% endif %}{% if n.target.kind %}<span class="muted">{{ _(n.target.kind) }}</span> {% endif %}{{ n.target.title }}{% if n.target.href %}</a>{% else %}</span>{% endif %}{% endif %}</td>
+      <td data-label="{{ _('Rufen damit an') }}">{% if n.phones %}<span class="tn-phones">{% for e in n.phones %}<a href="/telefone/{{ e.id }}">{{ e.internal_number }} {{ e.name }}</a>{% endfor %}</span>{% else %}<span class="muted">–</span>{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p class="muted trunk-empty">{{ _("Noch keine Rufnummer.") }} <a href="/leitungen/{{ t.id }}">{{ _("Rufnummer hinzufügen") }}</a></p>
+  {% endif %}
+</section>
+{% else %}
+<p class="card empty">{{ _("Noch keine Leitung angelegt.") }}</p>
+{% endfor %}
+<p class="muted">{{ _('Wohin ein Anruf geht, stellst du unter <a href="/eingehend">Eingehende Anrufe</a> ein, mit welcher Nummer ein Telefon anruft, unter <a href="/telefone">Telefone</a>.') }}</p>
+{% endblock %}

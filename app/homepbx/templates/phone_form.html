@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% from "_macros.html" import number_select, target_select %}
+{% block title %}{{ ext.name if ext else _('Neues Telefon') }}{% endblock %}
+{% block content %}
+<h1>{{ ext.internal_number ~ ' ' ~ ext.name if ext else _('Neues Telefon') }}</h1>
+<form method="post" action="{{ '/telefone/%d' % ext.id if ext else '/telefone/neu' }}" class="card">
+  {% if not ext %}
+  <label>{{ _("Interne Nummer") }} <input name="internal_number" value="{{ suggestion }}" required pattern="[0-9]{2,5}"></label>
+  {% endif %}
+  <label>{{ _("Name") }} <input name="name" value="{{ ext.name if ext else '' }}" required placeholder="{{ _('z. B. Büro') }}"></label>
+  <label>{{ _("Gerät") }}
+    <select name="device_kind">
+      {% for g, kinds in device_groups %}<optgroup label="{{ g }}">{% for k, v in kinds %}<option value="{{ k }}" {{ 'selected' if ext and ext.device_kind == k }}>{{ v }}</option>{% endfor %}</optgroup>{% endfor %}
+      <option value="other" {{ 'selected' if ext and ext.device_kind == 'other' }}>{{ device_kinds['other'] }}</option>
+    </select>
+  </label>
+  <p class="hint">{{ _("Danach steht unten eine Einrichtungsanleitung passend zum Gerät.") }}</p>
+  <label>{{ _("Ruft raus mit Rufnummer") }} {{ number_select('outbound_number_id', numbers, ext.outbound_number_id if ext else None, _('keine (nur intern)')) }}</label>
+  <label>{{ _("Klingeldauer in Sekunden") }} <input type="number" name="ring_seconds" min="5" max="120" value="{{ ext.ring_seconds if ext else 30 }}"></label>
+  {% set na = ext.noanswer_type if ext else 'hangup' %}
+  {% set na_mode = 'hangup' if na == 'hangup' else ('mailbox' if na == 'voicemail' and ext.noanswer_id == ext.mailbox_id else 'other') %}
+  <fieldset><legend>{{ _("Anrufbeantworter") }}</legend>
+    <label>{{ _("Mailbox dieses Telefons") }}
+      <select name="mailbox_id"><option value="">{{ _("keine") }}</option>
+        {% for m in mailboxes %}<option value="{{ m.id }}" {{ 'selected' if ext and ext.mailbox_id == m.id }}>{{ m.number }} {{ m.name }}</option>{% endfor %}
+        <option value="new">{{ _("+ neue Mailbox für dieses Telefon anlegen") }}</option>
+      </select>
+    </label>
+    <p class="hint">{{ _("Das Telefon zeigt neue Nachrichten an; abhören mit *97.") }}</p>
+    <p>{{ _("Wenn keiner abnimmt, besetzt ist oder das Telefon aus ist:") }}</p>
+    <label class="check"><input type="radio" name="noanswer_mode" value="hangup" {{ 'checked' if na_mode == 'hangup' }}> {{ _("auflegen") }}</label>
+    <label class="check"><input type="radio" name="noanswer_mode" value="mailbox" {{ 'checked' if na_mode == 'mailbox' }}> {{ _("zur Mailbox dieses Telefons") }}</label>
+    <label class="check"><input type="radio" name="noanswer_mode" value="other" {{ 'checked' if na_mode == 'other' }}> {{ _("anderes Ziel:") }}</label>
+    {{ target_select('noanswer', targets, na if na_mode == 'other' else 'hangup', ext.noanswer_id if ext and na_mode == 'other' else None, label=_('Anderes Ziel')) }}
+  </fieldset>
+  <label>{{ _("Gleichzeitig angemeldete Geräte") }} <input type="number" name="max_contacts" min="1" max="5" value="{{ ext.max_contacts if ext else 1 }}"></label>
+  <label class="check"><input type="checkbox" name="allow_international" {{ 'checked' if ext and ext.allow_international }}> {{ _("Auslandsgespräche erlauben") }}</label>
+  <label class="check"><input type="checkbox" name="allow_premium" {{ 'checked' if ext and ext.allow_premium }}> {{ _("Sonderrufnummern (0900, 0137 …) erlauben") }}</label>
+  {% if ext %}<label class="check"><input type="checkbox" name="enabled" {{ 'checked' if ext.enabled }}> {{ _("Telefon aktiv") }}</label>
+  {% else %}<input type="hidden" name="enabled" value="on">{% endif %}
+  <div class="actions"><button class="primary">{{ _("Speichern") }}</button><a class="button" href="/telefone">{{ _("Abbrechen") }}</a></div>
+</form>
+
+{% if ext %}
+<h2>{{ _("Zugangsdaten für das Telefon") }}</h2>
+<table class="kv">
+  <tr><th>{{ _("Server / Domain") }}</th><td><code>{{ server }}</code></td></tr>
+  <tr><th>{{ _("Benutzername") }}</th><td><code>{{ ext.sip_username }}</code></td></tr>
+  <tr><th>{{ _("Passwort") }}</th><td><code>{{ password }}</code></td></tr>
+  <tr><th>{{ _("Port / Transport") }}</th><td><code>{{ port }}</code>, UDP</td></tr>
+</table>
+<div class="actions">
+  <form method="post" action="/telefone/{{ ext.id }}/passwort"><button>{{ _("Neues Passwort erzeugen") }}</button></form>
+</div>
+{% include "_setup_help.html" %}
+<form method="post" action="/telefone/{{ ext.id }}/loeschen" class="danger-zone"><button class="danger">{{ _("Telefon löschen") }}</button></form>
+{% endif %}
+{% endblock %}

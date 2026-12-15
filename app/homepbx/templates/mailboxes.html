@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "_list.html" import head, edit %}
+{% block title %}{{ _("Mailboxen") }}{% endblock %}
+{% block content %}
+<h1>{{ _("Mailboxen") }}</h1>
+<p class="muted">{{ _("Anrufbeantworter. Neue Nachrichten kommen per E-Mail und lassen sich hier anhören. Am Telefon: *97 für die eigene Mailbox, *98 für jede andere.") }}</p>
+<div class="toolbar"><a class="button primary" href="/mailboxen/neu">{{ _("+ Mailbox hinzufügen") }}</a></div>
+<table class="list rich">
+  <tr><th>{{ _("Mailbox") }}</th><th>{{ _("Telefone") }}</th><th>{{ _("Nachrichten") }}</th><th><span class="sr-only">{{ _("Aktionen") }}</span></th></tr>
+  {% for b in boxes %}
+  <tr><td class="title">{{ head(b.number ~ ' ' ~ b.name, b.email or _('keine E-Mail'), '/mailboxen/%d' % b.id) }}</td>
+      <td data-label="{{ _('Telefone') }}"><span class="chips">{% for p in b.phones %}<span class="chip">{{ p.internal_number }}{% if p.name %} {{ p.name }}{% endif %}</span>{% else %}<span class="muted">–</span>{% endfor %}</span></td>
+      <td data-label="{{ _('Nachrichten') }}"><span class="li-badges">{% if b.new %}<span class="badge bad">{{ _("%(n)s neu", n=b.new) }}</span>{% endif %}<span class="muted">{{ _("%(n)s gesamt", n=b.total) }}</span></span></td>
+      <td class="right">{{ edit('/mailboxen/%d' % b.id) }}</td></tr>
+  {% else %}
+  <tr><td class="empty" colspan="4">{{ _("Noch keine Mailbox. Am einfachsten legst du sie beim Telefon unter „Anrufbeantworter“ an.") }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

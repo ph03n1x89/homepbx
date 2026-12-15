@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Änderungen anwenden") }}{% endblock %}
+{% block content %}
+<h1>{{ _("Änderungen anwenden") }}</h1>
+{% if errors %}
+  <p class="warn">{{ _("Die Änderungen wurden nicht angewendet. Bitte zuerst das hier korrigieren:") }}</p>
+  <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+{% elif result %}
+  <ul>{% for m in result.messages %}<li>{{ m }}</li>{% endfor %}</ul>
+  {% if result.saved_state %}<p class="muted">{{ _('Der neue Stand ist gespeichert. Unter <a href="/sicherung#staende">Sicherung</a> kannst du jederzeit zu einem früheren Stand zurück.') }}</p>{% endif %}
+  {% if result.changed %}
+  <details class="details">
+    <summary>{{ _("Details") }}</summary>
+    <p class="muted">{{ _("Geänderte Asterisk-Dateien:") }} {{ result.changed | join(', ') }}<br>
+      {{ _("Kopie der vorherigen Dateien:") }} <code>{{ result.backup_dir }}</code></p>
+  </details>
+  {% endif %}
+  {% if result.restart_needed %}
+  <form method="post" action="/neustart"><button class="primary">{{ _("Asterisk jetzt neu starten") }}</button></form>
+  {% endif %}
+{% endif %}
+<p><a href="/">{{ _("Zur Übersicht") }}</a></p>
+{% endblock %}

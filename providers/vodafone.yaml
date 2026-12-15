@@ -1,0 +1,24 @@
+# Provider-Vorlage: Vodafone (DSL, Kabel, Glasfaser)
+# STATUS: UNGETESTET. Vodafone vergibt Server und Zugangsdaten je Rufnummer und je Region
+# unterschiedlich; die Felder werden darum aus MeinVodafone übernommen.
+id: vodafone
+order: 30
+status: ungetestet
+name: Vodafone (DSL, Kabel, Glasfaser)
+description: Vodafone gibt für jede Rufnummer eigene Zugangsdaten. Lege darum für jede Rufnummer eine eigene Leitung an.
+hint: "Die SIP-Daten findest du in MeinVodafone unter „Meine Geräte / Eigener Router“ (Kabel) bzw. „Zugangsdaten Telefonie“ (DSL). Übernimm Registrar, Proxy und Benutzernamen genau so."
+ask:
+  - {key: numbers, label: Rufnummer, help: Nur die eine Rufnummer zu diesen Zugangsdaten.}
+  - {key: server, label: Registrar, placeholder: "z. B. aus MeinVodafone übernehmen"}
+  - {key: outbound_proxy, label: Outbound-Proxy (falls angegeben)}
+  - {key: auth_username, label: Benutzername / Authentifizierungsname}
+  - {key: auth_password, label: Passwort, secret: true}
+  - {key: transport, label: Transport, choices: [udp, tcp]}
+sip:
+  server: ""
+  transport: udp
+  register_per_number: false
+  contact_user_format: national
+  from_user_format: national
+  codecs: [g722, alaw, ulaw]
+  dtmf_mode: rfc4733

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "_macros.html" import number_select %}
+{% block title %}{{ x.name if x else _('Neues externes Ziel') }}{% endblock %}
+{% block content %}
+<h1>{{ x.name if x else _('Neues externes Ziel') }}</h1>
+<form method="post" action="{{ '/externe-ziele/%d' % x.id if x else '/externe-ziele' }}" class="card">
+  <label>{{ _("Name") }} <input name="name" value="{{ x.name if x else '' }}" placeholder="{{ _('z. B. Handy Anna') }}" required></label>
+  <label>{{ _("Nummer") }} <input name="number" value="{{ x.number if x else '' }}" placeholder="0170 1234567" required></label>
+  <label>{{ _("Weiterleiten über Rufnummer") }} {{ number_select('via_number_id', numbers, x.via_number_id if x else None, _('bitte wählen')) }}</label>
+  <p class="hint">{{ _("Mit dieser Rufnummer ruft die Anlage das Ziel an.") }}</p>
+  <div class="actions"><button class="primary">{{ _("Speichern") }}</button><a class="button" href="/externe-ziele">{{ _("Abbrechen") }}</a></div>
+</form>
+{% if x %}<form method="post" action="/externe-ziele/{{ x.id }}/loeschen" class="danger-zone"><button class="danger">{{ _("Externes Ziel löschen") }}</button></form>{% endif %}
+{% endblock %}

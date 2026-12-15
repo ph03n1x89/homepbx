@@ -1,0 +1,22 @@
+# Provider-Vorlage: dus.net (SIP-Zugang / SIP-Trunk)
+# STATUS: im Alltag getestet (Registrierung per TCP, eingehende und ausgehende Anrufe).
+# Die dus.net-Einrichtungshilfe nennt proxy.dus.net, UDP und 3600 s Registrierung.
+# Getestet ist sip.dus.net über TCP mit 480 s; beides gilt hier als Standard.
+id: dusnet
+order: 65
+status: getestet
+name: dus.net
+description: dus.net SIP-Zugang. Anmeldung mit Benutzername (meist 000 und Rufnummer ohne führende 0) und Passwort.
+hint: "Benutzername und Passwort stehen im dus.net-Kundenportal bei den SIP-Zugangsdaten. Die Vorlage nutzt sip.dus.net über TCP; die dus.net-Anleitung nennt proxy.dus.net über UDP. Falls die Anmeldung nicht klappt, unter „Leitungen“ Server und Transport anpassen."
+ask:
+  - {key: numbers, label: Rufnummer, help: "Die Rufnummer, die zu diesem Zugang gehört."}
+  - {key: auth_username, label: Benutzername, help: "Meist 000 plus Rufnummer ohne führende 0. Genau so eintragen, wie dus.net ihn nennt."}
+  - {key: auth_password, label: Passwort, secret: true}
+sip:
+  server: sip.dus.net
+  transport: tcp
+  register_per_number: false
+  registration_expiration: 480
+  codecs: [g722, alaw, ulaw]
+  dtmf_mode: auto
+  direct_media: false

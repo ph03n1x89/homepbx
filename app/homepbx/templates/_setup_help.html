@@ -1,0 +1,252 @@
+{# Einrichtungshilfe je Gerät; erwartet ext, server, port #}
+{% set u = ext.sip_username %}
+{% set hp = server ~ ('' if port == '5060' else ':' ~ port) %}
+<section class="card setup-help" aria-labelledby="setup-h">
+  {% set titles = {'yealink': N_('So richtest du das Yealink-Telefon ein'), 'zoiper': N_('So richtest du Zoiper ein'), 'groundwire': N_('So richtest du Groundwire ein'),
+    'snom': N_('So richtest du das Snom-Telefon ein'), 'fanvil': N_('So richtest du das Fanvil-Telefon ein'),
+    'grandstream': N_('So richtest du das Grandstream-Telefon ein'), 'cisco_spa': N_('So richtest du das Cisco-SPA-Gerät ein'),
+    'gigaset': N_('So richtest du das Gigaset-Gerät ein'), 'yealink_dect': N_('So richtest du die Yealink-DECT-Basis ein'),
+    'fritzbox': N_('So richtest du die FRITZ!Box ein'), 'ata': N_('So richtest du den Analogadapter ein'),
+    'phonerlite': N_('So richtest du PhonerLite ein'), 'linphone': N_('So richtest du Linphone ein'),
+    'microsip': N_('So richtest du MicroSIP ein')} %}
+  <h2 id="setup-h">{{ _(titles.get(ext.device_kind, N_('So richtest du das Gerät ein'))) }}</h2>
+  {% if ext.device_kind == 'yealink' %}
+  <ol class="steps">
+    <li>{{ _("Die Weboberfläche des Telefons öffnen: im Browser die IP-Adresse des Telefons eingeben (steht am Telefon unter Menü → Status).") }}</li>
+    <li>{{ _("<strong>Konto</strong> (Account) → <strong>Registrierung</strong> öffnen und oben ein freies Konto wählen.") }}</li>
+    <li>{{ _("Ausfüllen:") }}
+      <table class="kv compact">
+        <tr><th>{{ _("Leitung aktiv (Line Active)") }}</th><td>{{ _("Aktiviert") }}</td></tr>
+        <tr><th>{{ _("Beschriftung (Label)") }}</th><td><code>{{ ext.name }}</code></td></tr>
+        <tr><th>{{ _("Registrierungsname (Register Name)") }}</th><td><code>{{ u }}</code></td></tr>
+        <tr><th>{{ _("Benutzername (User Name)") }}</th><td><code>{{ u }}</code></td></tr>
+        <tr><th>{{ _("Passwort") }}</th><td>{{ _("das Passwort von oben") }}</td></tr>
+        <tr><th>{{ _("SIP-Server 1: Server-Host") }}</th><td><code>{{ server }}</code>, {{ _("Port") }} <code>{{ port }}</code></td></tr>
+        <tr><th>{{ _("Transport") }}</th><td>UDP</td></tr>
+      </table></li>
+    <li>{{ _("Speichern. Nach wenigen Sekunden steht das Konto auf „Registriert“, und hier in der Liste erscheint „verbunden“.") }}</li>
+  </ol>
+  <p class="hint">{{ _("Achtung: Chrome trägt in das Passwortfeld des Telefons gern das gespeicherte Admin-Passwort ein. Vor dem Speichern prüfen.") }}
+    {{ _("Für Besetztlampen auf einer Taste: Typ „BLF“, Wert = interne Nummer, Erweiterung <code>**</code> (dann holt ein Druck einen klingelnden Anruf heran).") }}
+    {{ _("Soll ein Telefon mehrere Konten haben, legst du hier für jedes Konto ein eigenes Telefon an.") }}
+    {{ _('Das Telefonbuch der Anlage kann das Telefon abrufen: Anleitung unter <a href="/telefonbuch">Telefonbuch</a>.') }}</p>
+  {% elif ext.device_kind == 'zoiper' %}
+  <ol class="steps">
+    <li>{{ _("In Zoiper ein neues Konto hinzufügen (beim ersten Start fragt Zoiper danach, sonst Einstellungen → Konten → Hinzufügen).") }}</li>
+    <li>{{ _("Bei „Benutzername / Login“ %(login)s eingeben, dazu das Passwort von oben.", login=('<code>%s@%s</code>' | format(u | e, server | e)) | safe) }}</li>
+    <li>{{ _("Fragt Zoiper nach „Hostname / Provider“: %(host)s. Authentifizierung und Outbound-Proxy leer lassen bzw. überspringen.", host=('<code>%s:%s</code>' | format(server | e, port | e)) | safe) }}</li>
+    <li>{{ _("Bei der Suche nach dem Verbindungsweg <strong>SIP UDP</strong> nehmen.") }}</li>
+  </ol>
+  <p class="hint">{{ _("Zoiper muss laufen, damit das Gerät klingelt. Auf dem Mac am besten bei der Anmeldung automatisch starten lassen.") }}</p>
+  {% elif ext.device_kind == 'groundwire' %}
+  <ol class="steps">
+    <li>{{ _("In Groundwire: Einstellungen → Konten → <strong>+</strong> → <strong>Generic SIP Account</strong>.") }}</li>
+    <li>{{ _("Ausfüllen:") }}
+      <table class="kv compact">
+        <tr><th>Title</th><td><code>{{ ext.name }}</code></td></tr>
+        <tr><th>Username</th><td><code>{{ u }}</code></td></tr>
+        <tr><th>Password</th><td>{{ _("das Passwort von oben") }}</td></tr>
+        <tr><th>Domain</th><td><code>{{ server }}{% if port != '5060' %}:{{ port }}{% endif %}</code></td></tr>
+      </table></li>
+    <li>{{ _("Unter Advanced Settings prüfen, dass als Transport <strong>UDP</strong> eingestellt ist (meist schon so), dann speichern.") }}</li>
+  </ol>
+  <p class="hint">{{ _("Push-Benachrichtigungen brauchen eine Anlage, die aus dem Internet erreichbar ist. Das ist bei HomePBX absichtlich nicht so. Deshalb klingelt Groundwire nur, solange die App im WLAN zu Hause aktiv ist; im Hintergrund beendet iOS die Verbindung nach einer Weile.") }}</p>
+  {% elif ext.device_kind == 'snom' %}
+  <ol class="steps">
+    <li>{{ _("Die Weboberfläche des Geräts öffnen: im Browser die IP-Adresse eingeben (das Gerät zeigt sie im Menü unter Info bzw. Status an).") }}</li>
+    <li>{{ _("Links <strong>Identity 1</strong> (Identität) öffnen, Reiter <strong>Login</strong>.") }}</li>
+    <li>{{ _("Ausfüllen:") }}
+      <table class="kv compact">
+        <tr><th>{{ _("Identität aktiv (Identity active)") }}</th><td>{{ _("Ein") }}</td></tr>
+        <tr><th>{{ _("Anzeigename (Displayname)") }}</th><td><code>{{ ext.name }}</code></td></tr>
+        <tr><th>{{ _("Konto (Account)") }}</th><td><code>{{ u }}</code></td></tr>
+        <tr><th>{{ _("Passwort") }}</th><td>{{ _("das Passwort von oben") }}</td></tr>
+        <tr><th>{{ _("Registrar") }}</th><td><code>{{ hp }}</code></td></tr>
+        <tr><th>{{ _("Authentifizierungsname (Authentication Name)") }}</th><td><code>{{ u }}</code></td></tr>
+        <tr><th>{{ _("Outbound-Proxy") }}</th><td>{{ _("leer lassen") }}</td></tr>
+      </table></li>
+    <li>{{ _("Unten auf „Übernehmen“ (Apply) klicken. Nach wenigen Sekunden steht die Identität auf „Registered“, und hier in der Liste erscheint „verbunden“.") }}</li>
+  </ol>
+  <p class="hint">{{ _("Die Namen der Felder können je nach Modell und Firmware etwas abweichen.") }}</p>
+  {% elif ext.device_kind == 'fanvil' %}
+  <ol class="steps">
+    <li>{{ _("Die Weboberfläche des Geräts öffnen: im Browser die IP-Adresse eingeben (das Gerät zeigt sie im Menü unter Info bzw. Status an).") }}</li>
+    <li>{{ _("<strong>Line</strong> (Leitung) → Reiter <strong>SIP</strong> öffnen und oben die Leitung wählen, z. B. SIP1.") }}</li>
+    <li>{{ _("Ausfüllen:") }}
+      <table class="kv compact">
+        <tr><th>{{ _("Status der Leitung (Line Status)") }}</th><td>{{ _("Aktiviert") }}</td></tr>
+        <tr><th>{{ _("Benutzername (Username)") }}</th><td><code>{{ u }}</code></td></tr>
+        <tr><th>{{ _("Anzeigename (Display Name)") }}</th><td><code>{{ ext.name }}</code></td></tr>
+        <tr><th>{{ _("Authentifizierungsname (Authentication Name)") }}</th><td><code>{{ u }}</code></td></tr>
+        <tr><th>{{ _("Passwort (Authentication Password)") }}</th><td>{{ _("das Passwort von oben") }}</td></tr>
+        <tr><th>{{ _("SIP-Server (Server Address)") }}</th><td><code>{{ server }}</code>, {{ _("Port") }} <code>{{ port }}</code></td></tr>
+        <tr><th>{{ _("Transport") }}</th><td>UDP</td></tr>
+        <tr><th>{{ _("Outbound-Proxy") }}</th><td>{{ _("leer lassen") }}</td></tr>
+      </table></li>
+    <li>{{ _("Mit „Apply“ speichern. Nach wenigen Sekunden steht die Leitung auf „Registered“, und hier in der Liste erscheint „verbunden“.") }}</li>
+  </ol>
+  <p class="hint">{{ _("Die Namen der Felder können je nach Modell und Firmware etwas abweichen.") }}</p>
+  {% elif ext.device_kind == 'grandstream' %}
+  <ol class="steps">
+    <li>{{ _("Die Weboberfläche des Geräts öffnen: im Browser die IP-Adresse eingeben (das Gerät zeigt sie im Menü unter Info bzw. Status an).") }}</li>
+    <li>{{ _("<strong>Accounts</strong> → <strong>Account 1</strong> (oder ein anderes freies Konto) → <strong>General Settings</strong> öffnen.") }}</li>
+    <li>{{ _("Ausfüllen:") }}
+      <table class="kv compact">
+        <tr><th>Account Active</th><td>Yes</td></tr>
+        <tr><th>Account Name</th><td><code>{{ ext.name }}</code></td></tr>
+        <tr><th>SIP Server</th><td><code>{{ hp }}</code></td></tr>
+        <tr><th>SIP User ID</th><td><code>{{ u }}</code></td></tr>
+        <tr><th>Authenticate ID</th><td><code>{{ u }}</code></td></tr>
+        <tr><th>Authenticate Password</th><td>{{ _("das Passwort von oben") }}</td></tr>
+        <tr><th>Name</th><td><code>{{ ext.name }}</code></td></tr>
+        <tr><th>SIP Transport</th><td>UDP ({{ _("unter Network Settings") }})</td></tr>
+      </table></li>
+    <li>{{ _("Unten auf „Save and Apply“ klicken. Nach wenigen Sekunden steht das Konto auf „Registered“, und hier in der Liste erscheint „verbunden“.") }}</li>
+  </ol>
+  <p class="hint">{{ _("Die Beschreibung passt zu den Tischtelefonen GXP und GRP; Grandstream-DECT-Basen (DP) haben dieselben Felder. Die Namen können je nach Modell und Firmware etwas abweichen.") }}</p>
+  {% elif ext.device_kind == 'cisco_spa' %}
+  <ol class="steps">
+    <li>{{ _("Die Weboberfläche des Geräts öffnen: im Browser die IP-Adresse eingeben (das Gerät zeigt sie im Menü unter Info bzw. Status an). Oben rechts auf <strong>Admin Login</strong> und <strong>advanced</strong> stellen.") }}</li>
+    <li>{{ _("<strong>Voice</strong> → <strong>Ext 1</strong> (bzw. die freie Nebenstelle des Geräts) öffnen.") }}</li>
+    <li>{{ _("Ausfüllen:") }}
+      <table class="kv compact">
+        <tr><th>Proxy</th><td><code>{{ hp }}</code></td></tr>
+        <tr><th>Register</th><td>yes</td></tr>
+        <tr><th>Display Name</th><td><code>{{ ext.name }}</code></td></tr>
+        <tr><th>User ID</th><td><code>{{ u }}</code></td></tr>
+        <tr><th>Password</th><td>{{ _("das Passwort von oben") }}</td></tr>
+        <tr><th>Use Auth ID</th><td>yes</td></tr>
+        <tr><th>Auth ID</th><td><code>{{ u }}</code></td></tr>
+      </table></li>
+    <li>{{ _("Unter <strong>Voice → SIP</strong> als „SIP Transport“ <strong>UDP</strong> einstellen.") }}</li>
+    <li>{{ _("Mit „Submit All Changes“ speichern. Nach wenigen Sekunden steht die Nebenstelle auf „Registered“, und hier in der Liste erscheint „verbunden“.") }}</li>
+  </ol>
+  <p class="hint">{{ _("Die Beschreibung gilt für die Cisco-SPA- und Linksys-Telefone und -Adapter. Die Namen der Felder können je nach Modell und Firmware etwas abweichen.") }}</p>
+  {% elif ext.device_kind == 'gigaset' %}
+  <ol class="steps">
+    <li>{{ _("Die Weboberfläche der Basis bzw. des Telefons öffnen: im Browser die IP-Adresse eingeben (steht im Router bei den Netzwerkgeräten oder im Menü des Telefons).") }}</li>
+    <li>{{ _("<strong>Einstellungen</strong> → <strong>Telefonie</strong> → <strong>Verbindungen</strong> (bzw. Anschlüsse) öffnen und eine freie Verbindung bearbeiten. Bei den Maxwell- und N-Serien: „Settings → Telephony → Connections“.") }}</li>
+    <li>{{ _("Als Anbieter „anderer Anbieter“ bzw. eine eigene IP-Verbindung wählen und ausfüllen:") }}
+      <table class="kv compact">
+        <tr><th>{{ _("Authentifizierungsname (Anmeldename)") }}</th><td><code>{{ u }}</code></td></tr>
+        <tr><th>{{ _("Authentifizierungspasswort") }}</th><td>{{ _("das Passwort von oben") }}</td></tr>
+        <tr><th>{{ _("Benutzername") }}</th><td><code>{{ u }}</code></td></tr>
+        <tr><th>{{ _("Anzeigename") }}</th><td><code>{{ ext.name }}</code></td></tr>
+        <tr><th>Domain</th><td><code>{{ server }}</code></td></tr>
+        <tr><th>{{ _("Proxy-Server-Adresse und Port") }}</th><td><code>{{ server }}</code>, <code>{{ port }}</code></td></tr>
+        <tr><th>{{ _("Transport") }}</th><td>UDP</td></tr>
+      </table></li>
+    <li>{{ _("Speichern. Danach bei den Telefon-Einstellungen festlegen, welche Mobilteile diese Verbindung zum Telefonieren und für ankommende Anrufe benutzen. Nach wenigen Sekunden steht die Verbindung auf „Registriert“, und hier in der Liste erscheint „verbunden“.") }}</li>
+  </ol>
+  <p class="hint">{{ _("Für jedes Mobilteil, das eine eigene interne Nummer haben soll, legst du hier ein eigenes Telefon an und trägst die Daten als eigene Verbindung der Basis ein. Die Namen der Menüs und Felder unterscheiden sich je nach Modell und Firmware; bei den Gigaset-Basen für zu Hause heißt die Weboberfläche „Web-Konfigurator“.") }}</p>
+  {% elif ext.device_kind == 'yealink_dect' %}
+  <ol class="steps">
+    <li>{{ _("Die Weboberfläche der Basis öffnen: im Browser die IP-Adresse der Basis eingeben (steht im Router bei den Netzwerkgeräten).") }}</li>
+    <li>{{ _("<strong>Konto</strong> (Account) → <strong>Registrierung</strong> öffnen und oben ein freies Konto wählen.") }}</li>
+    <li>{{ _("Ausfüllen:") }}
+      <table class="kv compact">
+        <tr><th>{{ _("Leitung aktiv (Line Active)") }}</th><td>{{ _("Aktiviert") }}</td></tr>
+        <tr><th>{{ _("Beschriftung (Label)") }}</th><td><code>{{ ext.name }}</code></td></tr>
+        <tr><th>{{ _("Registrierungsname (Register Name)") }}</th><td><code>{{ u }}</code></td></tr>
+        <tr><th>{{ _("Benutzername (User Name)") }}</th><td><code>{{ u }}</code></td></tr>
+        <tr><th>{{ _("Passwort") }}</th><td>{{ _("das Passwort von oben") }}</td></tr>
+        <tr><th>{{ _("SIP-Server 1: Server-Host") }}</th><td><code>{{ server }}</code>, {{ _("Port") }} <code>{{ port }}</code></td></tr>
+        <tr><th>{{ _("Transport") }}</th><td>UDP</td></tr>
+      </table></li>
+    <li>{{ _("Speichern, danach in den Einstellungen der Basis dem Mobilteil dieses Konto als Leitung zum Telefonieren und für ankommende Anrufe zuweisen. Nach wenigen Sekunden steht das Konto auf „Registriert“, und hier in der Liste erscheint „verbunden“.") }}</li>
+  </ol>
+  <p class="hint">{{ _("Das Telefonbuch holt sich die Basis nicht von der Anlage. Die Namen von Anrufern zeigt das Mobilteil trotzdem an.") }}
+    {{ _("Die Namen der Menüs und Felder können je nach Modell und Firmware etwas abweichen.") }}</p>
+  {% elif ext.device_kind == 'fritzbox' %}
+  <ol class="steps">
+    <li>{{ _("Die Oberfläche der FRITZ!Box öffnen (meist <code>fritz.box</code>) und <strong>Telefonie</strong> → <strong>Eigene Rufnummern</strong> → <strong>Neue Rufnummer</strong> wählen.") }}</li>
+    <li>{{ _("Als Anbieter <strong>Anderer Anbieter</strong> wählen. Die Rufnummer der FRITZ!Box wird hier zu einer Nebenstelle der Anlage.") }}</li>
+    <li>{{ _("Ausfüllen:") }}
+      <table class="kv compact">
+        <tr><th>{{ _("Telefonnummer für die Anmeldung") }}</th><td><code>{{ u }}</code></td></tr>
+        <tr><th>{{ _("Benutzername (Anmeldename)") }}</th><td><code>{{ u }}</code></td></tr>
+        <tr><th>{{ _("Passwort") }}</th><td>{{ _("das Passwort von oben") }}</td></tr>
+        <tr><th>{{ _("Registrar") }}</th><td><code>{{ hp }}</code></td></tr>
+        <tr><th>{{ _("Interne Rufnummer in der FRITZ!Box") }}</th><td>{{ _("beliebig, z. B. dieselbe Nummer") }} <code>{{ u }}</code></td></tr>
+      </table></li>
+    <li>{{ _("Speichern. Danach unter <strong>Telefonie → Telefoniegeräte</strong> bei den angeschlossenen Telefonen (FRITZ!Fon, andere DECT- oder analoge Telefone) diese Nummer als Rufnummer für ausgehende und ankommende Anrufe eintragen.") }}</li>
+  </ol>
+  <p class="hint">{{ _("Die FRITZ!Box meldet sich damit bei der Anlage an, so wie sie sich sonst bei einem Telefonanbieter anmeldet. Eine FRITZ!Box kann so mehrere Nummern der Anlage bedienen: Pro Nummer legst du hier ein eigenes Telefon an. Die FRITZ!App Fon verbindet sich nur mit der FRITZ!Box, nicht mit der Anlage. Die Menünamen hängen vom FRITZ!OS ab.") }}</p>
+  {% elif ext.device_kind == 'ata' %}
+  <ol class="steps">
+    <li>{{ _("Den Adapter ans Netzwerk anschließen und seine Weboberfläche öffnen: im Browser die IP-Adresse des Adapters eingeben (steht im Router bei den Netzwerkgeräten).") }}</li>
+    <li>{{ _("Pro Telefonanschluss am Adapter (FXS-Port) legst du hier ein eigenes Telefon an. Beim Grandstream HT: Seite <strong>FXS Port</strong> (Anschluss 1 bzw. 2); beim Cisco SPA: <strong>Voice → Ext 1</strong>.") }}</li>
+    <li>{{ _("Ausfüllen:") }}
+      <table class="kv compact">
+        <tr><th>{{ _("Konto aktiv (Account Active)") }}</th><td>{{ _("Ja") }}</td></tr>
+        <tr><th>{{ _("SIP-Server (Primary SIP Server bzw. Proxy)") }}</th><td><code>{{ hp }}</code></td></tr>
+        <tr><th>SIP User ID</th><td><code>{{ u }}</code></td></tr>
+        <tr><th>{{ _("Authenticate ID bzw. Auth ID") }}</th><td><code>{{ u }}</code></td></tr>
+        <tr><th>{{ _("Passwort") }}</th><td>{{ _("das Passwort von oben") }}</td></tr>
+        <tr><th>{{ _("Name (Anzeigename)") }}</th><td><code>{{ ext.name }}</code></td></tr>
+        <tr><th>{{ _("Transport") }}</th><td>UDP</td></tr>
+      </table></li>
+    <li>{{ _("Als Codec <strong>G.711 a-law</strong> (PCMA) vorn einstellen, bei Länder- bzw. Tonprofil <strong>Deutschland</strong> wählen, wenn es das Gerät anbietet, und speichern. Nach wenigen Sekunden steht der Anschluss auf „Registered“, und hier in der Liste erscheint „verbunden“.") }}</li>
+  </ol>
+  <p class="hint">{{ _("Gewählt wird mit Tonwahl (MFV); Telefone mit Impulswahl funktionieren nicht. Faxgeräte kann die Anlage nicht senden lassen: HomePBX empfängt Faxe über eine Fax-Nummer als PDF per E-Mail, einen Faxversand gibt es nicht.") }}</p>
+  {% elif ext.device_kind == 'phonerlite' %}
+  <ol class="steps">
+    <li>{{ _("In PhonerLite die <strong>Einstellungen</strong> öffnen und das SIP-Profil bzw. die Seite mit Registrar und Benutzername aufrufen (je nach Version unter „Netzwerk“ oder „SIP“).") }}</li>
+    <li>{{ _("Ausfüllen:") }}
+      <table class="kv compact">
+        <tr><th>{{ _("Anzeigename") }}</th><td><code>{{ ext.name }}</code></td></tr>
+        <tr><th>{{ _("Benutzername / Rufnummer") }}</th><td><code>{{ u }}</code></td></tr>
+        <tr><th>{{ _("Passwort") }}</th><td>{{ _("das Passwort von oben") }}</td></tr>
+        <tr><th>{{ _("Registrar") }}</th><td><code>{{ hp }}</code></td></tr>
+        <tr><th>{{ _("Proxy") }}</th><td>{{ _("leer lassen oder derselbe Server") }}</td></tr>
+        <tr><th>{{ _("Transport") }}</th><td>UDP</td></tr>
+      </table></li>
+    <li>{{ _("Übernehmen. Nach wenigen Sekunden zeigt PhonerLite „registriert“, und hier in der Liste erscheint „verbunden“.") }}</li>
+  </ol>
+  <p class="hint">{{ _("PhonerLite läuft nur unter Windows und muss laufen, damit das Gerät klingelt. Am besten beim Anmelden von Windows automatisch starten lassen. Die Namen der Felder können je nach Version etwas abweichen.") }}</p>
+  {% elif ext.device_kind == 'linphone' %}
+  <ol class="steps">
+    <li>{{ _("In Linphone beim ersten Start (oder unter Einstellungen/Konten → Konto hinzufügen) <strong>Ein SIP-Konto verwenden</strong> (Use a SIP account) wählen, nicht „Konto erstellen“.") }}</li>
+    <li>{{ _("Ausfüllen:") }}
+      <table class="kv compact">
+        <tr><th>{{ _("Benutzername (Username)") }}</th><td><code>{{ u }}</code></td></tr>
+        <tr><th>{{ _("Passwort") }}</th><td>{{ _("das Passwort von oben") }}</td></tr>
+        <tr><th>{{ _("Domain / SIP-Server") }}</th><td><code>{{ hp }}</code></td></tr>
+        <tr><th>{{ _("Anzeigename") }}</th><td><code>{{ ext.name }}</code></td></tr>
+        <tr><th>{{ _("Transport") }}</th><td>UDP</td></tr>
+      </table></li>
+    <li>{{ _("Anmelden. Nach wenigen Sekunden steht das Konto auf „Verbunden“, und hier in der Liste erscheint „verbunden“.") }}</li>
+  </ol>
+  <p class="hint">{{ _("Push-Benachrichtigungen gibt es bei Linphone nur über den Server von Linphone und bei HomePBX absichtlich nicht (die Anlage ist nicht aus dem Internet erreichbar). Auf dem Smartphone klingelt die App deshalb nur, solange sie im WLAN zu Hause aktiv ist.") }}</p>
+  {% elif ext.device_kind == 'microsip' %}
+  <ol class="steps">
+    <li>{{ _("In MicroSIP oben im Menü (Dreieck) <strong>Add Account</strong> wählen (beim ersten Start öffnet sich das Fenster von selbst).") }}</li>
+    <li>{{ _("Ausfüllen:") }}
+      <table class="kv compact">
+        <tr><th>Account Name</th><td><code>{{ ext.name }}</code></td></tr>
+        <tr><th>SIP Server</th><td><code>{{ hp }}</code></td></tr>
+        <tr><th>SIP Proxy</th><td>{{ _("leer lassen") }}</td></tr>
+        <tr><th>Username</th><td><code>{{ u }}</code></td></tr>
+        <tr><th>Domain</th><td><code>{{ server }}</code></td></tr>
+        <tr><th>Login</th><td><code>{{ u }}</code></td></tr>
+        <tr><th>Password</th><td>{{ _("das Passwort von oben") }}</td></tr>
+        <tr><th>Display Name</th><td><code>{{ ext.name }}</code></td></tr>
+        <tr><th>Transport</th><td>UDP</td></tr>
+      </table></li>
+    <li>{{ _("Mit „Save“ speichern. Unten im Fenster steht nach wenigen Sekunden „Online“, und hier in der Liste erscheint „verbunden“.") }}</li>
+  </ol>
+  <p class="hint">{{ _("MicroSIP läuft nur unter Windows und muss laufen, damit das Gerät klingelt. In den Einstellungen lässt sich der Start mit Windows einschalten.") }}</p>
+  {% else %}
+  <p>{{ _("Im Telefon oder in der App ein neues SIP-Konto anlegen und diese Werte eintragen:") }}</p>
+  <table class="kv compact">
+    <tr><th>{{ _("Server / Domain / Registrar") }}</th><td><code>{{ server }}</code>, {{ _("Port") }} <code>{{ port }}</code></td></tr>
+    <tr><th>{{ _("Benutzername und Auth-Name") }}</th><td><code>{{ u }}</code></td></tr>
+    <tr><th>{{ _("Passwort") }}</th><td>{{ _("das Passwort von oben") }}</td></tr>
+    <tr><th>{{ _("Transport") }}</th><td>{{ _("UDP, kein Outbound-Proxy, kein STUN") }}</td></tr>
+  </table>
+  <p class="hint">{{ _("Die Felder heißen je nach Gerät unterschiedlich: Der Server heißt auch Registrar, Domain oder Proxy, der Auth-Name auch Login, Auth-ID oder Authenticate ID. Wähle oben bei „Gerät“ einen der Typen aus, dann steht hier eine Schritt-für-Schritt-Anleitung.") }}</p>
+  {% endif %}
+  {% if ext.device_kind not in ('other', 'zoiper', 'groundwire') %}
+  <p class="hint">{{ _("Codecs und Port musst du meist nicht anfassen. Die Anlage nimmt G.722, G.711 a-law und G.711 µ-law an, SIP über UDP auf Port %(port)s. Kein STUN, kein Outbound-Proxy.", port=port) }}</p>
+  {% endif %}
+</section>

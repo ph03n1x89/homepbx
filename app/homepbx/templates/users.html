@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "_user_macros.html" import role_choice, phone_select %}
+{% block title %}{{ _("Benutzer") }}{% endblock %}
+{% block content %}
+<h1>{{ _("Benutzer") }}</h1>
+<p class="muted">{{ _("Wer sich an der Verwaltung anmelden darf. <strong>Administratoren</strong> dürfen alles, <strong>Benutzer</strong> sehen nur ihr eigenes Telefon.") }}</p>
+<table class="list">
+  <caption class="sr-only">{{ _("Alle Zugänge") }}</caption>
+  <tr><th scope="col">{{ _("Benutzer") }}</th><th scope="col">{{ _("Rolle") }}</th><th scope="col">{{ _("Telefon") }}</th><th scope="col">{{ _("Status") }}</th><th scope="col">{{ _("Letzte Anmeldung") }}</th><th scope="col"><span class="sr-only">{{ _("Aktionen") }}</span></th></tr>
+  {% for u in users %}
+  <tr>
+    <td class="title">{{ u.username }}{% if u.id == user.id %} <span class="badge">{{ _("du") }}</span>{% endif %}</td>
+    <td data-label="{{ _('Rolle') }}">{{ _('Administrator') if u.is_admin else _('Benutzer') }}</td>
+    <td data-label="{{ _('Telefon') }}">{% if u.ext_number %}{{ u.ext_number }} {{ u.ext_name }}{% elif not u.is_admin %}<span class="badge warn">{{ _("fehlt") }}</span>{% else %}<span class="muted">–</span>{% endif %}</td>
+    <td data-label="{{ _('Status') }}">{% if u.enabled %}<span class="badge ok">{{ _("aktiv") }}</span>{% else %}<span class="badge bad">{{ _("gesperrt") }}</span>{% endif %}
+      {% if u.totp_on %}<span class="badge">{{ _("Zwei-Faktor") }}</span>{% endif %}</td>
+    <td data-label="{{ _('Letzte Anmeldung') }}">{{ u.last_login_text }}</td>
+    <td class="right"><a class="button small" href="/benutzer/{{ u.id }}">{{ _("Bearbeiten") }}<span class="sr-only"> – {{ u.username }}</span></a></td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h2 id="neu">{{ _("Benutzer hinzufügen") }}</h2>
+<form method="post" action="/benutzer" class="card" aria-labelledby="neu">
+  <label>{{ _("Benutzername") }} <input name="username" autocomplete="off" autocapitalize="none" required></label>
+  <div class="grid2">
+    <label>{{ _("Passwort (mindestens 10 Zeichen)") }} <input type="password" name="password" minlength="10" autocomplete="new-password" required></label>
+    <label>{{ _("Wiederholen") }} <input type="password" name="password2" minlength="10" autocomplete="new-password" required></label>
+  </div>
+  {{ role_choice(False) }}
+  <div class="field">{{ phone_select(phones, None, 'neu-telefon') }}</div>
+  <button class="primary">{{ _("Hinzufügen") }}</button>
+</form>
+<p class="hint">{{ _("Alle ausgesperrt? Auf der Anlage hilft %(command)s, und <code>… homepbx admin NAME</code> macht einen Zugang wieder zum Administrator.", command='<code>runuser -u homepbx -- env HOMEPBX_DATA=/var/lib/homepbx /opt/homepbx/venv/bin/homepbx passwort NAME</code>' | safe) }}</p>
+{% endblock %}

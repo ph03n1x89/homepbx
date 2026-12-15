@@ -1,0 +1,30 @@
+# Provider-Vorlage: Telekom CompanyFlex SIP-Trunk (früher DeutschlandLAN SIP-Trunk)
+# Die Telekom stellt den alten DeutschlandLAN SIP-Trunk auf den CompanyFlex SIP-Trunk um. Die Cloud PBX ist ein
+# anderes Produkt (eigene Vorlage). Die interne ID „telekom-business“ bleibt, damit bestehende Leitungen laufen.
+# STATUS: UNGETESTET. Werte geprüft gegen die öffentliche „Technische Unterlage SIP-Trunk“ der Telekom:
+# Registrar sip-trunk.telekom.de, Outbound-Proxy reg.sip-trunk.telekom.de (Registered Mode), TCP 5060, Benutzername
+# = Zugangsnummer. Offen: TLS/SRTP (5061) fehlt in der Vorlage; Registrierungsnummer (Stammnummer + erste Ziffer
+# des Rufnummernblocks) statt Hauptrufnummer noch nicht geprüft.
+id: telekom-business
+order: 20
+status: ungetestet
+name: Telekom CompanyFlex SIP-Trunk
+description: CompanyFlex SIP-Trunk (früher DeutschlandLAN SIP-Trunk). Eine Anmeldung für alle Rufnummern des Anlagenanschlusses.
+hint: Zugangsnummer und Passwort stehen im Telekom-Administrationsportal bzw. Telefoniecenter (CompanyFlex SIP-Trunk). Nicht für die Cloud PBX.
+ask:
+  - {key: numbers, label: Rufnummern, help: "Erste Zeile: Hauptrufnummer (Stammnummer mit Durchwahl), danach weitere."}
+  - {key: auth_username, label: Zugangsnummer, help: "Die Telekom nennt sie „Zugangsnummer“ oder „Benutzername“."}
+  - {key: auth_password, label: Passwort, secret: true}
+sip:
+  server: sip-trunk.telekom.de
+  outbound_proxy: reg.sip-trunk.telekom.de
+  transport: tcp
+  register_per_number: false
+  registration_expiration: 485
+  client_user_format: e164
+  contact_user_format: e164
+  from_user_format: e164
+  from_domain: sip-trunk.telekom.de
+  identify_match: reg.sip-trunk.telekom.de
+  codecs: [g722, alaw, ulaw]
+  dtmf_mode: rfc4733

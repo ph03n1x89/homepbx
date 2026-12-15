@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status %}
+{% from "_list.html" import target, head, edit %}
+{% block title %}{{ _("Telefone") }}{% endblock %}
+{% block content %}
+<h1>{{ _("Telefone") }}</h1>
+<p class="muted">{{ _("Jedes Telefon, Softphone oder Handy-App bekommt hier eine interne Nummer und eigene Zugangsdaten.") }}</p>
+<div class="toolbar"><a class="button primary" href="/telefone/neu">{{ _("+ Telefon hinzufügen") }}</a></div>
+{% if ami_error %}<p class="warn">{{ _("Asterisk ist gerade nicht erreichbar. Ob die Telefone verbunden sind, lässt sich deshalb nicht anzeigen.") }}</p>{% endif %}
+<table class="list rich">
+  <tr><th>{{ _("Telefon") }}</th><th>{{ _("Status") }}</th><th>{{ _("Ruft raus mit") }}</th><th>{{ _("Wenn keiner abnimmt") }}</th><th><span class="sr-only">{{ _("Aktionen") }}</span></th></tr>
+  {% for e in extensions %}
+  <tr><td class="title">{{ head(e.internal_number ~ ' ' ~ e.name, device_kinds.get(e.device_kind, e.device_kind), '/telefone/%d' % e.id) }}</td>
+      <td data-label="{{ _('Status') }}"><span class="li-badges">{% if not e.enabled %}<span class="badge">{{ _("abgeschaltet") }}</span>{% else %}{{ status(e.status) }}{% endif %}{% if e.dnd %}<span class="badge bad">{{ _("Nicht stören") }}</span>{% endif %}{% if e.cf %}<span class="badge warn">{{ _("umgeleitet →") }} {{ e.cf }}</span>{% endif %}</span></td>
+      <td data-label="{{ _('Ruft raus mit') }}">{% if e.out_e164 %}<span class="li-two"><span>{{ e.out_e164 | pretty }}</span>{% if e.out_label %}<span class="li-sub">{{ e.out_label }}</span>{% endif %}</span>{% else %}<span class="badge">{{ _("nur intern") }}</span>{% endif %}</td>
+      <td data-label="{{ _('Keiner nimmt ab') }}">{{ target(target_label(e.noanswer_type, e.noanswer_id)) }}</td>
+      <td class="right">{{ edit('/telefone/%d' % e.id) }}</td></tr>
+  {% else %}
+  <tr><td class="empty" colspan="5">{{ _("Noch kein Telefon.") }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,22 @@
+# Provider-Vorlage: o2 / Telefónica (DSL, Glasfaser)
+# STATUS: UNGETESTET. Werte aus hilfe.o2online.de (Asterisk am o2-BSA-Anschluss, 2026).
+id: o2
+order: 50
+status: ungetestet
+name: o2 (Telefónica)
+description: o2-Festnetz. Benutzername ist die Rufnummer mit 49 vorne (ohne 0 und ohne +, ein + führt zu 403).
+hint: "Die SIP-Daten gibt es im o2-Kundenportal (Freie Routerwahl). Hinweis: Die o2-SIP-Server sind nur über die o2-DNS-Server auflösbar, und o2 erlaubt je Anschluss oft nur eine Anmeldung (Router ggf. abmelden)."
+ask:
+  - {key: numbers, label: Rufnummer, help: Eine Rufnummer je Leitung.}
+  - {key: auth_password, label: SIP-Passwort, secret: true}
+sip:
+  server: sip.alice-voip.de
+  transport: udp
+  register_per_number: false
+  auth_username_format: intl
+  client_user_format: intl
+  contact_user_format: national
+  from_user_format: intl
+  from_domain: sip.alice-voip.de
+  codecs: [alaw, ulaw, g722]
+  dtmf_mode: rfc4733

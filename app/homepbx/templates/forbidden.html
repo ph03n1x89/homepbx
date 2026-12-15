@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Kein Zugriff") }}{% endblock %}
+{% block content %}
+<h1>{{ _("Kein Zugriff") }}</h1>
+<p>{{ _("Diese Seite dürfen nur Administratoren öffnen.") }}</p>
+<p><a class="button" href="/mein-telefon">{{ _("Zu meinem Telefon") }}</a></p>
+{% endblock %}

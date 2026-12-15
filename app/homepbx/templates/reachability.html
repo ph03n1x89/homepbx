@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Erreichbarkeit") }}{% endblock %}
+{% block content %}
+<h1>{{ _("Erreichbarkeit") }}</h1>
+<p class="muted">{{ _("Jeder Wechsel zwischen erreichbar und nicht erreichbar, von Leitungen (beim Anbieter angemeldet) und Telefonen (mit der Anlage verbunden). Geprüft wird alle 30 Sekunden.") }}</p>
+
+{% if now %}
+<div class="card">
+  <h2>{{ _("Gerade nicht erreichbar") }}</h2>
+  <ul>
+    {% for w in now %}<li>{{ _('Leitung') if w.kind == 'line' else _('Telefon') }} {{ w.name }}: {{ _("%(status)s seit %(since)s", status=w.status, since=w.since) }}{% if w.alerted %}, {{ _("Mail verschickt") }}{% endif %}</li>{% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+<form method="get" action="/protokolle/erreichbarkeit" class="toolbar">
+  <label>{{ _("Art") }}
+    <select name="art" data-autosubmit>
+      <option value=""{{ ' selected' if not art }}>{{ _("Alle") }}</option>
+      <option value="line"{{ ' selected' if art == 'line' }}>{{ _("Leitungen") }}</option>
+      <option value="phone"{{ ' selected' if art == 'phone' }}>{{ _("Telefone") }}</option>
+    </select></label>
+  <label>{{ _("Leitung / Gerät") }}
+    <select name="wer" data-autosubmit>
+      <option value=""{{ ' selected' if not wer }}>{{ _("Alle") }}</option>
+      {% for t in things %}<option value="{{ t.id }}"{{ ' selected' if wer == t.id }}>{{ _('Leitung') if t.kind == 'line' else _('Telefon') }} {{ t.name }}</option>{% endfor %}
+    </select></label>
+  <label>{{ _("Pro Seite") }}
+    <select name="pro" data-autosubmit>
+      {% for n in sizes %}<option value="{{ n }}"{{ ' selected' if pro == n }}>{{ n if n else _("alle") }}</option>{% endfor %}
+    </select></label>
+  <noscript><button>{{ _("Anzeigen") }}</button></noscript>
+</form>
+
+<div class="toolbar">
+  <span class="muted">{{ _("%(first)s–%(last)s von %(total)s", first=first, last=last, total=total) }}</span>
+  <span class="grow"></span>
+  {% if seite > 1 %}<a class="button small" href="{{ url(art, wer, pro, seite - 1) }}">← {{ _("Zurück") }}</a>{% endif %}
+  {% if pages > 1 %}<span class="muted">{{ _("Seite %(seite)s von %(pages)s", seite=seite, pages=pages) }}</span>{% endif %}
+  {% if seite < pages %}<a class="button small" href="{{ url(art, wer, pro, seite + 1) }}">{{ _("Weiter") }} →</a>{% endif %}
+</div>
+
+<table class="list">
+  <tr><th>{{ _("Zeit") }}</th><th>{{ _("Was") }}</th><th>{{ _("Jetzt") }}</th><th class="right">{{ _("Vorher so für") }}</th><th></th></tr>
+  {% for e in entries %}
+  <tr><td class="title">{{ e.time }}</td>
+      <td data-label="{{ _('Was') }}">{{ _('Leitung') if e.kind == 'line' else _('Telefon') }} {{ e.name }}</td>
+      <td data-label="{{ _('Jetzt') }}"><span class="badge {{ 'ok' if e.ok else 'bad' }}">{{ _('erreichbar') if e.ok else _('weg') }}</span> {% if not e.ok %}<span class="muted">{{ e.status_text }}</span>{% endif %}</td>
+      <td data-label="{{ _('Vorher so für') }}" class="right">{{ e.before }}</td>
+      <td class="right"><form method="post" action="/protokolle/erreichbarkeit/loeschen">
+        <input type="hidden" name="was" value="eintrag"><input type="hidden" name="ts" value="{{ e.ts }}"><input type="hidden" name="id" value="{{ e.id }}">
+        <input type="hidden" name="art" value="{{ art }}"><input type="hidden" name="wer" value="{{ wer }}"><input type="hidden" name="pro" value="{{ pro }}"><input type="hidden" name="seite" value="{{ seite }}">
+        <button class="small danger" aria-label="{{ _('Eintrag löschen') }}">{{ _("Löschen") }}</button></form></td></tr>
+  {% else %}
+  <tr><td class="empty" colspan="5">{{ _("Keine Wechsel in dieser Ansicht.") if art or wer else _("Noch keine Wechsel aufgezeichnet.") }}</td></tr>
+  {% endfor %}
+</table>
+
+{% if total %}
+<form method="post" action="/protokolle/erreichbarkeit/loeschen" class="toolbar"
+      data-confirm="{{ _('Alle %(total)s Einträge dieser Ansicht endgültig löschen?', total=total) if art or wer else _('Alle %(total)s Einträge endgültig löschen?', total=total) }}">
+  <input type="hidden" name="was" value="ansicht"><input type="hidden" name="art" value="{{ art }}"><input type="hidden" name="wer" value="{{ wer }}"><input type="hidden" name="pro" value="{{ pro }}">
+  <button class="danger">{{ _("Alle Einträge dieser Ansicht löschen") if art or wer else _("Alle Einträge löschen") }}</button>
+</form>
+{% endif %}
+{% endblock %}

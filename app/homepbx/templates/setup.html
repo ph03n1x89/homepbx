@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Einrichten") }}{% endblock %}
+{% block bare %}
+<form method="post" action="/einrichten" class="card">
+  <h2>{{ _("Willkommen") }}</h2>
+  <p class="muted">{{ _("Lege den ersten Zugang für die Verwaltung an. Weitere Benutzer kannst du später unter „Benutzer“ hinzufügen.") }}</p>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <label>{{ _("Einrichtungsschlüssel") }} <input name="setup_key" autocomplete="off" autocapitalize="characters" spellcheck="false" required aria-describedby="setup-key-help"></label>
+  <p class="muted" id="setup-key-help">{{ _("Der Schlüssel steht am Ende der Installation. Du findest ihn auch in der Konsole des Containers mit %(command)s. Er gilt nur für diese eine Einrichtung.", command=('<code>cat %s</code>' | format(key_file | e)) | safe) }}</p>
+  <label>{{ _("Benutzername") }} <input name="username" value="{{ username }}" autocomplete="username" autocapitalize="none" required></label>
+  <label>{{ _("Passwort (mindestens 10 Zeichen)") }} <input type="password" name="password" autocomplete="new-password" minlength="10" required autofocus></label>
+  <label>{{ _("Passwort wiederholen") }} <input type="password" name="password2" autocomplete="new-password" minlength="10" required></label>
+  <button class="primary">{{ _("Zugang anlegen") }}</button>
+</form>
+{% endblock %}

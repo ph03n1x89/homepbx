@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% from "_tabs.html" import calls_tabs, contacts_tabs with context %}
+{% from "_list.html" import caller with context %}
+{% block title %}{{ _("Anrufliste") }}{% endblock %}
+{% block content %}
+{{ calls_tabs("/anrufe") }}
+<h1>{{ _("Anrufliste") }}</h1>
+<p class="muted">{{ _("Alle Anrufe mit Gegenseite, Ergebnis und Dauer. Sieh nach, wer angerufen hat, such nach einer Nummer oder einem Namen aus dem Telefonbuch und lade die Auswahl als Tabelle herunter.") }}</p>
+
+<form method="get" action="/anrufe" class="toolbar filter">
+  <label>{{ _("Suche (Nummer oder Name)") }} <input type="search" name="q" value="{{ q }}" placeholder="{{ _('z. B. 0171 oder Anna') }}"></label>
+  <label>{{ _("Richtung") }}
+    <select name="art" data-autosubmit>
+      <option value=""{{ ' selected' if not art }}>{{ _("Alle") }}</option>
+      <option value="in"{{ ' selected' if art == 'in' }}>{{ _("Eingehend") }}</option>
+      <option value="out"{{ ' selected' if art == 'out' }}>{{ _("Ausgehend") }}</option>
+      <option value="intern"{{ ' selected' if art == 'intern' }}>{{ _("Intern") }}</option>
+      <option value="verpasst"{{ ' selected' if art == 'verpasst' }}>{{ _("Verpasst") }}</option>
+    </select></label>
+  <label>{{ _("Von") }} <input type="date" name="von" value="{{ von }}"></label>
+  <label>{{ _("Bis") }} <input type="date" name="bis" value="{{ bis }}"></label>
+  <label>{{ _("Pro Seite") }}
+    <select name="pro" data-autosubmit>
+      {% for n in sizes %}<option value="{{ n }}"{{ ' selected' if pro == n }}>{{ n if n else _("alle") }}</option>{% endfor %}
+    </select></label>
+  <button>{{ _("Anzeigen") }}</button>
+  {% if filtered %}<a class="button" href="/anrufe">{{ _("Zurücksetzen") }}</a>{% endif %}
+</form>
+
+<div class="toolbar">
+  <span class="muted">{{ _("%(first)s–%(last)s von %(total)s", first=first, last=last, total=total) }}
+    · {{ _("%(incoming)s eingehend, davon %(missed)s verpasst", incoming=summary['in'], missed=summary.missed) }}
+    {% if summary.seconds %}· {{ _("Gesprächszeit %(time)s", time=fmt_minutes(summary.seconds)) }}{% endif %}</span>
+  <span class="grow"></span>
+  {% if total %}<a class="button small" href="{{ url('/anrufe/export.csv', art, q, von, bis) }}">{{ _("Als CSV herunterladen") }}</a>{% endif %}
+  {% if seite > 1 %}<a class="button small" href="{{ url('/anrufe', art, q, von, bis, pro, seite - 1) }}">← {{ _("Zurück") }}</a>{% endif %}
+  {% if pages > 1 %}<span class="muted">{{ _("Seite %(seite)s von %(pages)s", seite=seite, pages=pages) }}</span>{% endif %}
+  {% if seite < pages %}<a class="button small" href="{{ url('/anrufe', art, q, von, bis, pro, seite + 1) }}">{{ _("Weiter") }} →</a>{% endif %}
+</div>
+
+{% if top %}
+<details class="card fold">
+  <summary>{{ _("Wer ruft am häufigsten an?") }}</summary>
+  <p class="hint">{{ _("Eingehende Anrufe in der gewählten Auswahl, nach Anzahl.") }}</p>
+  <table class="list">
+    <tr><th>{{ _("Anrufer") }}</th><th class="right">{{ _("Anrufe") }}</th><th class="right">{{ _("verpasst") }}</th><th class="right">{{ _("Gesprächszeit") }}</th><th>{{ _("Zuletzt") }}</th></tr>
+    {% for t in top %}
+    <tr><td data-label="{{ _('Anrufer') }}">{% if t.number %}<a class="li-link" href="{{ url('/anrufe', art, t.number, von, bis) }}" title="{{ _('Alle Anrufe dieser Nummer anzeigen') }}"><span class="li-two">{% if t.name %}<span class="li-main">{{ t.name }}</span><span class="li-sub">{{ t.number | pretty }}</span>{% else %}<span class="li-main">{{ t.number | pretty }}</span>{% endif %}</span></a>{% else %}<span class="muted">{{ _("anonym") }}</span>{% endif %}</td>
+        <td data-label="{{ _('Anrufe') }}" class="right">{{ t.count }}</td>
+        <td data-label="{{ _('verpasst') }}" class="right">{{ t.missed }}</td>
+        <td data-label="{{ _('Gesprächszeit') }}" class="right">{{ fmt_duration(t.seconds) if t.seconds else "–" }}</td>
+        <td data-label="{{ _('Zuletzt') }}">{{ t.last_text }}</td></tr>
+    {% endfor %}
+  </table>
+</details>
+{% endif %}
+
+<table class="list">
+  <tr><th>{{ _("Zeit") }}</th><th>{{ _("Richtung") }}</th><th>{{ _("Gegenseite") }}</th><th>{{ _("Meine Nummer / Telefon") }}</th><th>{{ _("Ergebnis") }}</th><th class="right">{{ _("Dauer") }}</th></tr>
+  {% for c in calls %}
+  <tr><td class="title">{{ c.time }}</td>
+      <td data-label="{{ _('Richtung') }}">{{ c.label }}</td>
+      <td data-label="{{ _('Gegenseite') }}">{{ caller(c.other, add=True, block="/anrufe" if c.direction == 'in' else None) }}</td>
+      <td data-label="{{ _('Meine Nummer / Telefon') }}">{% if c.line or c.who %}<span class="li-two"><span>{{ c.line or c.who }}</span>{% if c.line and c.who %}<span class="li-sub">{{ c.who }}</span>{% endif %}</span>{% endif %}</td>
+      <td data-label="{{ _('Ergebnis') }}">{% if c.direction == 'in' and c.result == 'verpasst' %}<span class="badge bad">{{ c.result_text }}</span>{% else %}{{ c.result_text }}{% endif %}</td>
+      <td data-label="{{ _('Dauer') }}" class="right">{{ fmt_duration(c.billsec) }}</td></tr>
+  {% else %}
+  <tr><td class="empty" colspan="6">{{ _("Keine Anrufe in dieser Auswahl.") if filtered else _("Noch keine Anrufe.") }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

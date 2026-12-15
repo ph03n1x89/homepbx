@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "_list.html" import target, head, edit %}
+{% block title %}{{ _("Sprachmenüs") }}{% endblock %}
+{% block content %}
+<h1>{{ _("Sprachmenüs") }}</h1>
+<p class="muted">{{ _("„Drücken Sie 1 für …“ – der Anrufer wählt per Taste, wohin der Anruf geht.") }}</p>
+<div class="toolbar"><a class="button primary" href="/sprachmenues/neu">{{ _("+ Sprachmenü hinzufügen") }}</a></div>
+<table class="list rich">
+  <tr><th>{{ _("Sprachmenü") }}</th><th>{{ _("Tasten") }}</th><th>{{ _("Ohne Eingabe") }}</th><th><span class="sr-only">{{ _("Aktionen") }}</span></th></tr>
+  {% for i in ivrs %}
+  <tr><td class="title">{{ head(i.name, _('wartet %(n)s s auf eine Taste', n=i.timeout) if i.timeout else None, '/sprachmenues/%d' % i.id) }}</td>
+      <td data-label="{{ _('Tasten') }}">{% if i.options %}<ul class="li-keys">{% for o in i.options %}<li><span class="fl-key">{{ o.digit }}</span>{{ target(target_label(o.target_type, o.target_id)) }}</li>{% endfor %}</ul>{% else %}<span class="muted">–</span>{% endif %}</td>
+      <td data-label="{{ _('Ohne Eingabe') }}">{{ target(target_label(i.timeout_type, i.timeout_id)) }}</td>
+      <td class="right">{{ edit('/sprachmenues/%d' % i.id) }}</td></tr>
+  {% else %}
+  <tr><td class="empty" colspan="4">{{ _("Noch kein Sprachmenü.") }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,20 @@
+# Provider-Vorlage: eigener Provider (generisch)
+# Für alle Anbieter ohne eigene Vorlage. Die Oberfläche fragt alle Werte einzeln ab.
+# STATUS: nicht vorgetestet: Die Werte kommen von dir. Die Felder wurden bisher nur über andere Vorlagen
+# (dus.net, Telekom Cloud PBX) im Betrieb erprobt.
+
+id: custom
+order: 999
+status: ungetestet
+name: Eigener Provider
+description: Für Anbieter ohne eigene Vorlage. Alle SIP-Daten selbst eintragen (die stehen in den Zugangsdaten deines Anbieters).
+
+ask:
+  - {key: server, label: Server}
+  - {key: outbound_proxy, label: Outbound-Proxy (optional)}
+  - {key: transport, label: Transport, choices: [udp, tcp, tls], default: udp}
+  - {key: numbers, label: Rufnummern}
+  - {key: auth_username, label: Anmeldename}
+  - {key: auth_password, label: Passwort, secret: true}
+  - {key: register_per_number, label: Jede Rufnummer einzeln anmelden, type: bool, default: false}
+  - {key: from_domain, label: From-Domain (optional)}

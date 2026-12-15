@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% set title = _('Sperre ändern') if e.id else (_('Anonyme Anrufer sperren') if e.kind == 'anonymous' else (_('Vorwahl sperren') if e.kind == 'prefix' else _('Nummer sperren'))) %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form method="post" action="{{ '/sperrliste/%d' % e.id if e.id else '/sperrliste/neu' }}" class="card">
+  <fieldset><legend>{{ _("Was sperren?") }}</legend>
+    {% for k, v in kinds.items() %}
+    <label class="check"><input type="radio" name="kind" value="{{ k }}" {{ 'checked' if e.kind == k }}> {{ v }}</label>
+    {% endfor %}
+  </fieldset>
+  <label>{{ _("Rufnummer oder Anfang") }} <input name="value" inputmode="tel" value="{{ e.value or '' }}" placeholder="{{ _('z. B. 0171 1234567 oder 0900') }}" {{ 'autofocus' if e.kind != 'anonymous' }}></label>
+  <p class="hint">{{ _("Bei „beginnt mit“ zählen alle Nummern mit diesem Anfang, z. B. 0900 (Mehrwertnummern) oder +44 (Großbritannien). Bei anonymen Anrufern bleibt das Feld leer.") }}</p>
+  <fieldset><legend>{{ _("Der Anrufer hört") }}</legend>
+    {% for k, v in actions.items() %}
+    <label class="check top"><input type="radio" name="action" value="{{ k }}" {{ 'checked' if e.action == k }}> <span class="li-two"><span>{{ v }}</span><span class="li-sub">{{ hints[k] }}</span></span></label>
+    {% endfor %}
+    {% if not mailbox_set %}<p class="hint">{{ _('Für „Still auf die Mailbox“ zuerst auf der <a href="/sperrliste">Sperrliste</a> eine Mailbox wählen, sonst hört der Anrufer besetzt.') }}</p>{% endif %}
+  </fieldset>
+  <label>{{ _("Notiz (optional)") }} <input name="note" value="{{ e.note or '' }}" maxlength="80" placeholder="{{ _('z. B. Strom-Werbung') }}"></label>
+  <div class="actions"><button class="primary">{{ _('Speichern') if e.id else _('Sperren') }}</button><a class="button" href="/sperrliste">{{ _("Abbrechen") }}</a></div>
+</form>
+{% if e.id %}<form method="post" action="/sperrliste/{{ e.id }}/loeschen" class="danger-zone"><button class="danger">{{ _("Sperre aufheben") }}</button></form>{% endif %}
+{% endblock %}

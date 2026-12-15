@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Einstellungen") }}{% endblock %}
+{% block content %}
+<h1>{{ _("Einstellungen") }}</h1>
+
+<form method="post" action="/einstellungen" class="card">
+  <h2>{{ _("Netz und Anlage") }}</h2>
+  <label>{{ _("Eigene Vorwahl ohne 0") }} <input name="area_code" value="{{ settings.area_code }}" placeholder="30"></label>
+  <p class="hint">{{ _("Für Nummern, die ohne Vorwahl eingegeben oder gewählt werden.") }}</p>
+  <label>{{ _("Adresse der Anlage für die Telefone") }} <input name="phone_server" value="{{ settings.phone_server }}" placeholder="{{ detected_address or _('z. B. 192.168.30.116') }}"></label>
+  <p class="hint">{{ _("Steht bei den Zugangsdaten der Telefone als SIP-Server.") }}
+    {% if detected_address %}{{ _("Leer lassen, um die automatisch erkannte Adresse <strong>%(address)s</strong> zu verwenden.", address=detected_address) }}
+    {%- if settings.phone_server and settings.phone_server != detected_address %} {{ _("Achtung: Eingetragen ist eine andere Adresse.") }}{% endif %}
+    {% else %}{{ _("Leer lassen, um die Adresse aus der Browserzeile zu verwenden.") }}{% endif %}</p>
+  <label>{{ _("Heimnetze, durch Komma getrennt") }} <input name="local_nets" value="{{ settings.local_nets }}"></label>
+  <label>{{ _("Externe Adresse (DynDNS-Name oder feste IP)") }} <input name="external_address" value="{{ settings.external_address }}"></label>
+  <div class="grid2">
+    <label>{{ _("SIP-Port") }} <input name="sip_port" value="{{ settings.sip_port }}" inputmode="numeric"></label>
+    <span></span>
+    <label>{{ _("Sprachdaten (RTP) von Port") }} <input name="rtp_start" value="{{ settings.rtp_start }}" inputmode="numeric"></label>
+    <label>{{ _("bis Port") }} <input name="rtp_end" value="{{ settings.rtp_end }}" inputmode="numeric"></label>
+  </div>
+  <p class="hint">{{ _("Änderungen an Heimnetzen, externer Adresse oder Ports brauchen nach dem Anwenden einen Neustart von Asterisk.") }}</p>
+  <button class="primary">{{ _("Speichern") }}</button>
+</form>
+
+<form method="post" action="/einstellungen/zugriff" class="card">
+  <h2>{{ _("Zugriff auf die Oberfläche") }}</h2>
+  <p class="hint">{{ _("Wer die Oberfläche öffnen darf, steht nicht hier, sondern in /etc/default/homepbx (HOMEPBX_ALLOWED_NETS); „Heimnetze“ oben betrifft nur die Telefone. Mit einem Reverse-Proxy, der ein Zertifikat hat (z. B. Nginx Proxy Manager), kann sie zusätzlich nur noch per HTTPS erreichbar sein. Dann laufen Passwort und Anmeldung nie unverschlüsselt durchs Netz.") }}</p>
+  {% if access.source == 'env' %}
+  <p>{{ _("Nur HTTPS ist fest in <code>/etc/default/homepbx</code> eingeschaltet (Adresse <strong>%(url)s</strong>) und lässt sich hier nicht ändern.", url=access.url) }}</p>
+  {% else %}
+  <label>{{ _("HTTPS-Adresse der Oberfläche") }}
+    <input name="web_public_url" value="{{ access.url }}" placeholder="https://pbx.example.org" inputmode="url"></label>
+  <label class="check"><input type="checkbox" name="web_https_only" {{ 'checked' if access.active }}> {{ _("Nur noch per HTTPS erreichbar") }}</label>
+  {% if access.active %}
+  <p class="hint">{{ _("Eingeschaltet: Aufrufe über http:// werden auf %(url)s umgeleitet.", url=access.url) }}</p>
+  {% elif access.current_https %}
+  <p class="hint">{{ _("Du bist gerade über %(url)s verbunden. Einschalten geht, wenn oben genau diese Adresse steht.", url=access.current_https) }}</p>
+  {% else %}
+  <p class="hint">{{ _("Einschalten geht nur, wenn du diese Seite gerade über die HTTPS-Adresse geöffnet hast. So kannst du dich nicht aussperren.") }}</p>
+  {% endif %}
+  <p class="hint">{{ _("Notfall, falls der Proxy ausfällt: auf der Anlage <code>homepbx set web_https_only 0</code> ausführen (als Benutzer homepbx), oder vom Container selbst <code>http://127.0.0.1:8080</code> öffnen.") }}</p>
+  <button class="primary">{{ _("Speichern") }}</button>
+  {% endif %}
+</form>
+
+<form method="post" action="/einstellungen/sprache" class="card" id="sprache">
+  <h2>{{ _("Sprache") }}</h2>
+  <label>{{ _("Standardsprache der Oberfläche") }}
+    <select name="language">
+      <option value="auto" {{ 'selected' if settings.language in ('', 'auto') }}>{{ _("Automatisch (wie im Browser eingestellt)") }}</option>
+      {% for code, name in languages() %}<option value="{{ code }}" lang="{{ code }}" {{ 'selected' if settings.language == code }}>{{ name }}</option>{% endfor %}
+    </select></label>
+  <p class="hint">{{ _("Gilt für alle, die nicht selbst eine Sprache gewählt haben. Jeder Benutzer kann in der Seitenleiste oder unter „Mein Zugang“ umschalten.") }}</p>
+  <label>{{ _("Sprache der E-Mails") }}
+    <select name="mail_language">
+      {% for code, name in languages() %}<option value="{{ code }}" lang="{{ code }}" {{ 'selected' if (settings.mail_language or 'de') == code }}>{{ name }}</option>{% endfor %}
+    </select></label>
+  <p class="hint">{{ _("Für Mailbox-Nachrichten, Faxe, Benachrichtigungen und die Test-E-Mail. Für Mailbox-Mails danach „Änderungen anwenden“. Die Ansagen am Telefon sind eigene Audiodateien und bleiben, wie sie sind.") }}</p>
+  <button class="primary">{{ _("Speichern") }}</button>
+</form>
+
+<form method="post" action="/einstellungen/benachrichtigungen" class="card">
+  <h2>{{ _("Benachrichtigungen") }}</h2>
+  <p class="hint">{{ _('HomePBX prüft alle 30 Sekunden, ob deine Rufnummern beim Anbieter angemeldet und die Telefone verbunden sind. Ist etwas länger weg, kommt eine E-Mail. Kurze Aussetzer, etwa beim Neustart der Anlage, lösen keine Mail aus. Jeden Wechsel zeigt <a href="/protokolle/erreichbarkeit">Protokolle → Erreichbarkeit</a>.') }}</p>
+  <label>{{ _("E-Mail an") }} <input type="email" name="alert_email" value="{{ alerts.email }}" placeholder="{{ _('du@example.de') }}"></label>
+  {% if not settings.smtp_host %}<p class="hint">{{ _("Für den Versand muss unten ein Mailserver eingetragen sein.") }}</p>{% endif %}
+
+  <h3>{{ _("Leitungen") }}</h3>
+  <label class="check"><input type="checkbox" name="alert_line_down" {{ 'checked' if alerts.line_down }}> {{ _("Melden, wenn eine Rufnummer abgemeldet ist") }}</label>
+  <label>{{ _("… länger als Minuten") }} <input name="alert_line_minutes" value="{{ alerts.line_minutes }}" inputmode="numeric"></label>
+  <label class="check"><input type="checkbox" name="alert_line_up" {{ 'checked' if alerts.line_up }}> {{ _("Entwarnung, wenn sie wieder angemeldet ist") }}</label>
+
+  <h3>{{ _("Telefone") }}</h3>
+  {% if phones %}
+  <p class="hint">{{ _("Melden, wenn eines dieser Telefone nicht mehr mit der Anlage verbunden ist. Handy-Apps melden sich oft ab, wenn sie beendet werden, darum besser nur feste Telefone auswählen.") }}</p>
+  {% for ph in phones %}
+  <label class="check"><input type="checkbox" name="alert_phones" value="{{ ph.id }}" {{ 'checked' if ph.id in alerts.phones }}> {{ ph.internal_number }} {{ ph.name }}</label>
+  {% endfor %}
+  <label>{{ _("… länger als Minuten") }} <input name="alert_phone_minutes" value="{{ alerts.phone_minutes }}" inputmode="numeric"></label>
+  <label class="check"><input type="checkbox" name="alert_phone_up" {{ 'checked' if alerts.phone_up }}> {{ _("Entwarnung, wenn es wieder verbunden ist") }}</label>
+  {% else %}
+  <p class="hint">{{ _("Noch keine Telefone eingerichtet.") }}</p>
+  {% endif %}
+
+  <h3>{{ _("Verpasste Anrufe") }}</h3>
+  <p class="hint">{{ _("Wenn niemand abgenommen hat, kommt eine Mail mit Nummer, Name aus dem Telefonbuch, Uhrzeit und angerufener Nummer – zum Zurückrufen. Mehrere Anrufe innerhalb der Wartezeit stehen gemeinsam in einer Mail. Gesperrte Nummern, Faxe und Anrufe auf der Mailbox zählen nicht; wer später doch durchkommt oder zurückgerufen wurde, auch nicht.") }}</p>
+  <label class="check"><input type="checkbox" name="missed_on" {{ 'checked' if alerts.missed_on }}> {{ _("Verpasste Anrufe per Mail melden") }}</label>
+  <label>{{ _("Wartezeit in Minuten (0 = sofort)") }} <input name="missed_delay" value="{{ alerts.missed_delay }}" inputmode="numeric"></label>
+  {% if phones %}
+  <p class="hint">{{ _("Nur melden, wenn eines dieser Telefone geklingelt hat. Nichts angekreuzt: alle verpassten Anrufe.") }}</p>
+  {% for ph in phones %}
+  <label class="check"><input type="checkbox" name="missed_phones" value="{{ ph.id }}" {{ 'checked' if ph.id in alerts.missed_phones }}> {{ ph.internal_number }} {{ ph.name }}</label>
+  {% endfor %}
+  {% endif %}
+
+  <h3>{{ _("Ruhezeit") }}</h3>
+  <p class="hint">{{ _("In dieser Zeit kommen keine Mails. Was danach noch ausgefallen ist, wird dann gemeldet; Entwarnungen und verpasste Anrufe kommen gesammelt hinterher.") }}</p>
+  <div class="grid2">
+    <label>{{ _("Von") }} <input type="time" name="alert_quiet_from" value="{{ alerts.quiet_from }}"></label>
+    <label>{{ _("Bis") }} <input type="time" name="alert_quiet_to" value="{{ alerts.quiet_to }}"></label>
+  </div>
+  <button class="primary">{{ _("Speichern") }}</button>
+</form>
+
+<form method="post" action="/einstellungen/mail" class="card">
+  <h2>{{ _("E-Mail") }}</h2>
+  <p class="hint">{{ _("Über dieses Postfach verschickt HomePBX Mailbox-Nachrichten, Faxe und Warnungen.") }}</p>
+  <label>{{ _("Mailserver (SMTP)") }} <input name="smtp_host" value="{{ settings.smtp_host }}" placeholder="{{ _('z. B. smtp.example.de') }}"></label>
+  <div class="grid2">
+    <label>{{ _("Port") }} <input name="smtp_port" value="{{ settings.smtp_port }}" placeholder="587" inputmode="numeric"></label>
+    <label>{{ _("Verschlüsselung") }}
+      <select name="smtp_security">
+        <option value="starttls" {{ 'selected' if settings.smtp_security == 'starttls' }}>{{ _("STARTTLS (meist Port 587)") }}</option>
+        <option value="ssl" {{ 'selected' if settings.smtp_security == 'ssl' }}>{{ _("SSL/TLS (meist Port 465)") }}</option>
+        <option value="none" {{ 'selected' if settings.smtp_security == 'none' }}>{{ _("keine (nur im Heimnetz)") }}</option>
+      </select>
+    </label>
+  </div>
+  <label>{{ _("Benutzername") }} <input name="smtp_user" value="{{ settings.smtp_user }}" autocomplete="off"></label>
+  <label>{{ _("Passwort") }} <input type="password" name="smtp_password" autocomplete="new-password" placeholder="{{ _('gespeichert – leer lassen, um es zu behalten') if has_smtp_password else '' }}"></label>
+  {% if has_smtp_password %}<label class="check"><input type="checkbox" name="smtp_password_clear"> {{ _("Gespeichertes Passwort entfernen") }}</label>{% endif %}
+  <label>{{ _("Absender-Adresse") }} <input name="smtp_from" value="{{ settings.smtp_from }}" placeholder="{{ _('telefon@example.de') }}"></label>
+  <button class="primary">{{ _("Speichern") }}</button>
+  <p class="hint">{{ _("Nach dem Speichern bitte „Änderungen anwenden“, damit Mailbox und Fax die neuen Daten nutzen.") }}</p>
+</form>
+
+<form method="post" action="/einstellungen/mail/test" class="card">
+  <h3>{{ _("Test-E-Mail") }}</h3>
+  <p class="hint">{{ _("Nutzt sofort die gespeicherten Daten.") }}</p>
+  <div class="toolbar" style="margin:0">
+    <div class="grow"><input type="email" name="to" required placeholder="{{ _('Empfänger') }}"></div>
+    <button>{{ _("Senden") }}</button>
+  </div>
+</form>
+{% endblock %}

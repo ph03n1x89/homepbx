@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "_list.html" import target, head, edit %}
+{% block title %}{{ _("Zeitpläne") }}{% endblock %}
+{% block content %}
+<h1>{{ _("Zeitpläne") }}</h1>
+<p class="muted">{{ _("Leitet Anrufe je nach Wochentag und Uhrzeit unterschiedlich weiter. Mit dem Schalter lässt sich ein Plan von Hand übersteuern.") }}</p>
+<div class="toolbar"><a class="button primary" href="/zeitplaene/neu">{{ _("+ Zeitplan hinzufügen") }}</a></div>
+<table class="list rich">
+  <tr><th>{{ _("Zeitplan") }}</th><th>{{ _("Zeiten") }}</th><th>{{ _("In der Zeit") }}</th><th>{{ _("Außerhalb") }}</th><th>{{ _("Schalter") }}</th><th><span class="sr-only">{{ _("Aktionen") }}</span></th></tr>
+  {% for p in plans %}
+  <tr><td class="title"><span class="li-two">{{ head(p.name, None, '/zeitplaene/%d' % p.id) }}{% if p.mode == 'open' %}<span class="badge warn">{{ _("immer „in der Zeit“") }}</span>{% elif p.mode == 'closed' %}<span class="badge warn">{{ _("immer „außerhalb“") }}</span>{% endif %}</span></td>
+      <td data-label="{{ _('Zeiten') }}">{% if p.rules %}<span class="li-two">{% for r in p.rules %}<span><span class="li-days">{% for d in r.days.split('&') %}{{ day_labels.get(d, d) }}{{ ', ' if not loop.last }}{% endfor %}</span> {{ r.start }}–{{ r.end }}</span>{% endfor %}</span>{% else %}<span class="muted">–</span>{% endif %}</td>
+      <td data-label="{{ _('In der Zeit') }}">{{ target(target_label(p.open_type, p.open_id)) }}</td>
+      <td data-label="{{ _('Außerhalb') }}">{{ target(target_label(p.closed_type, p.closed_id)) }}</td>
+      <td data-label="{{ _('Schalter') }}"><form method="post" action="/zeitplaene/{{ p.id }}/modus" class="input-row">
+        <select name="mode" aria-label="{{ _('Schalter für %(name)s', name=p.name) }}">
+          <option value="auto" {{ 'selected' if p.mode == 'auto' }}>{{ _("nach Zeitplan") }}</option>
+          <option value="open" {{ 'selected' if p.mode == 'open' }}>{{ _("immer „in der Zeit“") }}</option>
+          <option value="closed" {{ 'selected' if p.mode == 'closed' }}>{{ _("immer „außerhalb“") }}</option>
+        </select><button>{{ _("Umschalten") }}</button></form></td>
+      <td class="right">{{ edit('/zeitplaene/%d' % p.id) }}</td></tr>
+  {% else %}
+  <tr><td class="empty" colspan="6">{{ _("Noch kein Zeitplan.") }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

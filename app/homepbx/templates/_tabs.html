@@ -1,0 +1,10 @@
+{# Reiter oben auf zusammengehörigen Seiten: calls_tabs(aktuelle_adresse) und contacts_tabs(aktuelle_adresse) #}
+{% macro tabs(items, current) -%}
+<nav class="tabs" aria-label="{{ _('Bereich wechseln') }}">
+{%- for href, label in items %}
+<a href="{{ href }}"{% if href == current %} class="on" aria-current="page"{% endif %}>{{ label }}</a>
+{%- endfor %}
+</nav>
+{%- endmacro %}
+{% macro calls_tabs(current) %}{{ tabs([('/anrufe', _('Anrufliste')), ('/live', _('Aktive Gespräche')), ('/statistik', _('Statistik'))], current) }}{% endmacro %}
+{% macro contacts_tabs(current) %}{{ tabs([('/telefonbuch', _('Telefonbuch')), ('/sperrliste', _('Sperrliste'))], current) }}{% endmacro %}

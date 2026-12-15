@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Zwei-Faktor einrichten") }}{% endblock %}
+{% block content %}
+<h1>{{ _("Zwei-Faktor-Anmeldung einrichten") }}</h1>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<div class="card">
+  <h2>{{ _("1. In der App hinzufügen") }}</h2>
+  <p>{{ _("Öffne eine Authenticator-App (z. B. die Passwörter-App auf dem iPhone, Google Authenticator, Microsoft Authenticator, 2FAS oder Bitwarden) und scanne diesen QR-Code.") }}</p>
+  <div class="qr">{{ qr | safe }}</div>
+  <p class="hint">{{ _("Scannen geht nicht? Diesen Schlüssel von Hand eintragen (zeitbasiert, 6 Ziffern):") }}<br>
+    <code>{{ secret }}</code></p>
+</div>
+<form method="post" action="/konto/zwei-faktor" class="card">
+  <h2>{{ _("2. Bestätigen") }}</h2>
+  <label>{{ _("Code, den die App jetzt anzeigt") }} <input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required></label>
+  <label>{{ _("Dein Passwort") }} <input type="password" name="current" autocomplete="current-password" required></label>
+  <button class="primary">{{ _("Einschalten") }}</button>
+  <p class="hint">{{ _("Danach bekommst du einmalig 10 Notfall-Codes. Andere angemeldete Sitzungen werden abgemeldet.") }}</p>
+</form>
+<p><a href="/konto">{{ _("Abbrechen") }}</a></p>
+{% endblock %}

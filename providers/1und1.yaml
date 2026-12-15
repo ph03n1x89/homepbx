@@ -1,0 +1,21 @@
+# Provider-Vorlage: 1&1 (DSL, Glasfaser)
+# STATUS: UNGETESTET. Werte aus Router-Anleitungen und ip-phone-forum.de.
+id: 1und1
+order: 40
+status: ungetestet
+name: 1&1
+description: 1&1-Festnetz. Benutzername ist die Rufnummer mit 49 vorne (ohne 0 und ohne +).
+hint: Das Passwort für Internet-Telefonie steht im 1&1 Control-Center unter Telefonie > Rufnummern.
+ask:
+  - {key: numbers, label: Rufnummer, help: "Eine Rufnummer je Leitung (1&1 vergibt je Rufnummer eigene Zugangsdaten)."}
+  - {key: auth_password, label: Passwort für Internet-Telefonie, secret: true}
+sip:
+  server: sip.1und1.de
+  transport: udp
+  register_per_number: false
+  auth_username_format: intl
+  client_user_format: intl
+  contact_user_format: intl
+  from_user_format: intl
+  codecs: [g722, alaw, ulaw]
+  dtmf_mode: rfc4733

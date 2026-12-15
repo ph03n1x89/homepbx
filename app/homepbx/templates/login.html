@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Anmelden") }}{% endblock %}
+{% block bare %}
+<form method="post" action="/login" class="card">
+  <h2>{{ _("Anmelden") }}</h2>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <input type="hidden" name="next" value="{{ next }}">
+  <label>{{ _("Benutzername") }} <input name="username" value="{{ username }}" autocomplete="username" autocapitalize="none" required autofocus></label>
+  <label>{{ _("Passwort") }} <input type="password" name="password" autocomplete="current-password" required></label>
+  <button class="primary">{{ _("Anmelden") }}</button>
+</form>
+{% endblock %}

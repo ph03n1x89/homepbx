@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "_list.html" import head, edit %}
+{% block title %}{{ _("Externe Ziele") }}{% endblock %}
+{% block content %}
+<h1>{{ _("Externe Ziele") }}</h1>
+<p class="muted">{{ _("Eine Nummer außerhalb der Anlage, z. B. ein Handy, an die Anrufe weitergeleitet werden können.") }}</p>
+<div class="toolbar"><a class="button primary" href="/externe-ziele/neu">{{ _("+ Externes Ziel hinzufügen") }}</a></div>
+<table class="list rich">
+  <tr><th>{{ _("Ziel") }}</th><th>{{ _("Nummer") }}</th><th>{{ _("Weiterleiten über") }}</th><th><span class="sr-only">{{ _("Aktionen") }}</span></th></tr>
+  {% for x in externals %}
+  <tr><td class="title">{{ head(x.name, None, '/externe-ziele/%d' % x.id) }}</td>
+      <td data-label="{{ _('Nummer') }}"><span class="li-num">{{ x.number }}</span></td>
+      <td data-label="{{ _('Über') }}">{% if x.via_e164 %}<span class="li-two"><span>{{ x.via_e164 | pretty }}</span>{% if x.via_label %}<span class="li-sub">{{ x.via_label }}</span>{% endif %}</span>{% else %}<span class="badge bad">{{ _("keine Rufnummer gewählt") }}</span>{% endif %}</td>
+      <td class="right">{{ edit('/externe-ziele/%d' % x.id) }}</td></tr>
+  {% else %}
+  <tr><td class="empty" colspan="4">{{ _("Noch kein externes Ziel.") }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

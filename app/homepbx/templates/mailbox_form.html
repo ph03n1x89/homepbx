@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Mailbox %(n)s', n=box.number) if box else _('Neue Mailbox') }}{% endblock %}
+{% block content %}
+<h1>{{ _('Mailbox %(n)s', n=box.number) ~ ' ' ~ box.name if box else _('Neue Mailbox') }}</h1>
+{% if not mail_ok %}<p class="warn">{{ _('Es ist noch kein Mailserver eingetragen. Nachrichten werden gespeichert, aber nicht verschickt. <a href="/einstellungen">Einstellungen → E-Mail</a>') }}</p>{% endif %}
+<form method="post" action="{{ '/mailboxen/%d' % box.id if box else '/mailboxen/neu' }}" class="card">
+  <label>{{ _("Nummer") }} <input name="number" value="{{ box.number if box else suggestion }}" required pattern="[0-9]{2,6}"></label>
+  <label>{{ _("Name") }} <input name="name" value="{{ box.name if box else '' }}" required placeholder="{{ _('z. B. Familie') }}"></label>
+  <label><span>{{ _("PIN zum Abhören am Telefon") }} {% if box %}{{ _("(aktuell %(pin)s, leer lassen = behalten)", pin=('<code>%s</code>' | format(pin | e)) | safe) }}{% else %}{{ _("(leer = wird erzeugt)") }}{% endif %}</span>
+    <input name="pin" inputmode="numeric" pattern="[0-9]{4,10}" autocomplete="off"></label>
+  <label>{{ _("E-Mail für neue Nachrichten") }} <input type="email" name="email" value="{{ box.email if box else '' }}" placeholder="{{ _('name@example.de') }}"></label>
+  <label class="check"><input type="checkbox" name="attach" {{ 'checked' if not box or box.attach }}> {{ _("Aufnahme an die E-Mail anhängen") }}</label>
+  <label class="check"><input type="checkbox" name="delete_after_mail" {{ 'checked' if box and box.delete_after_mail }}> {{ _("Nach dem Versand per E-Mail auf der Anlage löschen") }}</label>
+  <label>{{ _("Begrüßung") }}
+    <select name="greeting_audio_id"><option value="">{{ _("keine – nur Piepton") }}</option>
+      {% for f in files %}<option value="{{ f.id }}" {{ 'selected' if box and box.greeting_audio_id == f.id }}>{{ f.name }}</option>{% endfor %}
+    </select>
+  </label>
+  <p class="hint">{{ _('Eigene Begrüßung als Audiodatei unter <a href="/ansagen">Ansagen</a> hochladen.') }}</p>
+  <div class="actions"><button class="primary">{{ _("Speichern") }}</button><a class="button" href="/mailboxen">{{ _("Abbrechen") }}</a></div>
+</form>
+
+{% if box %}
+<h2>{{ _("Nachrichten") }}</h2>
+<table class="list">
+  <tr><th>{{ _("Wann") }}</th><th>{{ _("Von") }}</th><th>{{ _("Länge") }}</th><th>{{ _("Status") }}</th><th>{{ _("Anhören") }}</th><th><span class="sr-only">{{ _("Aktionen") }}</span></th></tr>
+  {% for m in messages %}
+  <tr><td class="title">{{ m.time }}</td><td data-label="{{ _('Von') }}">{{ m.callerid }}</td><td data-label="{{ _('Länge') }}">{{ m.duration }} s</td>
+      <td data-label="{{ _('Status') }}">{% if m.folder == 'INBOX' %}<span class="badge bad">{{ _("neu") }}</span>{% else %}{{ _(m.folder_label) }}{% endif %}</td>
+      <td data-label="{{ _('Anhören') }}">{% if m.has_audio %}<audio controls preload="none" src="/mailboxen/{{ box.id }}/nachricht/{{ m.folder }}/{{ m.name }}"></audio>{% endif %}</td>
+      <td class="right"><form method="post" action="/mailboxen/{{ box.id }}/nachricht/{{ m.folder }}/{{ m.name }}/loeschen"><button class="small danger">{{ _("Löschen") }}</button></form></td></tr>
+  {% else %}
+  <tr><td class="empty" colspan="6">{{ _("Keine Nachrichten.") }}</td></tr>
+  {% endfor %}
+</table>
+<form method="post" action="/mailboxen/{{ box.id }}/loeschen" class="danger-zone"><button class="danger">{{ _("Mailbox löschen") }}</button></form>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,19 @@
+# Provider-Vorlage: easybell
+# STATUS: UNGETESTET. Werte aus easybell-Hilfe „VoIP-Experteneinstellungen“ (ohne TLS, kein STUN).
+id: easybell
+order: 70
+status: ungetestet
+name: easybell
+description: easybell VoIP-Anschluss oder SIP-Trunk (unverschlüsselt).
+hint: Benutzername (SIP-User) und Passwort stehen im easybell-Kundenportal unter Telefonie > Rufnummern / SIP-Zugangsdaten.
+ask:
+  - {key: numbers, label: Rufnummern}
+  - {key: auth_username, label: SIP-Benutzername}
+  - {key: auth_password, label: SIP-Passwort, secret: true}
+sip:
+  server: sip.easybell.de
+  transport: udp
+  register_per_number: false
+  from_domain: sip.easybell.de
+  codecs: [g722, alaw, ulaw]
+  dtmf_mode: rfc4733

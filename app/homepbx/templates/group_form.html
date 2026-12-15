@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_macros.html" import target_select %}
+{% block title %}{{ group.name if group else _('Neue Gruppe') }}{% endblock %}
+{% block content %}
+<h1>{{ group.name if group else _('Neue Gruppe') }}</h1>
+<form method="post" action="{{ '/gruppen/%d' % group.id if group else '/gruppen/neu' }}" class="card">
+  <label>{{ _("Name") }} <input name="name" value="{{ group.name if group else '' }}" required placeholder="{{ _('z. B. Alle Telefone') }}"></label>
+  <label>{{ _("Interne Nummer (optional)") }} <input name="internal_number" value="{{ group.internal_number or '' if group else '' }}" pattern="[0-9]{2,5}"></label>
+  <fieldset><legend>{{ _("Diese Telefone klingeln") }}</legend>
+    {% for e in extensions %}
+    <label class="check"><input type="checkbox" name="members" value="{{ e.id }}" {{ 'checked' if e.id in members }}> {{ e.internal_number }} {{ e.name }}</label>
+    {% else %}<p>{{ _('Zuerst ein <a href="/telefone/neu">Telefon anlegen</a>.') }}</p>{% endfor %}
+  </fieldset>
+  <label>{{ _("Art") }}
+    <select name="strategy">
+      <option value="all" {{ 'selected' if not group or group.strategy == 'all' }}>{{ _("alle gleichzeitig") }}</option>
+      <option value="sequential" {{ 'selected' if group and group.strategy == 'sequential' }}>{{ _("nacheinander") }}</option>
+    </select>
+  </label>
+  <label>{{ _("Klingeldauer in Sekunden") }} <input type="number" name="ring_seconds" min="5" max="120" value="{{ group.ring_seconds if group else 30 }}"></label>
+  <label>{{ _("Wenn keiner abnimmt") }} {{ target_select('fallback', targets, group.fallback_type if group else 'hangup', group.fallback_id if group else None) }}</label>
+  <div class="actions"><button class="primary">{{ _("Speichern") }}</button><a class="button" href="/gruppen">{{ _("Abbrechen") }}</a></div>
+</form>
+{% if group %}<form method="post" action="/gruppen/{{ group.id }}/loeschen" class="danger-zone"><button class="danger">{{ _("Gruppe löschen") }}</button></form>{% endif %}
+{% endblock %}

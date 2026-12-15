@@ -1,0 +1,22 @@
+# Provider-Vorlage: M-net SIP-Trunk (Premium/Basic, unverschlüsselt)
+# STATUS: UNGETESTET. Werte aus „Technische Hinweise M-net SIP-Trunk“ 5.0 (2021).
+id: mnet
+order: 90
+status: ungetestet
+name: M-net SIP-Trunk
+description: M-net SIP-Trunk mit Anmeldung. Rufnummern im Format +49…, Server business.mnet-voip.de.
+hint: Zugangsdaten stehen in den M-net-Auftragsunterlagen zum SIP-Trunk.
+ask:
+  - {key: numbers, label: Rufnummern, help: "Erste Zeile: Hauptrufnummer."}
+  - {key: auth_username, label: Benutzername}
+  - {key: auth_password, label: Passwort, secret: true}
+sip:
+  server: business.mnet-voip.de
+  transport: udp
+  register_per_number: false
+  client_user_format: e164
+  contact_user_format: e164
+  from_user_format: e164
+  from_domain: business.mnet-voip.de
+  codecs: [alaw, g722, ulaw]
+  dtmf_mode: rfc4733

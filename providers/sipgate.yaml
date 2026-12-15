@@ -1,0 +1,20 @@
+# Provider-Vorlage: sipgate basic / sipgate team (ohne Verschlüsselung)
+# STATUS: UNGETESTET. Werte aus help.sipgate.de (Asterisk-Anleitung, UDP-Variante).
+id: sipgate
+order: 60
+status: ungetestet
+name: sipgate
+description: sipgate basic oder team. Anmeldung mit SIP-ID (z. B. 1234567e0).
+hint: SIP-ID und SIP-Passwort stehen in der sipgate-Weboberfläche beim Telefon/Gerät unter „Zugangsdaten“.
+ask:
+  - {key: numbers, label: Rufnummer, help: Die Rufnummer, die diesem Gerät bei sipgate zugeordnet ist.}
+  - {key: auth_username, label: SIP-ID}
+  - {key: auth_password, label: SIP-Passwort, secret: true}
+sip:
+  server: sipgate.de
+  outbound_proxy: sipgate.de
+  transport: udp
+  register_per_number: false
+  from_domain: sipgate.de
+  codecs: [g722, alaw, ulaw]
+  dtmf_mode: rfc4733

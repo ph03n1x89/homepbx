@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "_list.html" import head, edit %}
+{% block title %}{{ _("Fax") }}{% endblock %}
+{% block content %}
+<h1>{{ _("Fax") }}</h1>
+<p class="muted">{{ _('Empfangene Faxe kommen als PDF per E-Mail. Ein Fax-Ziel ordnest du unter <a href="/eingehend">Eingehende Anrufe</a> einer Rufnummer zu.') }}</p>
+{% if not mail_ok %}<p class="warn">{{ _('Es ist noch kein Mailserver eingetragen. <a href="/einstellungen">Einstellungen → E-Mail</a>') }}</p>{% endif %}
+<h2>{{ _("Fax-Ziele") }}</h2>
+<div class="toolbar"><a class="button primary" href="/fax/neu">{{ _("+ Fax-Ziel hinzufügen") }}</a></div>
+<table class="list rich">
+  <tr><th>{{ _("Fax-Ziel") }}</th><th>{{ _("Schickt Faxe an") }}</th><th><span class="sr-only">{{ _("Aktionen") }}</span></th></tr>
+  {% for f in targets %}
+  <tr><td class="title">{{ head(f.name, None, '/fax/%d' % f.id) }}</td><td data-label="{{ _('Schickt an') }}">{{ f.email }}</td>
+      <td class="right">{{ edit('/fax/%d' % f.id) }}</td></tr>
+  {% else %}
+  <tr><td class="empty" colspan="3">{{ _("Noch kein Fax-Ziel.") }}</td></tr>
+  {% endfor %}
+</table>
+<h2>{{ _("Empfangene Faxe") }}</h2>
+<table class="list rich">
+  <tr><th>{{ _("Empfangen") }}</th><th>{{ _("Größe") }}</th><th><span class="sr-only">{{ _("Aktionen") }}</span></th></tr>
+  {% for r in received %}
+  <tr><td class="title">{{ head(r.time, r.name, '/fax/datei/%s' % r.name) }}</td>
+      <td data-label="{{ _('Größe') }}">{{ (r.size / 1024) | round | int }} KB</td>
+      <td class="right"><div class="actions"><a class="button small" href="/fax/datei/{{ r.name }}">{{ _("PDF öffnen") }}</a>
+        <form method="post" action="/fax/datei/{{ r.name }}/loeschen" data-confirm="{{ _('Fax vom %(time)s endgültig löschen? Die Kopie in deiner E-Mail bleibt erhalten.', time=r.time) }}"><button class="small danger" aria-label="{{ _('Fax vom %(time)s löschen', time=r.time) }}">{{ _("Löschen") }}</button></form></div></td></tr>
+  {% else %}
+  <tr><td class="empty" colspan="3">{{ _("Noch keine Faxe.") }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

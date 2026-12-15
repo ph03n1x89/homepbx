@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}{{ trunk.name if trunk else _('Neue Leitung') }}{% endblock %}
+{% block content %}
+<h1>{{ trunk.name if trunk else _('Neue Leitung') }}</h1>
+<div class="form-page">
+{% if not trunk %}
+<form method="get" action="/leitungen/neu" class="card">
+  <label>{{ _("Anbieter") }}
+    <select name="vorlage" onchange="this.form.submit()">
+      {% for id, p in providers.items() %}<option value="{{ id }}" {{ 'selected' if id == template_id }}>{{ _(p.name) }}{{ '' if p.status == 'getestet' else _(' (ungetestet)') }}</option>{% endfor %}
+    </select>
+  </label>
+  <noscript><button>{{ _("Anbieter wählen") }}</button></noscript>
+</form>
+{% else %}
+<p class="muted">{{ _("Anbieter: %(name)s", name=_(template.name) if template.name else template_id) }}</p>
+{% endif %}
+{% if template.description %}<p class="muted">{{ _(template.description) }}</p>{% endif %}
+{% if template_id == 'custom' %}<p class="warn">{{ _("Hier gibt es keine Vorgaben: Alle Werte (Server, Transport, Anmeldename, Passwort) stammen aus den Zugangsdaten deines Anbieters. Wenn die Anmeldung nicht klappt, hilft das SIP-Log weiter.") }}</p>{% elif template.status != 'getestet' %}<p class="warn">{{ _("Diese Vorlage ist noch nicht mit einem echten Anschluss getestet. Wenn die Anmeldung nicht klappt, hilft das SIP-Log weiter.") }}</p>{% endif %}
+{% if template.hint %}<p class="card">💡 {{ _(template.hint) }}</p>{% endif %}
+<form method="post" action="{{ '/leitungen/%d' % trunk.id if trunk else '/leitungen/neu' }}" class="card">
+  <input type="hidden" name="provider_template" value="{{ template_id }}">
+  <label>{{ _("Name") }} <input name="name" value="{{ trunk.name if trunk else (_(template.name) if template.name else '') }}" required></label>
+  {% for f in template.ask %}
+    {% if f.key == 'numbers' %}
+      {% if not trunk %}
+      <label>{{ _("%(label)s, eine pro Zeile", label=_(f.label)) }}
+        <textarea name="numbers" rows="3" placeholder="030 1234567"></textarea>
+        {% if f.help %}<small class="muted">{{ _(f.help) }}</small>{% endif %}</label>
+      {% endif %}
+    {% elif f.key == 'auth_password' %}
+      <label>{{ _(f.label) }}
+        <input type="password" name="auth_password" autocomplete="new-password" placeholder="{{ _('unverändert lassen') if trunk else '' }}">
+        {% if f.help %}<small class="muted">{{ _(f.help) }}</small>{% endif %}</label>
+    {% elif f.type == 'bool' %}
+      {% set val = overrides.get(f.key, template.sip.get(f.key, f.default)) %}
+      <input type="hidden" name="{{ f.key }}" value="0">
+      <label class="check"><input type="checkbox" name="{{ f.key }}" {{ 'checked' if val }}> {{ _(f.label) }}</label>
+    {% else %}
+      {% set val = (trunk.auth_username if trunk else '') if f.key == 'auth_username' else (overrides.get(f.key) or template.sip.get(f.key) or f.default or '') %}
+      <label>{{ _(f.label) }}
+        {% if f.choices %}
+        <select name="{{ f.key }}">{% for x in f.choices %}<option {{ 'selected' if val == x }}>{{ x }}</option>{% endfor %}</select>
+        {% else %}
+        <input name="{{ f.key }}" value="{{ val }}" placeholder="{{ f.placeholder or '' }}" autocomplete="off" {{ 'required' if f.key in ('server', 'auth_username') }}>
+        {% endif %}
+        {% if f.help %}<small class="muted">{{ _(f.help) }}</small>{% endif %}</label>
+    {% endif %}
+  {% endfor %}
+  {% if trunk %}
+  <label class="check"><input type="checkbox" name="enabled" {{ 'checked' if trunk.enabled }}> {{ _("Leitung aktiv") }}</label>
+  {% endif %}
+  <button class="primary">{{ _("Speichern") }}</button>
+</form>
+
+{% if trunk %}
+<h2>{{ _("Rufnummern") }}</h2>
+<p class="muted">{{ _('Wohin Anrufe auf eine Rufnummer gehen, stellst du unter <a href="/eingehend">Eingehende Anrufe</a> ein.') }}</p>
+<table class="list">
+  <tr><th>{{ _("Rufnummer") }}</th><th>{{ _("Bezeichnung") }}</th><th>{{ _("Aktiv") }}</th><th><span class="sr-only">{{ _("Aktionen") }}</span></th></tr>
+  {% for n in numbers %}
+  <tr>
+    <td class="title">{{ n.e164 | pretty }}</td>
+    <td data-label="{{ _('Bezeichnung') }}"><input name="label" value="{{ n.label }}" form="num-{{ n.id }}" aria-label="{{ _('Bezeichnung für %(num)s', num=n.e164 | pretty) }}"></td>
+    <td data-label="{{ _('Aktiv') }}"><input type="checkbox" name="enabled" form="num-{{ n.id }}" {{ 'checked' if n.enabled }} aria-label="{{ _('%(num)s aktiv', num=n.e164 | pretty) }}"></td>
+    <td class="right"><div class="actions">
+        <form method="post" action="/nummern/{{ n.id }}" id="num-{{ n.id }}"><button>{{ _("Speichern") }}</button></form>
+        <form method="post" action="/nummern/{{ n.id }}/loeschen"><button class="danger">{{ _("Entfernen") }}</button></form></div></td>
+  </tr>
+  {% endfor %}
+</table>
+<form method="post" action="/leitungen/{{ trunk.id }}/nummern" class="card">
+  <h2>{{ _("Rufnummer hinzufügen") }}</h2>
+  <div class="grid2">
+    <label>{{ _("Rufnummer") }} <input name="e164" placeholder="030 1234567" required></label>
+    <label>{{ _("Bezeichnung") }} <input name="label" placeholder="{{ _('z. B. Büro') }}"></label>
+  </div>
+  <button>{{ _("Hinzufügen") }}</button>
+</form>
+<form method="post" action="/leitungen/{{ trunk.id }}/loeschen" class="danger-zone"><button class="danger">{{ _("Leitung löschen") }}</button></form>
+{% endif %}
+</div>
+{% endblock %}

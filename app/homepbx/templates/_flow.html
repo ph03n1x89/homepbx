@@ -1,0 +1,22 @@
+{# Anrufablauf als ruhige Textzeile: Schritt › Schritt › Schritt, Verzweigungen darunter eingerückt. #}
+{% macro steps(list) -%}
+<div class="fl-line">
+  {%- for st in list -%}
+  {%- if not loop.first %}<span class="fl-arrow" aria-hidden="true">›</span>{% endif -%}
+  {%- set tag = 'a' if st.href else 'span' -%}
+  <{{ tag }} class="fl-step{{ ' warn' if st.warn }}{{ ' end' if not st.kind }}"{% if st.href %} href="{{ st.href }}"{% endif %}>
+    {%- if st.warn %}<span class="fl-warn" aria-hidden="true">⚠</span>{% endif -%}
+    {%- if st.kind %}<span class="fl-kind">{{ st.kind }}</span>{% endif -%}
+    <span class="fl-title">{{ st.title }}</span>
+    {%- if st.detail %}<span class="fl-detail">{{ st.detail }}</span>{% endif -%}
+  </{{ tag }}>
+  {%- endfor -%}
+</div>
+{%- for st in list if st.branches %}
+<ul class="fl-branches">
+  {%- for b in st.branches %}
+  <li><span class="fl-key">{{ b.label }}</span><div class="fl-body">{{ steps(b.steps) }}</div></li>
+  {%- endfor %}
+</ul>
+{%- endfor %}
+{%- endmacro %}

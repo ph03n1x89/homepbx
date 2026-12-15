@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Notfall-Codes") }}{% endblock %}
+{% block content %}
+<h1>{{ _("Notfall-Codes") }}</h1>
+{% if new %}<p><span class="badge ok">{{ _("eingeschaltet") }}</span> {{ _("Die Zwei-Faktor-Anmeldung ist aktiv.") }}</p>{% endif %}
+<div class="card">
+  <p>{{ _("Mit diesen Codes kommst du hinein, wenn das Handy fehlt. Jeder Code gilt <strong>nur einmal</strong>.") }}
+     {{ _("Sie werden <strong>nur jetzt</strong> angezeigt: bitte ausdrucken oder im Passwort-Manager ablegen.") }}
+     {% if not new %}{{ _("Die bisherigen Notfall-Codes gelten nicht mehr.") }}{% endif %}</p>
+  <ol class="codes">{% for c in codes %}<li><code>{{ c }}</code></li>{% endfor %}</ol>
+  <p class="hint">HomePBX · {{ _("Benutzer %(name)s", name=user.username) }}</p>
+</div>
+<p><button type="button" class="print-button">{{ _("Drucken") }}</button> <a href="/konto" class="button">{{ _("Fertig") }}</a></p>
+{% endblock %}

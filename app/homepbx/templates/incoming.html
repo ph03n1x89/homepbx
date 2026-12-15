@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "_macros.html" import target_select, number_select %}
+{% block title %}{{ _("Eingehende Anrufe") }}{% endblock %}
+{% block content %}
+<h1>{{ _("Eingehende Anrufe") }}</h1>
+<p class="muted">{{ _("Wohin ein Anruf auf jede deiner Rufnummern geht. Für einen Anrufbeantworter die Nummer auf das Telefon leiten und beim Telefon unter „Anrufbeantworter“ die Mailbox einstellen.") }}</p>
+{% for n in numbers %}
+<form method="post" action="/eingehend/{{ n.id }}" class="card wide">
+  <div class="toolbar" style="margin:0">
+    <h2 class="grow" style="margin:0">{{ n.e164 | pretty }}{% if n.label %} <span class="muted">· {{ n.label }}</span>{% endif %}{% if not n.enabled %} <span class="badge">{{ _("aus") }}</span>{% endif %}</h2>
+  </div>
+  <div class="toolbar" style="margin:0">
+    <div class="grow">{{ target_select('target', targets, n.target_type, n.target_id, label=_('Ziel für %(num)s', num=n.e164 | pretty)) }}</div>
+    <button>{{ _("Speichern") }}</button>
+  </div>
+  <p class="hint" style="margin:0">{{ _("Ablauf:") }} {{ route(n.target_type, n.target_id) }}</p>
+</form>
+{% else %}
+<p class="card empty">{{ _('Noch keine Rufnummer. <a href="/leitungen">Leitung anlegen</a>') }}</p>
+{% endfor %}
+
+<h2>{{ _("Regeln nach Anrufer") }}</h2>
+<p class="muted">{{ _("Gelten vor den Zielen oben, z. B. „anonyme Anrufer auflegen“ oder eine Sperrliste.") }}</p>
+<table class="list">
+  <tr><th>{{ _("Anrufer") }}</th><th>{{ _("Gilt für") }}</th><th>{{ _("Ziel") }}</th><th><span class="sr-only">{{ _("Aktionen") }}</span></th></tr>
+  {% for r in rules %}
+  <tr><td class="title">{{ _('anonym (Nummer unterdrückt)') if r.match == 'anonymous' else _('beginnt mit %(prefix)s', prefix=r.match) }}</td>
+      <td data-label="{{ _('Gilt für') }}">{{ r.e164 | pretty if r.e164 else _('alle Rufnummern') }}</td>
+      <td data-label="{{ _('Ziel') }}">{{ target_label(r.target_type, r.target_id) }}</td>
+      <td class="right"><form method="post" action="/regeln/{{ r.id }}/loeschen"><button class="small danger">{{ _("Löschen") }}</button></form></td></tr>
+  {% else %}
+  <tr><td class="empty" colspan="4">{{ _("Keine Regeln.") }}</td></tr>
+  {% endfor %}
+</table>
+<form method="post" action="/regeln" class="card">
+  <h2>{{ _("Regel hinzufügen") }}</h2>
+  <div class="grid2">
+    <label>{{ _("Anrufer") }}
+      <select name="match"><option value="anonymous">{{ _("anonym (Nummer unterdrückt)") }}</option><option value="prefix">{{ _("Nummer beginnt mit …") }}</option></select>
+    </label>
+    <label>{{ _("Nummer oder Vorwahl") }} <input name="prefix" placeholder="{{ _('nur bei „beginnt mit“, z. B. 0900') }}"></label>
+  </div>
+  <div class="grid2">
+    <label>{{ _("Gilt für") }} {{ number_select('number_id', numbers, None, _('alle Rufnummern')) }}</label>
+    <label>{{ _("Ziel") }} {{ target_select('target', targets, 'hangup', None) }}</label>
+  </div>
+  <button class="primary">{{ _("Regel hinzufügen") }}</button>
+</form>
+{% endblock %}

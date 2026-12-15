@@ -1,0 +1,27 @@
+{% macro target_select(name, options, kind, tid, form=None, label=None) -%}
+<select name="{{ name }}"{% if form %} form="{{ form }}"{% endif %}{% if label %} aria-label="{{ label }}"{% endif %}>
+  {%- set current = (kind ~ ':' ~ (tid if tid is not none else '')) if kind else '' %}
+  {%- set ns = namespace(group=None) %}
+  {%- for o in options %}
+  {%- if o.group != ns.group %}{% if ns.group is not none %}</optgroup>{% endif %}<optgroup label="{{ o.group }}">{% set ns.group = o.group %}{% endif %}
+    <option value="{{ o.value }}" {{ 'selected' if o.value == current }}>{{ o.label }}</option>
+  {%- endfor %}
+  {%- if ns.group is not none %}</optgroup>{% endif %}
+</select>
+{%- endmacro %}
+
+{% macro number_select(name, numbers, selected, empty_label, form=None, label=None, id=None) -%}
+<select name="{{ name }}"{% if id %} id="{{ id }}"{% endif %}{% if form %} form="{{ form }}"{% endif %}{% if label %} aria-label="{{ label }}"{% endif %}>
+  <option value="">{{ empty_label }}</option>
+  {% for n in numbers %}
+  <option value="{{ n.id }}" {{ 'selected' if n.id == selected }}>{{ n.e164 | pretty }}{% if n.label %} ({{ n.label }}){% endif %}</option>
+  {% endfor %}
+</select>
+{%- endmacro %}
+
+{% macro status(s) -%}
+{% set ok = s in ('Registered', 'Avail') %}
+{% set off = s in ('aus', 'nicht verbunden', 'unbekannt') %}
+{% set texts = {'Registered': N_('angemeldet'), 'Avail': N_('verbunden'), 'Unregistered': N_('nicht angemeldet'), 'Rejected': N_('abgelehnt'), 'Unavail': N_('nicht erreichbar')} %}
+<span class="badge {{ 'ok' if ok else ('off' if off else 'bad') }}">{{ _(texts.get(s, s)) }}</span>
+{%- endmacro %}

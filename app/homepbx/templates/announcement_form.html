@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "_macros.html" import target_select %}
+{% block title %}{{ a.name if a else _('Neue Ansage') }}{% endblock %}
+{% block content %}
+<h1>{{ a.name if a else _('Neue Ansage als Ziel') }}</h1>
+<form method="post" action="{{ '/ansagen/%d' % a.id if a else '/ansagen' }}" class="card">
+  <label>{{ _("Name") }} <input name="name" value="{{ a.name if a else '' }}" placeholder="{{ _('z. B. Urlaubsansage') }}" required></label>
+  <label>{{ _("Audiodatei") }}
+    <select name="audio_id"><option value="">{{ _("bitte wählen") }}</option>
+      {% for f in files %}<option value="{{ f.id }}" {{ 'selected' if a and a.audio_id == f.id }}>{{ f.name }}</option>{% endfor %}
+    </select>
+  </label>
+  {% if not files %}<p class="hint">{{ _('Zuerst unter <a href="/ansagen">Ansagen</a> eine Audiodatei hochladen.') }}</p>{% endif %}
+  <label>{{ _("Danach geht der Anruf an") }} {{ target_select('then', targets, a.then_type if a else 'hangup', a.then_id if a else None) }}</label>
+  <div class="actions"><button class="primary">{{ _("Speichern") }}</button><a class="button" href="/ansagen">{{ _("Abbrechen") }}</a></div>
+</form>
+{% if a %}<form method="post" action="/ansagen/{{ a.id }}/loeschen" class="danger-zone"><button class="danger">{{ _("Ansage löschen") }}</button></form>{% endif %}
+{% endblock %}

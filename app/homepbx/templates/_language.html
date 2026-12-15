@@ -1,0 +1,16 @@
+{# Sprachwahl: Seitenleiste und Anmeldeseiten. Ohne JavaScript per Knopf, sonst sofort beim Wechsel. #}
+{% if languages()|length > 1 %}
+<form method="post" action="/sprache/waehlen" class="lang-switch">
+  <input type="hidden" name="next" value="{{ next_url }}">
+  <label for="lang-select">{{ _("Sprache") }}</label>
+  <div class="row">
+    <select id="lang-select" name="lang">
+      <option value="auto"{% if lang_choice == 'auto' %} selected{% endif %}>{{ _("Automatisch") }}</option>
+      {% for code, name in languages() %}
+      <option value="{{ code }}" lang="{{ code }}"{% if lang_choice == code %} selected{% endif %}>{{ name }}</option>
+      {% endfor %}
+    </select>
+    <button class="lang-go">{{ _("OK") }}</button>
+  </div>
+</form>
+{% endif %}

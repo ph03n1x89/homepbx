@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "_macros.html" import target_select %}
+{% block title %}{{ ivr.name if ivr else _('Neues Sprachmenü') }}{% endblock %}
+{% block content %}
+<h1>{{ ivr.name if ivr else _('Neues Sprachmenü') }}</h1>
+<form method="post" action="{{ '/sprachmenues/%d' % ivr.id if ivr else '/sprachmenues/neu' }}" class="card wide">
+  <label>{{ _("Name") }} <input name="name" value="{{ ivr.name if ivr else '' }}" required placeholder="{{ _('z. B. Hauptmenü') }}"></label>
+  <label>{{ _("Begrüßung (wird abgespielt, Tasten gehen schon währenddessen)") }}
+    <select name="audio_id"><option value="">{{ _("bitte wählen") }}</option>
+      {% for f in files %}<option value="{{ f.id }}" {{ 'selected' if ivr and ivr.audio_id == f.id }}>{{ f.name }}</option>{% endfor %}
+    </select>
+  </label>
+  {% if not files %}<p class="hint">{{ _('Zuerst unter <a href="/ansagen">Ansagen</a> eine Audiodatei hochladen.') }}</p>{% endif %}
+  <fieldset><legend>{{ _("Tasten") }}</legend>
+    <table class="kv ivr-keys">
+    {% for k in keys %}
+      {% set o = options.get(k) %}
+      <tr><th>{{ _("Taste %(key)s", key=k) }}</th><td>{{ target_select('key_' ~ k, targets, o.target_type if o else '', o.target_id if o else None, label=_('Ziel für Taste %(key)s', key=k)) }}</td></tr>
+    {% endfor %}
+    </table>
+  </fieldset>
+  <label class="check"><input type="checkbox" name="allow_direct_dial" {{ 'checked' if ivr and ivr.allow_direct_dial }}> {{ _("Anrufer dürfen interne Nummern direkt wählen") }}</label>
+  <label>{{ _("Warten auf eine Taste (Sekunden)") }} <input type="number" name="timeout" min="1" max="30" value="{{ ivr.timeout if ivr else 5 }}"></label>
+  <label>{{ _("Wiederholungen bei keiner oder falscher Eingabe") }} <input type="number" name="retries" min="0" max="5" value="{{ ivr.retries if ivr else 2 }}"></label>
+  <label>{{ _("Ansage bei falscher Taste (optional)") }}
+    <select name="invalid_audio_id"><option value="">{{ _("keine") }}</option>
+      {% for f in files %}<option value="{{ f.id }}" {{ 'selected' if ivr and ivr.invalid_audio_id == f.id }}>{{ f.name }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>{{ _("Danach, wenn nichts gewählt wurde") }} {{ target_select('timeout_target', targets[1:], ivr.timeout_type if ivr else 'hangup', ivr.timeout_id if ivr else None) }}</label>
+  <div class="actions"><button class="primary">{{ _("Speichern") }}</button><a class="button" href="/sprachmenues">{{ _("Abbrechen") }}</a></div>
+</form>
+{% if ivr %}<form method="post" action="/sprachmenues/{{ ivr.id }}/loeschen" class="danger-zone"><button class="danger">{{ _("Sprachmenü löschen") }}</button></form>{% endif %}
+{% endblock %}

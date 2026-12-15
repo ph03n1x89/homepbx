@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% from "_tabs.html" import calls_tabs, contacts_tabs with context %}
+{% block title %}{{ _("Statistik") }}{% endblock %}
+{% block content %}
+{{ calls_tabs("/statistik") }}
+<h1>{{ _("Statistik") }}</h1>
+<div class="toolbar">
+  {% for d, label in [(7, _('7 Tage')), (30, _('30 Tage')), (90, _('90 Tage')), (365, _('1 Jahr'))] %}
+  <a class="button{{ ' primary' if d == days }}" href="/statistik?tage={{ d }}">{{ label }}</a>
+  {% endfor %}
+</div>
+{% set t = s.totals %}
+<div class="tiles">
+  <div class="tile"><div class="big">{{ t.get('in', 0) }}</div><div class="label">{{ _("eingehend") }}</div></div>
+  <div class="tile {{ 'bad' if t.get('verpasst') }}"><div class="big">{{ t.get('verpasst', 0) }}</div><div class="label">{{ _("verpasst") }}</div></div>
+  <div class="tile"><div class="big">{{ t.get('Mailbox', 0) }}</div><div class="label">{{ _("auf Mailbox") }}</div></div>
+  <div class="tile"><div class="big">{{ t.get('out', 0) }}</div><div class="label">{{ _("ausgehend") }}</div></div>
+  <div class="tile"><div class="big">{{ t.get('intern', 0) }}</div><div class="label">{{ _("intern") }}</div></div>
+  <div class="tile"><div class="big">{{ fmt_minutes(t.get('seconds', 0)) }}</div><div class="label">{{ _("Gesprächszeit") }}{% if s.answer_rate is not none %} · {{ _("%(rate)s %% angenommen", rate=s.answer_rate) }}{% endif %}</div></div>
+</div>
+
+<h2>{{ _("Je Rufnummer") }}</h2>
+<table class="list">
+  <tr><th>{{ _("Rufnummer") }}</th><th>{{ _("Eingehend") }}</th><th>{{ _("Angenommen") }}</th><th>{{ _("Mailbox") }}</th><th>{{ _("Verpasst") }}</th><th>{{ _("Ausgehend") }}</th><th>{{ _("Gesprächszeit") }}</th></tr>
+  {% for n in per_number %}
+  <tr><td class="title">{{ n.label }}</td><td data-label="{{ _('Eingehend') }}">{{ n.get('in', 0) }}</td>
+      <td data-label="{{ _('Angenommen') }}">{{ n.get('angenommen', 0) }}</td><td data-label="{{ _('Mailbox') }}">{{ n.get('Mailbox', 0) }}</td>
+      <td data-label="{{ _('Verpasst') }}">{% if n.get('verpasst') %}<span class="badge bad">{{ n.verpasst }}</span>{% else %}0{% endif %}</td>
+      <td data-label="{{ _('Ausgehend') }}">{{ n.get('out', 0) }}</td><td data-label="{{ _('Gesprächszeit') }}">{{ fmt_minutes(n.get('seconds', 0)) }}</td></tr>
+  {% else %}
+  <tr><td class="empty" colspan="7">{{ _("Keine Anrufe im Zeitraum.") }}</td></tr>
+  {% endfor %}
+</table>
+
+<h2>{{ _("Verpasste Anrufe") }}</h2>
+<table class="list">
+  <tr><th>{{ _("Wann") }}</th><th>{{ _("Von") }}</th><th>{{ _("Auf Nummer") }}</th></tr>
+  {% for c in s.missed %}
+  <tr><td class="title">{{ c.start | datum }}</td><td data-label="{{ _('Von') }}">{{ c.caller or _('unbekannt') }}</td>
+      <td data-label="{{ _('Auf Nummer') }}">{{ numbers[c.number_id].e164 | pretty if c.number_id in numbers else '' }}</td></tr>
+  {% else %}
+  <tr><td class="empty" colspan="3">{{ _("Keine verpassten Anrufe. 🎉") }}</td></tr>
+  {% endfor %}
+</table>
+
+<h2>{{ _("Je Tag") }}</h2>
+<table class="days">
+  <tr><th>{{ _("Tag") }}</th><th class="num">{{ _("Ein") }}</th><th class="num">{{ _("Verpasst") }}</th><th class="num">{{ _("Aus") }}</th><th class="num">{{ _("Intern") }}</th><th class="bars-col"><span class="sr-only">{{ _("Verlauf") }}</span></th></tr>
+  {% for d in s.days if d.get('in') or d.get('out') or d.get('intern') or days <= 30 %}
+  {% set total = d.get('in', 0) + d.get('out', 0) + d.get('intern', 0) %}
+  <tr><td>{{ d.date | datum('weekday_day') }}</td>
+      <td class="num">{{ d.get('in', 0) }}</td>
+      <td class="num">{% if d.get('verpasst') %}<span class="badge bad">{{ d.verpasst }}</span>{% else %}0{% endif %}</td>
+      <td class="num">{{ d.get('out', 0) }}</td><td class="num">{{ d.get('intern', 0) }}</td>
+      <td class="bars-col"><div class="bars"><div class="bar" style="width:{{ (100 * total / s.peak) | round | int }}%"></div></div></td></tr>
+  {% endfor %}
+</table>
+<p class="muted">{{ _("Grundlage ist die Anrufliste von Asterisk. „Verpasst“ heißt: eingehend, von niemandem angenommen und nicht auf der Mailbox gelandet. Weitergeleitete Anrufe, die angenommen wurden, zählen als angenommen.") }}</p>
+{% endblock %}

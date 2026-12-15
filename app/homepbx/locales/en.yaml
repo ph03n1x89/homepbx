@@ -1,0 +1,1574 @@
+# HomePBX – English translation
+#
+# Key = German original text (source language), value = translation.
+# Empty or missing entries fall back to German. Texts with %(name)s placeholders must keep them;
+# plural entries are lists [singular, plural]. Check with: homepbx sprache pruefen en
+_meta:
+  name: English
+  date: '%Y-%m-%d'
+  datetime: '%Y-%m-%d %H:%M'
+  datetime_seconds: '%Y-%m-%d %H:%M:%S'
+  day_month: '%m-%d'
+  weekdays:
+  - Mon
+  - Tue
+  - Wed
+  - Thu
+  - Fri
+  - Sat
+  - Sun
+' (ungetestet)': ' (untested)'
+'%(days)s Tage %(hours)s Std.': '%(days)s days %(hours)s h'
+'%(field)s muss eine Zahl von %(lo)s bis %(hi)s sein.': '%(field)s must be a number from %(lo)s to %(hi)s.'
+'%(field)s „%(value)s“ ist kein gültiger Name bzw. keine gültige Adresse.': '%(field)s “%(value)s” is not a valid name or address.'
+'%(field)s „%(value)s“ ist unbekannt (e164, intl oder national).': '%(field)s “%(value)s” is unknown (e164, intl or national).'
+'%(field)s: bitte einen Namen oder eine IP-Adresse ohne Port angeben.': '%(field)s: please enter a name or an IP address without a port.'
+'%(field)s: enthält unzulässige Steuerzeichen (z. B. Zeilenumbruch).': '%(field)s: contains invalid control characters (e.g. a line break).'
+'%(hours)s Std.': '%(hours)s h'
+'%(hours)s Std. %(minutes)s Min.': '%(hours)s h %(minutes)s min'
+'%(label)s, eine pro Zeile': '%(label)s, one per line'
+'%(n)s gesamt': '%(n)s total'
+'%(n)s neu': '%(n)s new'
+'%(n)s von %(total)s angemeldet': '%(n)s of %(total)s registered'
+'%(n)s übersprungen (schon vorhanden oder ohne gültige Nummer).': '%(n)s skipped (already present or without a valid number).'
+'%(name)s löschen': Delete %(name)s
+'%(num)s Kontakt im Telefonbuch.':
+- '%(num)s contact in the phone book.'
+- '%(num)s contacts in the phone book.'
+'%(num)s Kontakt übernommen.':
+- '%(num)s contact imported.'
+- '%(num)s contacts imported.'
+'%(num)s Minute':
+- '%(num)s minute'
+- '%(num)s minutes'
+'%(num)s Paket aktualisierbar':
+- '%(num)s package can be updated'
+- '%(num)s packages can be updated'
+'%(num)s aktiv': '%(num)s active'
+'%(num)s ist gesperrt (Anrufer hört „Kein Anschluss“, ändern unter Sperrliste).': '%(num)s is blocked (caller hears “number not in service”, change under Block list).'
+'%(num)s sperren': Block %(num)s
+'%(num)s sperren? Der Anrufer hört dann „Kein Anschluss“. Das lässt sich unter Sperrliste jederzeit ändern.': Block %(num)s? The caller will then hear “number not in service”. You can change this under Block list at any time.
+'%(rate)s %% angenommen': '%(rate)s %% answered'
+'%(start)s–%(end)s – das Ende muss nach dem Beginn liegen.': '%(start)s–%(end)s – the end must be after the start.'
+'%(status)s seit %(since)s': '%(status)s since %(since)s'
+'%(what)s vom %(created)s wiederhergestellt (%(sounds)s Audiodateien). Der vorherige Stand liegt in %(file)s.': '%(what)s from %(created)s restored (%(sounds)s audio files). The previous state is in %(file)s.'
+'%(what)s: %(status)s, seit %(since)s (%(duration)s)': '%(what)s: %(status)s, since %(since)s (%(duration)s)'
+'%(what)s: wieder da nach %(duration)s (weg seit %(since)s)': '%(what)s: back after %(duration)s (gone since %(since)s)'
+'%(where)s (geschlossen)': '%(where)s (closed)'
+'%(where)s (geöffnet)': '%(where)s (open)'
+'%(where)s (keine Eingabe)': '%(where)s (no input)'
+'%(where)s (wenn keiner abnimmt)': '%(where)s (if nobody answers)'
+'%(where)s, Taste %(digit)s': '%(where)s, key %(digit)s'
+'%d.%m.%Y um %H:%M Uhr': '%Y-%m-%d at %H:%M'
+(aktuell %(pin)s, leer lassen = behalten): (currently %(pin)s, leave empty = keep)
+(gelöscht): (deleted)
+(leer = wird erzeugt): (empty = will be generated)
+'**Nummer': '**number'
+'*21 + Nummer': '*21 + number'
+'*22 oder #21': '*22 or #21'
++ Ansage als Ziel hinzufügen: + Add announcement as destination
++ Externes Ziel hinzufügen: + Add external destination
++ Fax-Ziel hinzufügen: + Add fax destination
++ Gruppe hinzufügen: + Add group
++ Kontakt hinzufügen: + Add contact
++ Leitung hinzufügen: + Add line
++ Mailbox hinzufügen: + Add mailbox
++ Nummer sperren: + Block number
++ Sprachmenü hinzufügen: + Add voice menu
++ Telefon hinzufügen: + Add phone
++ Vorwahl sperren: + Block prefix
++ Zeitplan hinzufügen: + Add time plan
++ ins Telefonbuch: + Add to phone book
++ neue Mailbox für dieses Telefon anlegen: + Create a new mailbox for this phone
+1 Jahr: 1 year
+1&1: 1&1
+1&1-Festnetz. Benutzername ist die Rufnummer mit 49 vorne (ohne 0 und ohne +).: 1&1 landline. The user name is the phone number with 49 in front (without 0 and without +).
+1. In der App hinzufügen: 1. Add in the app
+2. Bestätigen: 2. Confirm
+30 Tage: 30 days
+7 Tage: 7 days
+90 Tage: 90 days
+<strong>%(num)s</strong> Gespräch:
+- <strong>%(num)s</strong> call
+- <strong>%(num)s</strong> calls
+<strong>Konto</strong> (Account) → <strong>Registrierung</strong> öffnen und oben ein freies Konto wählen.: Open <strong>Account</strong> → <strong>Registration</strong> and pick a free account at the top.
+Abbrechen: Cancel
+'Ablauf:': 'Flow:'
+Abmelden: Sign out
+Absender-Adresse: Sender address
+Absender-Adresse „%(value)s“ ist kein Name, keine IP und kein Netz.: Source address “%(value)s” is not a name, an IP or a network.
+'Absender: die E-Mail-Adresse sieht nicht gültig aus.': 'Sender: the email address does not look valid.'
+'Achtung: Chrome trägt in das Passwortfeld des Telefons gern das gespeicherte Admin-Passwort ein. Vor dem Speichern prüfen.': 'Caution: Chrome likes to fill the saved admin password into the phone''s password field. Check before saving.'
+'Achtung: Diese Datei ist nicht verschlüsselt. Bitte neu mit Passwort herunterladen und die alte löschen.': 'Caution: this file is not encrypted. Please download it again with a password and delete the old one.'
+'Achtung: Eingetragen ist eine andere Adresse.': 'Caution: a different address is configured.'
+Administrator: Administrator
+Administrator „%(name)s“ angelegt.: Administrator “%(name)s” created.
+Adresse der Anlage für die Telefone: Address of the system for the phones
+Aktionen: Actions
+Aktiv: Active
+Aktive Gespräche: Active calls
+Aktiviert: Enabled
+Aktualisieren: Refresh
+Aktuelles Passwort: Current password
+Alle: All
+Alle Anrufe: All calls
+Alle Anrufe für dein Telefon gehen dorthin.: All calls for your phone go there.
+Alle Anrufe für dieses Telefon umleiten, z. B. *2101701234567: Forward all calls for this phone, e.g. *2101701234567
+Alle Rufnummern deines Anschlusses, mit Vorwahl.: All phone numbers of your line, with area code.
+Für Anbieter ohne eigene Vorlage. Alle SIP-Daten selbst eintragen (die stehen in den Zugangsdaten deines Anbieters).: For providers without their own template. Enter all SIP details yourself (they are in your provider's credentials).
+Alle Sterncodes: All star codes
+Alle Zugänge: All accounts
+? Alle ausgesperrt? Auf der Anlage hilft %(command)s, und <code>… homepbx admin NAME</code> macht einen Zugang wieder zum Administrator.
+: Everyone locked out? On the system, %(command)s helps, and <code>… homepbx admin NAME</code> makes an account an administrator again.
+Alle zeigen: Show all
+'Am Telefon abhören: *97.': 'Listen on the phone: *97.'
+'Am Telefon geht es auch: *76 schaltet um.': 'Also possible on the phone: *76 toggles it.'
+? Am besten eine eigene Mailbox, z. B. die für anonyme Anrufer. Gesperrte Anrufer landen dort, ohne dass ein Telefon klingelt.
+: Ideally a separate mailbox, e.g. the one for anonymous callers. Blocked callers end up there without any phone ringing.
+An: To
+Anbieter: Provider
+Anbieter wählen: Choose provider
+'Anbieter: %(name)s': 'Provider: %(name)s'
+Anderes Gerät: Other device
+Anderes Ziel: Other destination
+Anfrage von fremder Seite abgelehnt.: Request from a foreign site rejected.
+Angemeldet als <strong>%(name)s</strong>.: Signed in as <strong>%(name)s</strong>.
+Angenommen: Answered
+Anhören: Listen
+Anmelden: Sign in
+Anmeldename: User name
+Anmeldung gestoppt: Registration stopped
+Anonyme Anrufer: Anonymous callers
+Anonyme Anrufer sind gesperrt. Die Regel „anonym“ unter <a href="/eingehend">Eingehende Anrufe</a> greift dann nicht mehr.: Anonymous callers are blocked. The “anonymous” rule under <a href="/eingehend">Incoming calls</a> no longer applies.
+Anonyme Anrufer sind schon gesperrt.: Anonymous callers are already blocked.
+Anonyme Anrufer sperren: Block anonymous callers
+Anruf heranholen, der bei einem anderen Telefon klingelt, z. B. **101: Pick up a call ringing at another phone, e.g. **101
+Anrufbeantworter: Answering machine
+? 'Anrufbeantworter. Neue Nachrichten kommen per E-Mail und lassen sich hier anhören. Am Telefon: *97 für die eigene Mailbox, *98 für jede andere.'
+: 'Answering machine. New messages arrive by email and can be played here. On the phone: *97 for your own mailbox, *98 for any other.'
+Anrufe gehen direkt dorthin, wo sie sonst nach dem Klingeln landen (z. B. Mailbox), sonst besetzt.: Calls go straight to where they would otherwise end up after ringing (e.g. mailbox), otherwise busy.
+Anrufe heute: Calls today
+Anrufer: Caller
+Anrufer dürfen interne Nummern direkt wählen: Callers may dial internal numbers directly
+Anrufer hört: Caller hears
+Anrufliste: Call list
+Ansage: Announcement
+Ansage %(name)s: Announcement %(name)s
+Ansage angelegt.: Announcement created.
+Ansage bei falscher Taste (optional): Announcement for a wrong key (optional)
+Ansage für „Kein Anschluss“: Announcement for “number not in service”
+Ansage gelöscht.: Announcement deleted.
+Ansage löschen: Delete announcement
+Ansage „%(name)s“: Announcement “%(name)s”
+Ansage „%(name)s“ (danach): Announcement “%(name)s” (afterwards)
+'Ansage „%(name)s“: keine Audiodatei gewählt.': 'Announcement “%(name)s”: no audio file selected.'
+Ansagen: Announcements
+Ansagen als Ziel: Announcements as destination
+Anschluss: Connection
+Art: Type
+Art der Nummer: Number type
+Asterisk %(version)s verfügbar: Asterisk %(version)s available
+Asterisk hat die neue Konfiguration geladen.: Asterisk has loaded the new configuration.
+'Asterisk hat die neue Konfiguration nicht geladen: %(error)s': 'Asterisk did not load the new configuration: %(error)s'
+Asterisk ist gerade nicht erreichbar (%(error)s).: Asterisk is currently not reachable (%(error)s).
+Asterisk ist gerade nicht erreichbar (%(error)s). Der Status ist deshalb unbekannt.: Asterisk is currently not reachable (%(error)s). The status is therefore unknown.
+Asterisk ist gerade nicht erreichbar, die Namensanzeige gilt nach „Änderungen anwenden“.: Asterisk is currently not reachable; the caller name applies after “Apply changes”.
+Asterisk ist gerade nicht erreichbar, die Sperre gilt nach „Änderungen anwenden“.: Asterisk is currently not reachable; the block applies after “Apply changes”.
+Asterisk ist gerade nicht erreichbar. Ob die Rufnummern angemeldet sind, lässt sich deshalb nicht anzeigen.: Asterisk is currently not reachable, so it cannot be shown whether the phone numbers are registered.
+Asterisk ist gerade nicht erreichbar. Ob die Telefone verbunden sind, lässt sich deshalb nicht anzeigen.: Asterisk is currently not reachable, so it cannot be shown whether the phones are connected.
+Asterisk ist nicht erreichbar: Asterisk is not reachable
+? Asterisk ist selbst gebaut und kommt nicht über apt. Im Container als root im HomePBX-Ordner %(command)s ausführen. Das Skript prüft die Signatur des Downloads, baut im laufenden Betrieb und startet Asterisk erst neu, wenn kein Gespräch läuft. Vorher in Proxmox einen Snapshot anlegen.
+: Asterisk is built from source and does not come via apt. In the container, run %(command)s as root in the HomePBX folder. The script verifies the download's signature, builds while the system keeps running and only restarts Asterisk when no call is active. Take a snapshot in Proxmox first.
+Asterisk jetzt neu starten: Restart Asterisk now
+'Asterisk konnte nicht neu geladen werden: %(error)s': 'Asterisk could not be reloaded: %(error)s'
+'Asterisk nicht erreichbar:': 'Asterisk not reachable:'
+'Asterisk nicht erreichbar: %(error)s': 'Asterisk not reachable: %(error)s'
+Asterisk startet neu, sobald keine Gespräche mehr laufen.: Asterisk restarts as soon as no calls are active.
+'Auch *21*Nummer geht. Ziel: interne Nummer oder Rufnummer mit Vorwahl.': '*21*number works too. Destination: internal number or phone number with area code.'
+Auch per Besetztlampenfeld-Taste.: Also via a busy lamp field key.
+Audiodatei: Audio file
+Audiodatei gelöscht.: Audio file deleted.
+Audiodatei hochladen: Upload audio file
+Audiodateien: Audio files
+Auf Nummer: To number
+Auf den Telefonen: On the phones
+Auflegen: Hang up
+Aufnahme an die E-Mail anhängen: Attach recording to the email
+Aus: Out
+'Ausfüllen:': 'Fill in:'
+Ausgehend: Outgoing
+Ausgehende Anrufe: Outgoing calls
+Ausland: International
+Ausland und Sondernummern nur, wenn freigeschaltet: International and premium numbers only if enabled
+Auslandsgespräche erlauben: Allow international calls
+Auslandsnummern sind für dieses Telefon gesperrt.: International numbers are blocked for this phone.
+Ausschalten: Switch off
+Automatisch: Automatic
+Automatisch (wie Anlage bzw. Browser): Automatic (system or browser)
+Automatisch (wie das System): Automatic (like the system)
+Automatisch (wie im Browser eingestellt): Automatic (as set in the browser)
+Außerhalb: Outside
+Außerhalb geht der Anruf an: Outside hours the call goes to
+Bausteine: Building blocks
+Bearbeiten: Edit
+Begrüßung: Greeting
+Begrüßung (wird abgespielt, Tasten gehen schon währenddessen): Greeting (is played, keys work already while it plays)
+Bei Anruf: On call
+Bei der Anmeldung fragt HomePBX nach dem Passwort zusätzlich einen Code aus deiner Authenticator-App.: When signing in, HomePBX asks for a code from your authenticator app in addition to the password.
+Bei der Suche nach dem Verbindungsweg <strong>SIP UDP</strong> nehmen.: When choosing the connection type, take <strong>SIP UDP</strong>.
+? Bei jedem „Änderungen anwenden“ speichert HomePBX den kompletten Stand (die letzten %(n)s), dazu den Stand vor jeder Wiederherstellung (die letzten 5). Ältere fallen automatisch weg. Zurückspielen ersetzt die Konfiguration wie beim Wiederherstellen unten; der aktuelle Stand wird vorher gesichert. Benutzer dieser Oberfläche bleiben unverändert.
+: With every “Apply changes”, HomePBX saves the complete state (the last %(n)s), plus the state before every restore (the last 5). Older ones are removed automatically. Rolling back replaces the configuration like restoring below; the current state is saved first. Users of this interface stay unchanged.
+Bei „Benutzername / Login“ %(login)s eingeben, dazu das Passwort von oben.: Enter %(login)s under “User name / Login”, together with the password from above.
+? Bei „beginnt mit“ zählen alle Nummern mit diesem Anfang, z. B. 0900 (Mehrwertnummern) oder +44 (Großbritannien). Bei anonymen Anrufern bleibt das Feld leer.
+: With “starts with”, all numbers with this beginning count, e.g. 0900 (premium numbers) or +44 (United Kingdom). For anonymous callers the field stays empty.
+Beliebige Mailbox abhören (fragt nach Nummer und PIN): Listen to any mailbox (asks for number and PIN)
+'Benachrichtigen nach: Minuten von 1 bis 1440.': 'Notify after: minutes from 1 to 1440.'
+'Benachrichtigung an: die E-Mail-Adresse sieht nicht gültig aus.': 'Notification to: the email address does not look valid.'
+Benachrichtigungen: Notifications
+Benachrichtigungen gespeichert.: Notifications saved.
+'Benachrichtigungen: 0 (aus) oder 1 (an).': 'Notifications: 0 (off) or 1 (on).'
+'Benachrichtigungen: Telefone als Liste von IDs.': 'Notifications: phones as a list of IDs.'
+Benutzer: User
+Benutzer %(name)s: User %(name)s
+Benutzer hinzufügen: Add user
+Benutzer nicht gefunden.: User not found.
+Benutzer „%(name)s“ angelegt.: User “%(name)s” created.
+Benutzer „%(name)s“ entsperrt.: User “%(name)s” unlocked.
+Benutzer „%(name)s“ gelöscht.: User “%(name)s” deleted.
+Benutzer „%(name)s“ gesperrt.: User “%(name)s” locked.
+Benutzername: User name
+Benutzername (SIP-User) und Passwort stehen im easybell-Kundenportal unter Telefonie > Rufnummern / SIP-Zugangsdaten.: User name (SIP user) and password are in the easybell customer portal under Telephony > Phone numbers / SIP credentials.
+Benutzername (User Name): User name
+Benutzername / Authentifizierungsname: User name / authentication name
+Benutzername oder Passwort ist falsch.: User name or password is wrong.
+Benutzername und Auth-Name: User name and auth name
+'Benutzername: 2–40 Zeichen, nur Buchstaben, Ziffern und . _ - @': 'User name: 2–40 characters, only letters, digits and . _ - @'
+Beschriftung (Label): Label
+Besetzt: Busy
+Bezeichnung: Label
+Bezeichnung für %(num)s: Label for %(num)s
+Bis: Until
+Bitte angeben, womit die Nummern beginnen (z. B. 0900).: Please enter what the numbers start with (e.g. 0900).
+Bitte auswählen, was gesperrt werden soll.: Please choose what should be blocked.
+Bitte auswählen, was gesperrte Anrufer erleben.: Please choose what blocked callers experience.
+Bitte bestätigen, dass der aktuelle Stand ersetzt wird.: Please confirm that the current state will be replaced.
+Bitte den 6-stelligen Code aus deiner Authenticator-App eingeben.: Please enter the 6-digit code from your authenticator app.
+Bitte den Anfang mit 0 oder + angeben, z. B. 0900 oder +44.: Please enter the beginning with 0 or +, e.g. 0900 or +44.
+Bitte den Server (Registrar) eintragen.: Please enter the server (registrar).
+Bitte ein Passwort für die Sicherung vergeben. Ohne Passwort stünden alle Zugangsdaten lesbar in der Datei.: Please set a password for the backup. Without a password, all credentials would be readable in the file.
+Bitte eine Audiodatei auswählen.: Please choose an audio file.
+Bitte eine Datei auswählen.: Please choose a file.
+Bitte eine E-Mail-Adresse eintragen, an die die Benachrichtigungen gehen.: Please enter an email address that notifications should go to.
+Bitte eine Rolle wählen.: Please choose a role.
+Bitte eine Rufnummer angeben.: Please enter a phone number.
+Bitte eine Rufnummer eingeben.: Please enter a phone number.
+Bitte eine Vorwahl oder Nummer für die Regel angeben.: Please enter a prefix or number for the rule.
+Bitte eine Zielnummer eingeben.: Please enter a destination number.
+Bitte einen Namen angeben.: Please enter a name.
+Bitte mindestens eine Rufnummer angeben.: Please enter at least one phone number.
+Bitte mindestens einen Wochentag wählen.: Please choose at least one weekday.
+Bitte zuerst einen Mailserver eintragen und speichern.: Please enter and save a mail server first.
+Bitte über %(url)s aufrufen.: Please open via %(url)s.
+Code: Code
+Code aus der App oder Notfall-Code: Code from the app or recovery code
+Code eingeben: Enter code
+Code, den die App jetzt anzeigt: Code the app shows right now
+Codec-Liste ist ungültig.: The codec list is invalid.
+DTMF-Modus „%(value)s“ ist unbekannt.: DTMF mode “%(value)s” is unknown.
+Danach: Afterwards
+Danach bekommst du einmalig 10 Notfall-Codes. Andere angemeldete Sitzungen werden abgemeldet.: Afterwards you get 10 one-time recovery codes. Other signed-in sessions are signed out.
+Danach geht der Anruf an: Afterwards the call goes to
+Danach muss sich %(name)s neu anmelden.: '%(name)s will then have to sign in again.'
+Danach steht unten eine Einrichtungsanleitung passend zum Gerät.: Below you will then find setup instructions for the device.
+? Danach unter <b>Directory → Setting</b> „Remote Phone Book“ zu den Verzeichnissen hinzufügen. Wer die Adresse kennt, kann das Telefonbuch lesen – sie funktioniert nur im Heimnetz.
+: Then add “Remote Phone Book” to the directories under <b>Directory → Setting</b>. Anyone who knows the address can read the phone book – it only works in the home network.
+Danach, wenn nichts gewählt wurde: Afterwards, if nothing was dialled
+Darf alles einstellen, auch Leitungen, Benutzer, Sicherungen und Updates.: May configure everything, including lines, users, backups and updates.
+Darstellung: Appearance
+Darstellung & Sprache: Appearance & language
+Diagnose: Diagnostics
+Bereich wechseln: Switch section
+Das Asterisk-Log ist für HomePBX nicht lesbar.: HomePBX cannot read the Asterisk log.
+Das Passwort für Internet-Telefonie steht im 1&1 Control-Center unter Telefonie > Rufnummern.: The password for internet telephony is in the 1&1 Control Center under Telephony > Phone numbers.
+Das Passwort für die Sicherung braucht mindestens %(n)s Zeichen.: The backup password needs at least %(n)s characters.
+Das Passwort ist das „Persönliche Kennwort“ bzw. Telefonie-Passwort aus dem Telekom-Kundencenter.: The password is the “personal password” or telephony password from the Telekom customer centre.
+? Das Passwort ist der einzige Schlüssel. Ohne es lässt sich die Sicherung nicht mehr öffnen. Am besten im Passwort-Manager ablegen.
+: The password is the only key. Without it the backup can no longer be opened. Best keep it in a password manager.
+Das Passwort muss mindestens %(n)s Zeichen lang sein.: The password must be at least %(n)s characters long.
+Das Passwort passt nicht zu dieser Sicherung.: The password does not match this backup.
+Das Passwort stimmt nicht.: The password is wrong.
+Das Passwort wurde inzwischen geändert. Bitte neu anmelden.: The password has been changed in the meantime. Please sign in again.
+Das Telefon zeigt neue Nachrichten an; abhören mit *97.: The phone shows new messages; listen with *97.
+Das aktuelle Passwort stimmt nicht.: The current password is wrong.
+Das gewählte Ziel existiert nicht mehr.: The selected destination no longer exists.
+Datei: File
+Dauer: Duration
+Dein Passwort: Your password
+Dein Telefon hat keine Mailbox.: Your phone has no mailbox.
+Dein Telefon klingelt nicht.: Your phone does not ring.
+Deine HomePBX: Your HomePBX
+Deine eigene Rolle kannst du nicht ändern, damit du dich nicht aussperrst.: You cannot change your own role, so you don't lock yourself out.
+Den Benutzer „%(name)s“ gibt es schon.: The user “%(name)s” already exists.
+? Den Namen bei Anrufen zeigen beide schon ohne weiteres an. Zum Suchen und Wählen die <a href="/telefonbuch/export.vcf">vCard</a> öffnen und in die Kontakte übernehmen – Groundwire und Zoiper nutzen die Kontakte des Geräts.
+: Both already show the name on calls. To search and dial, open the <a href="/telefonbuch/export.vcf">vCard</a> and import it into the contacts – Groundwire and Zoiper use the device's contacts.
+Der Anmeldename enthält unzulässige Zeichen.: The user name contains invalid characters.
+Der Anrufer hört: The caller hears
+Der Anrufer hört das Besetztzeichen.: The caller hears the busy tone.
+Der Anrufer hört, dass es die Nummer nicht gibt. Werbe-Wählautomaten streichen sie dann oft.: The caller hears that the number does not exist. Robocallers then often remove it.
+Der Code stimmt nicht.: The code is wrong.
+Der Code stimmt nicht. Uhrzeit am Handy prüfen und den aktuellen Code eingeben.: The code is wrong. Check the time on the phone and enter the current code.
+Der Einrichtungsschlüssel stimmt nicht.: The setup key is wrong.
+Der Mitschnitt läuft noch etwa %(num)s Minute und stoppt dann von selbst.:
+- The capture keeps running for about %(num)s minute and then stops by itself.
+- The capture keeps running for about %(num)s minutes and then stops by itself.
+Der SIP-Benutzername enthält unzulässige Zeichen.: The SIP user name contains invalid characters.
+Der Schlüssel in der Sicherung ist ungültig.: The key in the backup is invalid.
+? Der Schlüssel steht am Ende der Installation. Du findest ihn auch in der Konsole des Containers mit %(command)s. Er gilt nur für diese eine Einrichtung.
+: The key is shown at the end of the installation. You can also find it in the container console with %(command)s. It is valid for this one setup only.
+'Der Stand konnte nicht gespeichert werden: %(error)s': 'The state could not be saved: %(error)s'
+Der bisherige Stand ist unverändert.: The previous state is unchanged.
+Der letzte aktive Administrator kann nicht gelöscht werden.: The last active administrator cannot be deleted.
+Der letzte aktive Administrator kann nicht gesperrt werden.: The last active administrator cannot be locked.
+? Der neue Stand ist gespeichert. Unter <a href="/sicherung#staende">Sicherung</a> kannst du jederzeit zu einem früheren Stand zurück.
+: The new state has been saved. Under <a href="/sicherung#staende">Backup</a> you can go back to an earlier state at any time.
+Details: Details
+Details zeigen „Leitungen & Nummern“, „Telefone“ und „Protokolle → Erreichbarkeit“ in der Oberfläche.: Details are shown under “Lines & numbers”, “Phones” and “Logs → Reachability” in the web interface.
+CompanyFlex SIP-Trunk (früher DeutschlandLAN SIP-Trunk). Eine Anmeldung für alle Rufnummern des Anlagenanschlusses.: CompanyFlex SIP trunk (formerly DeutschlandLAN SIP trunk). One registration for all phone numbers of the PBX line.
+? Die Anmeldung der Leitungen hat sich geändert. Telefone und Leitungen übernehmen das erst nach einem Neustart von Asterisk.
+: The registration of the lines has changed. Phones and lines only pick this up after restarting Asterisk.
+? 'Die CSV-Datei braucht eine Kopfzeile mit der Spalte „Name“ (wie beim Export: Name; Firma; Mobil; Privat; Geschäftlich; Sonstige).'
+: 'The CSV file needs a header line with the column “Name” (as in the export: Name; Firma; Mobil; Privat; Geschäftlich; Sonstige).'
+? Die Datei enthält alle Zugangsdaten (SIP-Passwörter, Telekom-Passwort, SMTP) und wird deshalb immer mit einem Passwort verschlüsselt.
+: The file contains all credentials (SIP passwords, Telekom password, SMTP) and is therefore always encrypted with a password.
+Die Datei enthält keinen hörbaren Ton.: The file contains no audible sound.
+Die Datei ist keine HomePBX-Sicherung.: The file is not a HomePBX backup.
+Die Datei ist keine vollständige HomePBX-Sicherung.: The file is not a complete HomePBX backup.
+Die Datei ist zu groß (höchstens 20 MB).: The file is too large (at most 20 MB).
+Die Datei ist zu groß (höchstens 5 MB).: The file is too large (at most 5 MB).
+Die Datei ließ sich nicht umwandeln.: The file could not be converted.
+'Die Datei wird noch verwendet: ': 'The file is still in use: '
+Die Datenbank in der Sicherung ist beschädigt.: The database in the backup is damaged.
+Die E-Mail-Adresse sieht nicht gültig aus.: The email address does not look valid.
+Die Mailbox-Nummer %(num)s ist schon vergeben.: Mailbox number %(num)s is already taken.
+Die Mitschnitt-Datei ist (noch) nicht lesbar. Sie entsteht beim ersten Mitschnitt.: The capture file is not readable (yet). It is created with the first capture.
+Die Nachricht hat keinen Empfänger.: The message has no recipient.
+Die Namensanzeige gilt nach „Änderungen anwenden“.: The caller name applies after “Apply changes”.
+Die Nummer darf nur aus 2 bis 6 Ziffern bestehen.: The number may only consist of 2 to 6 digits.
+? Wer die Oberfläche öffnen darf, steht nicht hier, sondern in /etc/default/homepbx (HOMEPBX_ALLOWED_NETS); „Heimnetze“ oben betrifft nur die Telefone. Mit einem Reverse-Proxy, der ein Zertifikat hat (z. B. Nginx Proxy Manager), kann sie zusätzlich nur noch per HTTPS erreichbar sein. Dann laufen Passwort und Anmeldung nie unverschlüsselt durchs Netz.
+: Who may open the web interface is not set here but in /etc/default/homepbx (HOMEPBX_ALLOWED_NETS); “Home networks” above only concerns the phones. With a reverse proxy that has a certificate (e.g. Nginx Proxy Manager) it can additionally be restricted to HTTPS. Then password and sign-in never travel unencrypted through the network.
+Die Oberfläche ist nur über den Proxy erreichbar.: The web interface can only be reached through the proxy.
+Die PIN muss aus 4 bis 10 Ziffern bestehen.: The PIN must consist of 4 to 10 digits.
+Die Rufnummer: The phone number
+Die Rufnummer ist ungültig.: The phone number is invalid.
+? Die SIP-Daten findest du in MeinVodafone unter „Meine Geräte / Eigener Router“ (Kabel) bzw. „Zugangsdaten Telefonie“ (DSL). Übernimm Registrar, Proxy und Benutzernamen genau so.
+: You find the SIP details in MeinVodafone under “Meine Geräte / Eigener Router” (cable) or “Zugangsdaten Telefonie” (DSL). Copy registrar, proxy and user name exactly.
+? 'Die SIP-Daten gibt es im o2-Kundenportal (Freie Routerwahl). Hinweis: Die o2-SIP-Server sind nur über die o2-DNS-Server auflösbar, und o2 erlaubt je Anschluss oft nur eine Anmeldung (Router ggf. abmelden).'
+: 'The SIP details are in the o2 customer portal (free router choice). Note: the o2 SIP servers can only be resolved via the o2 DNS servers, and o2 often allows only one registration per line (sign out the router if needed).'
+? 'Die Sicherung enthält die komplette Konfiguration: Leitungen, Rufnummern, Telefone, Gruppen, Mailboxen, Sprachmenüs, Zeitpläne, Ansagen (Audiodateien), Fax und Einstellungen. Nicht enthalten sind Mailbox-Nachrichten, die Anrufliste und die Benutzer dieser Oberfläche.'
+: 'The backup contains the complete configuration: lines, phone numbers, phones, groups, mailboxes, voice menus, time plans, announcements (audio files), fax and settings. Not included are mailbox messages, the call list and the users of this interface.'
+Die Sicherung ist beschädigt (Schema-Version).: The backup is damaged (schema version).
+Die Sicherung ist beschädigt (manifest.json).: The backup is damaged (manifest.json).
+Die Sicherung ist mit einem Passwort geschützt. Bitte das Passwort eingeben.: The backup is protected with a password. Please enter the password.
+'Die Sicherung ist nicht stimmig: ungültige Verweise in %(tables)s.': 'The backup is inconsistent: invalid references in %(tables)s.'
+Die Sicherung ist schon verschlüsselt.: The backup is already encrypted.
+Die Sicherung passt nicht zu dieser HomePBX-Version (%(error)s).: The backup does not fit this HomePBX version (%(error)s).
+Die Sicherung stammt von einer neueren HomePBX-Version. Bitte zuerst HomePBX aktualisieren.: The backup comes from a newer HomePBX version. Please update HomePBX first.
+Die Sperre gilt nach „Änderungen anwenden“.: The block applies after “Apply changes”.
+Die Stände liegen nur auf der Anlage. Zum Herunterladen werden sie mit einem Passwort verschlüsselt.: The saved states are only kept on the system. For download they are encrypted with a password.
+Die Telefonanlage antwortet gerade nicht. „Nicht stören“ und Umleitung lassen sich deshalb nicht anzeigen oder ändern.: The phone system is not responding right now, so “Do not disturb” and forwarding cannot be shown or changed.
+? Die Telefonbuch-Adresse dieser Anlage bleibt. Telefone, die noch die Adresse aus der Sicherung nutzen, bitte unter Telefonbuch neu einrichten.
+: The phone book address of this system stays. Phones that still use the address from the backup need to be set up again under Phone book.
+Die Telekom nennt sie „Zugangsnummer“ oder „Benutzername“.: Telekom calls it “Zugangsnummer” or “Benutzername”.
+Die Trefferzahlen kommen von Asterisk, das gerade nicht erreichbar ist.: The hit counts come from Asterisk, which is currently not reachable.
+? 'Die Weboberfläche des Telefons öffnen: im Browser die IP-Adresse des Telefons eingeben (steht am Telefon unter Menü → Status).'
+: 'Open the phone''s web interface: enter the phone''s IP address in the browser (shown on the phone under Menu → Status).'
+Die Weiterleiten-Taste des Telefons geht genauso.: The phone's transfer key works the same way.
+Die Zwei-Faktor-Anmeldung ist aktiv.: Two-factor sign-in is active.
+Die beiden Passwörter stimmen nicht überein.: The two passwords do not match.
+Die bisherigen Notfall-Codes gelten nicht mehr.: The previous recovery codes are no longer valid.
+Die eigene Zwei-Faktor-Anmeldung bitte unter „Mein Zugang“ ausschalten.: Please switch off your own two-factor sign-in under “My account”.
+'Die eingespielte Datei war nicht verschlüsselt: bitte löschen und künftig mit Passwort sichern.': 'The imported file was not encrypted: please delete it and back up with a password from now on.'
+Die interne Nummer %(num)s ist schon vergeben.: Internal number %(num)s is already taken.
+Die interne Nummer darf nur aus Ziffern bestehen.: The internal number may only consist of digits.
+Die interne Nummer ist schon vergeben.: The internal number is already taken.
+Die letzten 50 Anrufe, an denen dein Telefon beteiligt war.: The last 50 calls your phone was involved in.
+'Die Änderungen wurden nicht angewendet. Bitte zuerst das hier korrigieren:': 'The changes were not applied. Please fix this first:'
+? Diese Codes wählst du am Telefon wie eine normale Nummer. „Nicht stören“ und Umleitung wirken sofort und gelten nur für das Telefon, an dem du sie wählst.
+: You dial these codes on the phone like a normal number. “Do not disturb” and forwarding take effect immediately and only apply to the phone you dial them on.
+Diese Nummer steht schon auf der Sperrliste.: This number is already on the block list.
+Diese Rufnummer gibt es schon.: This phone number already exists.
+Diese Seite dürfen nur Administratoren öffnen.: Only administrators may open this page.
+Diese Sprache gibt es nicht.: This language does not exist.
+Diese Telefone klingeln: These phones ring
+? Diese Vorlage ist noch nicht mit einem echten Anschluss getestet. Wenn die Anmeldung nicht klappt, hilft das SIP-Log weiter.
+: This template has not been tested with a real line yet. If registration fails, the SIP log helps.
+"Hier gibt es keine Vorgaben: Alle Werte (Server, Transport, Anmeldename, Passwort) stammen aus den Zugangsdaten deines Anbieters. Wenn die Anmeldung nicht klappt, hilft das SIP-Log weiter.": "There are no presets here. All values (server, transport, login name, password) come from your provider's credentials. If registration fails, the SIP log helps."
+Dieser Zugang ist gesperrt.: This account is locked.
+Dieses Telefon gibt es nicht.: This phone does not exist.
+Dieses Telefon hat keine Rufnummer für ausgehende Anrufe, darum geht nur eine interne Umleitung.: This phone has no phone number for outgoing calls, so only internal forwarding is possible.
+Dir ist kein Telefon zugeordnet.: No phone is assigned to you.
+Dir ist noch kein Telefon zugeordnet. Bitte frag die Person, die die Telefonanlage verwaltet.: No phone is assigned to you yet. Please ask the person who manages the phone system.
+Drucken: Print
+Du bist gerade über %(url)s verbunden. Einschalten geht, wenn oben genau diese Adresse steht.: You are currently connected via %(url)s. Switching on works when exactly this address is entered above.
+Du kannst dich nicht selbst löschen.: You cannot delete yourself.
+Du kannst dich nicht selbst sperren.: You cannot lock yourself.
+Du kannst dir nicht selbst die Administrator-Rechte nehmen.: You cannot remove your own administrator rights.
+Dunkel: Dark
+E-Mail: Email
+E-Mail an: Email to
+E-Mail für empfangene Faxe: Email for received faxes
+E-Mail für neue Nachrichten: Email for new messages
+E-Mail-Einstellungen gespeichert.: Email settings saved.
+Echo-Test: Echo test
+'Echo-Test: du hörst dich selbst': 'Echo test: you hear yourself'
+'Eigene Ansage:': 'Own announcement:'
+Eigene Ansagen lädst du unter <a href="/ansagen">Ansagen</a> hoch. Sie werden nach dem Annehmen abgespielt.: Upload your own announcements under <a href="/ansagen">Announcements</a>. They are played after answering.
+Eigene Aufnahmen für Ansagen, Sprachmenüs und Mailbox-Begrüßungen.: Your own recordings for announcements, voice menus and mailbox greetings.
+Eigene Begrüßung als Audiodatei unter <a href="/ansagen">Ansagen</a> hochladen.: Upload your own greeting as an audio file under <a href="/ansagen">Announcements</a>.
+Eigene Mailbox abhören: Listen to own mailbox
+Eigene Rufnummer des Telefons: The phone's own phone number
+Eigene Vorwahl ohne 0: Own area code without 0
+'Eigene Vorwahl: nur Ziffern, ohne führende 0, z. B. 30.': 'Own area code: digits only, without leading 0, e.g. 30.'
+Eigener Provider: Custom provider
+Eigenes Passwort und Zwei-Faktor änderst du unter <a href="/konto">Mein Zugang</a>.: Change your own password and two-factor under <a href="/konto">My account</a>.
+Ein: In
+Ein Benutzer braucht ein Telefon, das ihm gehört.: A user needs a phone that belongs to them.
+Ein Paket verlangt einen Neustart des Containers. Laufende Gespräche brechen dabei ab.: A package requires a restart of the container. Ongoing calls will be dropped.
+Ein Piepton = an, zwei Pieptöne = aus.: One beep = on, two beeps = off.
+Ein Telefon kann nicht auf sich selbst umleiten.: A phone cannot forward to itself.
+? 'Ein nicht erreichbares Telefon klingelt bei Anrufen nicht. Häufige Ursachen: Telefon aus oder ohne Netz, App beendet, WLAN gewechselt.'
+: 'An unreachable phone does not ring on calls. Common causes: phone off or without network, app closed, Wi-Fi changed.'
+Eine Gruppe lässt mehrere Telefone klingeln, gleichzeitig oder nacheinander.: A group lets several phones ring, at the same time or one after another.
+Eine Leitung ist dein Konto bei einem Telefonanbieter, mit einer oder mehreren Rufnummern.: A line is your account with a telephone provider, with one or more phone numbers.
+Eine Nummer außerhalb der Anlage, z. B. ein Handy, an die Anrufe weitergeleitet werden können.: A number outside the system, e.g. a mobile phone, to which calls can be forwarded.
+Eine Rufnummer je Leitung (1&1 vergibt je Rufnummer eigene Zugangsdaten).: One phone number per line (1&1 issues separate credentials per phone number).
+Eine Rufnummer je Leitung.: One phone number per line.
+'Eingabe unvollständig: Bitte alle Pflichtfelder ausfüllen.': 'Input incomplete: please fill in all required fields.'
+Eingehend: Incoming
+Eingehende Anrufe: Incoming calls
+'Eingeschaltet: Aufrufe über http:// werden auf %(url)s umgeleitet.': 'Switched on: requests via http:// are redirected to %(url)s.'
+Einrichten: Set up
+Einrichtungsschlüssel: Setup key
+Einschalten: Switch on
+Einschalten geht nur, wenn du diese Seite gerade über die HTTPS-Adresse geöffnet hast. So kannst du dich nicht aussperren.: Switching on only works if you opened this page via the HTTPS address. That way you cannot lock yourself out.
+Einstellungen: Settings
+Empfangen: Received
+Empfangene Faxe: Received faxes
+? Empfangene Faxe kommen als PDF per E-Mail. Ein Fax-Ziel ordnest du unter <a href="/eingehend">Eingehende Anrufe</a> einer Rufnummer zu.
+: Received faxes arrive as PDF by email. Assign a fax destination to a phone number under <a href="/eingehend">Incoming calls</a>.
+Empfänger: Recipient
+Entfernen: Remove
+Entsperren: Unlock
+Entwarnung, wenn es wieder verbunden ist: All-clear when it is connected again
+Entwarnung, wenn sie wieder angemeldet ist: All-clear when it is registered again
+Ergebnis: Result
+Erreichbarkeit: Reachability
+? Ersetzt die komplette Konfiguration durch die der Sicherung und lädt Asterisk neu. Laufende Gespräche bleiben bestehen. Vorher wird der aktuelle Stand automatisch gesichert.
+: Replaces the complete configuration with the one from the backup and reloads Asterisk. Ongoing calls continue. The current state is backed up automatically first.
+'Erste Zeile: Hauptrufnummer (Stammnummer mit Durchwahl), danach weitere.': 'First line: main number (base number with extension), then others.'
+'Erste Zeile: Hauptrufnummer.': 'First line: main number.'
+Es gibt Änderungen, die noch nicht aktiv sind.: There are changes that are not active yet.
+Es ist kein Mailserver eingetragen.: No mail server is configured.
+Es ist keine Absender-Adresse eingetragen.: No sender address is configured.
+Es ist noch kein Mailserver eingetragen. <a href="/einstellungen">Einstellungen → E-Mail</a>: No mail server is configured yet. <a href="/einstellungen">Settings → Email</a>
+? Es ist noch kein Mailserver eingetragen. Nachrichten werden gespeichert, aber nicht verschickt. <a href="/einstellungen">Einstellungen → E-Mail</a>
+: No mail server is configured yet. Messages are saved but not sent. <a href="/einstellungen">Settings → Email</a>
+Es ist noch keine Taste belegt.: No key is assigned yet.
+Es muss mindestens ein aktiver Administrator bleiben.: At least one active administrator must remain.
+Es sind noch keine Zeiten eingetragen.: No times have been entered yet.
+Exportieren: Export
+Externe Adresse: External address
+Externe Adresse (DynDNS-Name oder feste IP): External address (DynDNS name or fixed IP)
+Externe Ziele: External destinations
+Externe Ziele bitte mit Vorwahl eingeben, z. B. 0170…: Please enter external destinations with area code, e.g. 0170…
+Externes Ziel: External destination
+Externes Ziel angelegt. Jetzt kannst du es als Ziel auswählen.: External destination created. You can now choose it as a destination.
+Externes Ziel gelöscht.: External destination deleted.
+Externes Ziel löschen: Delete external destination
+Externes Ziel „%(name)s“: External destination “%(name)s”
+'Externes Ziel „%(name)s“: keine Rufnummer für die Weiterleitung gewählt.': 'External destination “%(name)s”: no phone number selected for forwarding.'
+Fax: Fax
+Fax gelöscht.: Fax deleted.
+'Fax konnte nicht in PDF umgewandelt werden: %(error)s': 'The fax could not be converted to PDF: %(error)s'
+Fax vom %(time)s endgültig löschen? Die Kopie in deiner E-Mail bleibt erhalten.: Permanently delete the fax from %(time)s? The copy in your email is kept.
+Fax vom %(time)s löschen: Delete fax from %(time)s
+Fax von %(who)s (%(num)s Seite):
+- Fax from %(who)s (%(num)s page)
+- Fax from %(who)s (%(num)s pages)
+Fax von %(who)s (? Seiten): Fax from %(who)s (? pages)
+Fax von %(who)s konnte nicht empfangen werden: Fax from %(who)s could not be received
+'Fax „%(name)s“: Die E-Mail-Adresse sieht nicht gültig aus.': 'Fax “%(name)s”: the email address does not look valid.'
+Fax-Empfang: Fax reception
+Fax-Ziel: Fax destination
+Fax-Ziel angelegt. Jetzt unter „Eingehende Anrufe“ einer Rufnummer zuordnen.: Fax destination created. Now assign it to a phone number under “Incoming calls”.
+Fax-Ziel gelöscht.: Fax destination deleted.
+Fax-Ziel löschen: Delete fax destination
+Fax-Ziele: Fax destinations
+Fertig: Done
+Festnetz und Handy in Deutschland gehen immer: Landline and mobile numbers in Germany always work
+Festnetz-Rufnummern eines Telekom-Anschlusses, jede Rufnummer meldet sich einzeln an.: Landline numbers of a Telekom line, each phone number registers separately.
+Filter: Filter
+Filter, z. B. 5550104 oder 200: Filter, e.g. 5550104 or 200
+'Filter: Rufnummer, Gerät, IP, Call-ID …': 'Filter: phone number, device, IP, Call-ID …'
+Filtern: Filter
+Firma (optional): Company (optional)
+'Fragt Zoiper nach „Hostname / Provider“: %(host)s. Authentifizierung und Outbound-Proxy leer lassen bzw. überspringen.': 'If Zoiper asks for “Hostname / Provider”: %(host)s. Leave authentication and outbound proxy empty or skip them.'
+From-Domain (optional): From domain (optional)
+Funktionen: Features
+Für Benutzer nötig. Administratoren können sich ein Telefon zuordnen, dann haben sie „Mein Telefon“ im Menü.: Required for users. Administrators can assign themselves a phone; they then have “My phone” in the menu.
+? 'Für Besetztlampen auf einer Taste: Typ „BLF“, Wert = interne Nummer, Erweiterung <code>**</code> (dann holt ein Druck einen klingelnden Anruf heran).'
+: 'For busy lamps on a key: type “BLF”, value = internal number, extension <code>**</code> (then pressing it picks up a ringing call).'
+Für Mailbox- und Fax-Mails ist noch kein Mailserver eingetragen (Einstellungen → E-Mail).: No mail server is configured yet for mailbox and fax emails (Settings → Email).
+? Für Mailbox-Nachrichten, Faxe, Benachrichtigungen und die Test-E-Mail. Für Mailbox-Mails danach „Änderungen anwenden“. Die Ansagen am Telefon sind eigene Audiodateien und bleiben, wie sie sind.
+: For mailbox messages, faxes, notifications and the test email. For mailbox emails, “Apply changes” afterwards. The announcements on the phone are your own audio files and stay as they are.
+Für Nummern, die ohne Vorwahl eingegeben oder gewählt werden.: For numbers entered or dialled without an area code.
+Für den Versand muss unten ein Mailserver eingetragen sein.: For sending, a mail server must be configured below.
+? Für „Still auf die Mailbox“ zuerst auf der <a href="/sperrliste">Sperrliste</a> eine Mailbox wählen, sonst hört der Anrufer besetzt.
+: For “Silently to the mailbox”, first choose a mailbox on the <a href="/sperrliste">Block list</a>, otherwise the caller hears busy.
+Gelten vor den Zielen oben, z. B. „anonyme Anrufer auflegen“ oder eine Sperrliste.: Apply before the destinations above, e.g. “hang up on anonymous callers” or a block list.
+Gerade kein Gespräch.: No call right now.
+Gerade nicht erreichbar: Currently not reachable
+Gerät: Device
+Geräte: Devices
+Geschäftlich: Work
+Gespeichert.: Saved.
+Gespeichert. Damit die Benachrichtigungen ankommen, bitte unten noch den Mailserver eintragen.: Saved. For the notifications to arrive, please also configure the mail server below.
+Gespeichert. Die Oberfläche ist jetzt nur noch per HTTPS erreichbar.: Saved. The web interface can now only be reached via HTTPS.
+Gespeichert. Es werden keine Benachrichtigungen verschickt.: Saved. No notifications will be sent.
+'Gespeichert: „%(name)s“ ist %(role)s.': 'Saved: “%(name)s” is %(role)s.'
+Gespeicherte Passwörter in der Sicherung lassen sich nicht entschlüsseln.: Stored passwords in the backup cannot be decrypted.
+Gespeicherte Stände auf der Anlage: Saved states on the system
+Gespeicherten Stand herunterladen: Download saved state
+Gespeichertes Passwort entfernen: Remove stored password
+Gesperrt: Locked
+Gesperrt.: Blocked.
+Gesperrte Zugänge können sich nicht anmelden.: Locked accounts cannot sign in.
+Gespräche: Calls
+Gesprächspartner: Other party
+Gesprächszeit: Talk time
+'Geänderte Asterisk-Dateien:': 'Changed Asterisk files:'
+Gilt für: Applies to
+? Gilt für alle, die nicht selbst eine Sprache gewählt haben. Jeder Benutzer kann in der Seitenleiste oder unter „Mein Zugang“ umschalten.
+: Applies to everyone who has not chosen a language themselves. Every user can switch in the sidebar or under “My account”.
+Gilt für deinen Zugang auf allen Geräten. Umschalten geht auch jederzeit unten in der Seitenleiste.: Applies to your account on all devices. You can also switch at any time at the bottom of the sidebar.
+Gleichzeitig angemeldete Geräte: Devices signed in at the same time
+Groundwire (Smartphone): Groundwire (smartphone)
+? 'Grundlage ist die Anrufliste von Asterisk. „Verpasst“ heißt: eingehend, von niemandem angenommen und nicht auf der Mailbox gelandet. Weitergeleitete Anrufe, die angenommen wurden, zählen als angenommen.'
+: 'Based on the Asterisk call list. “Missed” means: incoming, answered by nobody and not ended up on the mailbox. Forwarded calls that were answered count as answered.'
+Gruppe: Group
+Gruppe %(name)s (%(sec)s s): Group %(name)s (%(sec)s s)
+Gruppe gelöscht.: Group deleted.
+Gruppe löschen: Delete group
+Gruppe „%(name)s“: Group “%(name)s”
+Gruppe „%(name)s“ (wenn keiner abnimmt): Group “%(name)s” (if nobody answers)
+Gruppe „%(name)s“ hat keine Telefone.: Group “%(name)s” has no phones.
+Gruppen: Groups
+Größe: Size
+Gut zum Prüfen von Ton und Verzögerung.: Good for checking sound and delay.
+HTTPS-Adresse der Oberfläche: HTTPS address of the web interface
+'HTTPS-Adresse: bitte so angeben: https://pbx.example.org (ohne Pfad).': 'HTTPS address: please enter it like this: https://pbx.example.org (without a path).'
+? 'Hallo ${VM_NAME},
+
+
+  in deiner Mailbox ${VM_MAILBOX} ist eine neue Nachricht (${VM_DUR} lang) von ${VM_CALLERID}, eingegangen am ${VM_DATE}.
+
+
+  Die Aufnahme hängt an dieser E-Mail.
+
+
+  Deine HomePBX
+
+  '
+: 'Hello ${VM_NAME},
+
+
+  there is a new message (${VM_DUR} long) from ${VM_CALLERID} in your mailbox ${VM_MAILBOX}, received on ${VM_DATE}.
+
+
+  The recording is attached to this email.
+
+
+  Your HomePBX
+
+  '
+? 'Hallo,
+
+
+  Entwarnung:'
+: 'Hello,
+
+
+  all clear:'
+? 'Hallo,
+
+
+  diese Test-E-Mail zeigt: HomePBX kann E-Mails verschicken.
+
+  Mailbox-Nachrichten und Faxe kommen auf diesem Weg bei dir an.
+
+
+  Deine HomePBX
+
+  '
+: 'Hello,
+
+
+  this test email shows: HomePBX can send emails.
+
+  Mailbox messages and faxes reach you this way.
+
+
+  Your HomePBX
+
+  '
+? 'Hallo,
+
+
+  ein Fax von %(who)s ist eingegangen. Es hängt als PDF an.
+
+
+  Deine HomePBX
+
+  '
+: 'Hello,
+
+
+  a fax from %(who)s has arrived. It is attached as a PDF.
+
+
+  Your HomePBX
+
+  '
+? 'Hallo,
+
+
+  folgendes ist gerade nicht erreichbar:'
+: 'Hello,
+
+
+  the following is currently not reachable:'
+? 'Hallo,
+
+
+  von %(who)s kam ein Fax-Anruf, der Empfang ist aber fehlgeschlagen (Status: %(status)s).
+
+
+  Deine HomePBX
+
+  '
+: 'Hello,
+
+
+  there was a fax call from %(who)s, but receiving it failed (status: %(status)s).
+
+
+  Your HomePBX
+
+  '
+Handy nicht zur Hand? Einen deiner Notfall-Codes (z. B. ABCDE-FGHJK) eingeben. Jeder gilt nur einmal.: Phone not at hand? Enter one of your recovery codes (e.g. ABCDE-FGHJK). Each one works only once.
+'Handy verloren und keine Notfall-Codes? Ein anderer Benutzer kann es unter „Benutzer“ ausschalten, oder auf der Anlage:': 'Lost your phone and no recovery codes? Another user can switch it off under “Users”, or on the system:'
+Hauptmenü: Main menu
+Heimnetze, durch Komma getrennt: Home networks, separated by commas
+'Heimnetze: „%(net)s“ ist kein gültiges Netz (z. B. 192.168.1.0/24).': 'Home networks: “%(net)s” is not a valid network (e.g. 192.168.1.0/24).'
+Hell: Light
+Herunterladen: Download
+'Hilft bei der Fehlersuche: Warum meldet sich eine Leitung nicht an, warum klingelt ein Telefon nicht?': 'Helps with troubleshooting: why does a line not register, why does a phone not ring?'
+Hinweis: Note
+Hinzufügen: Add
+Hochladen: Upload
+? HomePBX prüft alle 30 Sekunden, ob deine Rufnummern beim Anbieter angemeldet und die Telefone verbunden sind. Ist etwas länger weg, kommt eine E-Mail. Kurze Aussetzer, etwa beim Neustart der Anlage, lösen keine Mail aus. Jeden Wechsel zeigt <a href="/protokolle/erreichbarkeit">Protokolle → Erreichbarkeit</a>.
+: HomePBX checks every 30 seconds whether your phone numbers are registered with the provider and the phones are connected. If something is gone for longer, an email is sent. Short drop-outs, e.g. when the system restarts, do not trigger an email. Every change is shown under <a href="/protokolle/erreichbarkeit">Logs → Reachability</a>.
+'HomePBX: %(n)s Leitungen ausgefallen': 'HomePBX: %(n)s lines down'
+'HomePBX: %(n)s Leitungen wieder da': 'HomePBX: %(n)s lines back'
+'HomePBX: %(n)s Leitungen/Telefone ausgefallen': 'HomePBX: %(n)s lines/phones down'
+'HomePBX: %(n)s Leitungen/Telefone wieder da': 'HomePBX: %(n)s lines/phones back'
+'HomePBX: %(n)s Telefone ausgefallen': 'HomePBX: %(n)s phones down'
+'HomePBX: %(n)s Telefone wieder da': 'HomePBX: %(n)s phones back'
+'HomePBX: Leitung %(name)s ist abgemeldet': 'HomePBX: line %(name)s is unregistered'
+'HomePBX: Leitung %(name)s ist wieder angemeldet': 'HomePBX: line %(name)s is registered again'
+'HomePBX: Telefon %(name)s ist nicht erreichbar': 'HomePBX: phone %(name)s is not reachable'
+'HomePBX: Telefon %(name)s ist wieder erreichbar': 'HomePBX: phone %(name)s is reachable again'
+'HomePBX: Test-E-Mail': 'HomePBX: test email'
+'Im Telefon oder in der App ein neues SIP-Konto anlegen und diese Werte eintragen:': 'Create a new SIP account in the phone or app and enter these values:'
+'In Groundwire: Einstellungen → Konten → <strong>+</strong> → <strong>Generic SIP Account</strong>.': 'In Groundwire: Settings → Accounts → <strong>+</strong> → <strong>Generic SIP Account</strong>.'
+In Zoiper ein neues Konto hinzufügen (beim ersten Start fragt Zoiper danach, sonst Einstellungen → Konten → Hinzufügen).: Add a new account in Zoiper (Zoiper asks for it on first start, otherwise Settings → Accounts → Add).
+In der Datei steht keine vCard.: The file contains no vCard.
+In der Datei wurden keine Kontakte mit Rufnummer gefunden.: No contacts with a phone number were found in the file.
+In der Zeit: During the hours
+In der Zeit geht der Anruf an: During the hours the call goes to
+Installiert: Installed
+Intern: Internal
+Interne Nummer: Internal number
+Interne Nummer %(number)s ist doppelt vergeben.: Internal number %(number)s is used twice.
+Interne Nummer (optional): Internal number (optional)
+? 'Interne Nummer oder Rufnummer mit Vorwahl. Auslands- und Sondernummern gehen nur, wenn sie für dein Telefon freigeschaltet sind. Am Telefon: *21 + Nummer, aus mit *22.'
+: 'Internal number or phone number with area code. International and premium numbers only work if they are enabled for your phone. On the phone: *21 + number, off with *22.'
+'Interne Nummer: 2 bis 5 Ziffern.': 'Internal number: 2 to 5 digits.'
+Interner Fehler beim Erzeugen (%(error)s).: Internal error while generating (%(error)s).
+Ja, den aktuellen Stand ersetzen: Yes, replace the current state
+Je Rufnummer: Per phone number
+Je Tag: Per day
+Jede Rufnummer einzeln anmelden: Register each phone number separately
+? Jeder Wechsel zwischen erreichbar und nicht erreichbar, von Leitungen (beim Anbieter angemeldet) und Telefonen (mit der Anlage verbunden). Geprüft wird alle 30 Sekunden.
+: Every change between reachable and not reachable, of lines (registered with the provider) and phones (connected to the system). Checked every 30 seconds.
+Jedes Telefon, Softphone oder Handy-App bekommt hier eine interne Nummer und eigene Zugangsdaten.: Every phone, softphone or mobile app gets an internal number and its own credentials here.
+Jetzt: Now
+Jetzt prüfen: Check now
+Kein Telefon klingelt, der Anrufer landet auf der Mailbox für gesperrte Anrufer.: No phone rings, the caller ends up on the mailbox for blocked callers.
+Kein Zugriff: No access
+Keine Anrufe im Zeitraum.: No calls in this period.
+Keine Auswahl: No selection
+Keine Nachrichten.: No messages.
+Keine Regeln.: No rules.
+Keine oder zu große Datei.: No file or file too large.
+Keine passenden Meldungen.: No matching messages.
+Keine verpassten Anrufe. 🎉: No missed calls. 🎉
+Keine Änderungen an der Konfiguration.: No changes to the configuration.
+Keiner nimmt ab: Nobody answers
+Klingeldauer in Sekunden: Ring time in seconds
+Klingeln: Ringing
+Kontakt angelegt.: Contact created.
+Kontakt gelöscht.: Contact deleted.
+Kontakt löschen: Delete contact
+Kontakte übernehmen: Import contacts
+'Kopie der vorherigen Dateien:': 'Copy of the previous files:'
+Leer lassen, um die Adresse aus der Browserzeile zu verwenden.: Leave empty to use the address from the browser's address bar.
+Leer lassen, um die automatisch erkannte Adresse <strong>%(address)s</strong> zu verwenden.: Leave empty to use the automatically detected address <strong>%(address)s</strong>.
+Leere Felder werden ignoriert. Ohne Vorwahl gilt die eigene Ortsvorwahl aus den Einstellungen.: Empty fields are ignored. Without an area code, your own local area code from the settings applies.
+Leere Zeilen werden ignoriert. Für mehr Zeilen einfach speichern, dann erscheinen neue.: Empty lines are ignored. For more lines simply save, then new ones appear.
+Lege den ersten Zugang für die Verwaltung an. Weitere Benutzer kannst du später unter „Benutzer“ hinzufügen.: Create the first account for administration. You can add more users later under “Users”.
+? Leitet Anrufe je nach Wochentag und Uhrzeit unterschiedlich weiter. Mit dem Schalter lässt sich ein Plan von Hand übersteuern.
+: Forwards calls differently depending on weekday and time. The switch lets you override a plan manually.
+Leitung: Line
+Leitung %(name)s: Line %(name)s
+Leitung aktiv: Line active
+Leitung aktiv (Line Active): Line active (Line Active)
+Leitung angelegt.: Line created.
+Leitung aus: Line off
+Leitung belegt: Line congested
+Leitung gelöscht.: Line deleted.
+Leitung löschen: Delete line
+Leitung „%(name)s“: Line “%(name)s”
+'Leitung „%(name)s“: Anmeldename fehlt.': 'Line “%(name)s”: user name missing.'
+'Leitung „%(name)s“: Server fehlt.': 'Line “%(name)s”: server missing.'
+Leitungen: Lines
+Leitungen & Nummern: Lines & numbers
+Letzte Anmeldung: Last sign-in
+Letzte Anrufe: Recent calls
+'Ländervorwahl: 1 bis 3 Ziffern, z. B. 49.': 'Country code: 1 to 3 digits, e.g. 49.'
+Länge: Length
+Löschen: Delete
+'Löschen nicht möglich: %(error)s': 'Cannot delete: %(error)s'
+M-net SIP-Trunk: M-net SIP trunk
+M-net SIP-Trunk mit Anmeldung. Rufnummern im Format +49…, Server business.mnet-voip.de.: M-net SIP trunk with registration. Phone numbers in the format +49…, server business.mnet-voip.de.
+MP3, M4A, WAV oder OGG, höchstens 20 MB. HomePBX wandelt sie passend um.: MP3, M4A, WAV or OGG, at most 20 MB. HomePBX converts them as needed.
+Mail verschickt: Email sent
+'Mail-Benutzername: enthält unzulässige Zeichen.': 'Mail user name: contains invalid characters.'
+'Mail-Einstellungen nicht lesbar: %(error)s': 'Mail settings not readable: %(error)s'
+Mailbox: Mailbox
+Mailbox %(n)s: Mailbox %(n)s
+Mailbox %(number)s: Mailbox %(number)s
+Mailbox dieses Telefons: This phone's mailbox
+Mailbox für „Still auf die Mailbox“: Mailbox for “Silently to the mailbox”
+Mailbox gelöscht. Vorhandene Nachrichten bleiben auf dem Server liegen.: Mailbox deleted. Existing messages stay on the server.
+Mailbox löschen: Delete mailbox
+Mailbox und Test: Mailbox and test
+'Mailbox-Nummer: 2 bis 6 Ziffern.': 'Mailbox number: 2 to 6 digits.'
+Mailboxen: Mailboxes
+Mailserver (SMTP): Mail server (SMTP)
+'Mailserver-Port: Zahl von 1 bis 65535.': 'Mail server port: number from 1 to 65535.'
+'Mailserver: bitte einen Namen oder eine IP-Adresse ohne Port angeben.': 'Mail server: please enter a name or an IP address without a port.'
+Mein Telefon: My phone
+Mein Zugang: My account
+Meine Anrufe: My calls
+Melden, wenn eine Rufnummer abgemeldet ist: Notify when a phone number is unregistered
+? Melden, wenn eines dieser Telefone nicht mehr mit der Anlage verbunden ist. Handy-Apps melden sich oft ab, wenn sie beendet werden, darum besser nur feste Telefone auswählen.
+: Notify when one of these phones is no longer connected to the system. Mobile apps often sign off when they are closed, so better choose only desk phones.
+Meldung: Message
+Meldungen: Messages
+Menü: Menu
+Mit diesen Codes kommst du hinein, wenn das Handy fehlt. Jeder Code gilt <strong>nur einmal</strong>.: These codes get you in when your phone is missing. Each code works <strong>only once</strong>.
+Mit dieser Rufnummer ruft die Anlage das Ziel an.: The system calls the destination with this phone number.
+? Mit welcher Rufnummer ein Telefon nach außen anruft und wohin es anrufen darf. Ändern kannst du das beim jeweiligen Telefon.
+: Which phone number a phone uses for outside calls and where it may call. You can change this on each phone.
+Mitschnitt beendet.: Capture stopped.
+'Mitschnitt konnte nicht gestoppt werden: %(error)s': 'Capture could not be stopped: %(error)s'
+'Mitschnitt konnte nicht starten: %(error)s': 'Capture could not start: %(error)s'
+Mitschnitt läuft %(n)s Minuten. Jetzt anrufen oder das Telefon neu anmelden.: Capture running for %(n)s minutes. Call now or register the phone again.
+Mitschnitt starten: Start capture
+Mobil: Mobile
+Nach dem Speichern bitte „Änderungen anwenden“, damit Mailbox und Fax die neuen Daten nutzen.: After saving, please “Apply changes” so that mailbox and fax use the new details.
+Nach dem Versand per E-Mail auf der Anlage löschen: Delete on the system after sending by email
+Nach der Rückfrage auflegen = verbinden; *1 = abbrechen, *3 = zu dritt.: Hang up after consulting = connect; *1 = cancel, *3 = three-way.
+Nach „Änderungen anwenden“: After “Apply changes”
+Nachricht gelöscht.: Message deleted.
+Nachricht nicht gefunden.: Message not found.
+Nachricht per E-Mail: Message by email
+Nachrichten: Messages
+Name: Name
+Name oder Nummer suchen: Search name or number
+Netz und Anlage: Network and system
+Netzwerk-Einstellungen (Transports) haben sich geändert. Dafür ist ein Neustart von Asterisk nötig.: Network settings (transports) have changed. This requires a restart of Asterisk.
+Neu: New
+Neue Abruf-Adresse erzeugt. Die alte gilt nicht mehr – bitte in den Telefonen eintragen.: New retrieval address created. The old one no longer works – please enter it in the phones.
+Neue Adresse erzeugen: Create new address
+Neue Ansage: New announcement
+Neue Ansage als Ziel: New announcement as destination
+Neue Gruppe: New group
+Neue Leitung: New line
+Neue Mailbox: New mailbox
+Neue Notfall-Codes: New recovery codes
+Neue Notfall-Codes erzeugen: Create new recovery codes
+Neue Sprachnachricht von ${VM_CALLERID}: New voice message from ${VM_CALLERID}
+Neuer Kontakt: New contact
+Neuer Zeitplan: New time plan
+Neues Fax-Ziel: New fax destination
+Neues Passwort (mindestens 10 Zeichen): New password (at least 10 characters)
+Neues Passwort erzeugen: Generate new password
+Neues Passwort erzeugt. Bitte im Telefon eintragen und Änderungen anwenden.: New password generated. Please enter it in the phone and apply the changes.
+Neues Passwort setzen: Set new password
+Neues Passwort wiederholen: Repeat new password
+Neues Sprachmenü: New voice menu
+Neues Telefon: New phone
+Neues externes Ziel: New external destination
+Neustart des Containers nötig: Container restart required
+'Neustart nicht möglich: %(error)s': 'Restart not possible: %(error)s'
+Neustart nötig: Restart required
+'Neustart:': 'Restart:'
+? 'Nicht eingeschaltet: Bitte die Oberfläche zuerst über %(url)s öffnen und dort einschalten. So ist sicher, dass du dich nicht aussperrst.'
+: 'Not switched on: please open the web interface via %(url)s first and switch it on there. That makes sure you don''t lock yourself out.'
+Nicht gespeichert.: Not saved.
+Nicht stören: Do not disturb
+Nicht stören ausschalten: Switch off do not disturb
+Nicht stören ein- oder ausschalten: Switch do not disturb on or off
+Nicht stören einschalten: Switch on do not disturb
+Nicht stören für %(num)s an.: Do not disturb on for %(num)s.
+Nicht stören für %(num)s aus.: Do not disturb off for %(num)s.
+Nicht stören ist an: Do not disturb is on
+Nichts gefunden für „%(q)s“.: Nothing found for “%(q)s”.
+Noch %(num)s Notfall-Code übrig.:
+- '%(num)s recovery code left.'
+- '%(num)s recovery codes left.'
+Noch kein Fax-Ziel.: No fax destination yet.
+Noch kein Mitschnitt.: No capture yet.
+Noch kein Sprachmenü.: No voice menu yet.
+Noch kein Telefon.: No phone yet.
+Noch kein Telefon. <a href="/telefone/neu">Telefon hinzufügen</a>: No phone yet. <a href="/telefone/neu">Add phone</a>
+Noch kein Zeitplan.: No time plan yet.
+Noch kein externes Ziel.: No external destination yet.
+Noch keine Anrufe.: No calls yet.
+Noch keine Ansage als Ziel.: No announcement as destination yet.
+Noch keine Audiodatei.: No audio file yet.
+Noch keine Faxe.: No faxes yet.
+Noch keine Gruppe.: No group yet.
+Noch keine Kontakte. Lege einen an oder übernimm deine Kontakte unten aus einer Datei.: No contacts yet. Create one or import your contacts from a file below.
+Noch keine Leitung angelegt.: No line created yet.
+Noch keine Leitung. <a href="/leitungen">Leitung hinzufügen</a>: No line yet. <a href="/leitungen">Add line</a>
+Noch keine Mailbox. Am einfachsten legst du sie beim Telefon unter „Anrufbeantworter“ an.: No mailbox yet. The easiest way is to create it on the phone under “Answering machine”.
+Noch keine Prüfung gelaufen. Klick auf „Jetzt prüfen“.: No check has run yet. Click “Check now”.
+Noch keine Rufnummer.: No phone number yet.
+Noch keine Rufnummer. <a href="/leitungen">Leitung anlegen</a>: No phone number yet. <a href="/leitungen">Create line</a>
+Noch keine SIP-Nachrichten im Mitschnitt.: No SIP messages in the capture yet.
+Noch keine Stände gespeichert. Der erste entsteht beim nächsten „Änderungen anwenden“.: No states saved yet. The first one is created with the next “Apply changes”.
+Noch keine Telefone eingerichtet.: No phones set up yet.
+Noch keine Wechsel aufgezeichnet.: No changes recorded yet.
+Noch nichts gesperrt. Ruft ein Werbeanrufer an, sperre ihn in der Anrufliste mit einem Klick.: Nothing blocked yet. If a spam caller calls, block them with one click in the call list.
+? 'Notfall, falls der Proxy ausfällt: auf der Anlage <code>homepbx set web_https_only 0</code> ausführen (als Benutzer homepbx), oder vom Container selbst <code>http://127.0.0.1:8080</code> öffnen.'
+: 'Emergency if the proxy fails: run <code>homepbx set web_https_only 0</code> on the system (as user homepbx), or open <code>http://127.0.0.1:8080</code> from the container itself.'
+Notfall-Codes: Recovery codes
+Notiz (optional): Note (optional)
+Notruf 110 und 112: Emergency calls 110 and 112
+Notruf-Rufnummer ungültig.: Emergency phone number invalid.
+Nummer: Number
+Nummer beginnt mit …: Number starts with …
+Nummer oder Vorwahl: Number or prefix
+Nummer sperren: Block number
+Nummer, z. B. 0170… oder 101: Number, e.g. 0170… or 101
+Nummern, die beginnen mit: Numbers starting with
+Nur HTTPS braucht die HTTPS-Adresse der Oberfläche.: HTTPS only needs the HTTPS address of the web interface.
+Nur HTTPS ist fest in /etc/default/homepbx eingestellt und kann hier nicht geändert werden.: HTTPS only is fixed in /etc/default/homepbx and cannot be changed here.
+? Nur HTTPS ist fest in <code>/etc/default/homepbx</code> eingeschaltet (Adresse <strong>%(url)s</strong>) und lässt sich hier nicht ändern.
+: HTTPS only is switched on permanently in <code>/etc/default/homepbx</code> (address <strong>%(url)s</strong>) and cannot be changed here.
+'Nur HTTPS: 0 (aus) oder 1 (an).': 'HTTPS only: 0 (off) or 1 (on).'
+Nur bei Telefonen mit Mailbox.: Only for phones with a mailbox.
+Nur die eine Rufnummer zu diesen Zugangsdaten.: Only the one phone number for these credentials.
+Nur noch per HTTPS erreichbar: Only reachable via HTTPS
+Nutzt sofort die gespeicherten Daten.: Uses the saved details immediately.
+OK: OK
+OPTIONS zeigen: Show OPTIONS
+Ohne Eingabe: No input
+Ohne Passwort wird nichts verschlüsselt.: Without a password nothing is encrypted.
+Outbound-Proxy (falls angegeben): Outbound proxy (if given)
+Outbound-Proxy (optional): Outbound proxy (optional)
+Outbound-Proxy „%(value)s“ ist ungültig.: Outbound proxy “%(value)s” is invalid.
+PDF öffnen: Open PDF
+PIN zum Abhören am Telefon: PIN for listening on the phone
+'PIN: 4 bis 10 Ziffern.': 'PIN: 4 to 10 digits.'
+Paket: Package
+Pakete: Packages
+Pakete aktualisierbar: Packages can be updated
+'Pakete:': 'Packages:'
+Partner: Other party
+Passwort: Password
+Passwort (mindestens 10 Zeichen): Password (at least 10 characters)
+Passwort der Sicherung: Backup password
+Passwort der Sicherung (bei älteren Sicherungen ohne Passwort leer lassen): Backup password (leave empty for older backups without a password)
+Passwort für Internet-Telefonie: Password for internet telephony
+Passwort für die Datei (mind. %(n)s Zeichen): Password for the file (at least %(n)s characters)
+Passwort für die Sicherung (mind. %(n)s Zeichen): Password for the backup (at least %(n)s characters)
+Passwort gesetzt. Der Benutzer muss sich neu anmelden.: Password set. The user has to sign in again.
+Passwort geändert. Andere Sitzungen wurden abgemeldet.: Password changed. Other sessions have been signed out.
+Passwort setzen: Set password
+Passwort wiederholen: Repeat password
+Passwort ändern: Change password
+Placetel: Placetel
+Placetel-Trunk oder -Nebenstelle. Anmeldung mit dem SIP-Benutzernamen aus dem Portal.: Placetel trunk or extension. Registration with the SIP user name from the portal.
+Port: Port
+Port / Transport: Port / transport
+Privat: Home
+Prüfen: Check
+Prüfung angestoßen. Das dauert meist unter einer Minute, danach Seite neu laden.: Check started. It usually takes less than a minute, then reload the page.
+'Prüfung fehlgeschlagen: %(error)s': 'Check failed: %(error)s'
+'Prüfung konnte nicht angestoßen werden: %(error)s': 'Check could not be started: %(error)s'
+Prüfung läuft …: Check running …
+? Push-Benachrichtigungen brauchen eine Anlage, die aus dem Internet erreichbar ist. Das ist bei HomePBX absichtlich nicht so. Deshalb klingelt Groundwire nur, solange die App im WLAN zu Hause aktiv ist; im Hintergrund beendet iOS die Verbindung nach einer Weile.
+: Push notifications need a system that is reachable from the internet. HomePBX deliberately is not. That is why Groundwire only rings while the app is active on the home Wi-Fi; in the background iOS ends the connection after a while.
+QR-Code für die Authenticator-App: QR code for the authenticator app
+'RTP-Ports: Zahl von 1024 bis 65535.': 'RTP ports: number from 1024 to 65535.'
+'RTP-Ports: der Anfang muss kleiner als das Ende sein.': 'RTP ports: the start must be lower than the end.'
+Regel angelegt.: Rule created.
+Regel für Anrufer „%(match)s“: Rule for caller “%(match)s”
+Regel gelöscht.: Rule deleted.
+Regel hinzufügen: Add rule
+Regeln nach Anrufer: Rules by caller
+Registrar: Registrar
+Registrierungsname (Register Name): Register name
+Richtung: Direction
+Rolle: Role
+Rolle und Telefon: Role and phone
+Rufen damit an: Call out with it
+Rufen damit nach außen an: Call outside with it
+Rufnummer: Phone number
+Rufnummer %(number)s: Phone number %(number)s
+Rufnummer entfernt.: Phone number removed.
+Rufnummer für Notrufe: Phone number for emergency calls
+Rufnummer hinzufügen: Add phone number
+Rufnummer hinzugefügt.: Phone number added.
+Rufnummer ist abgeschaltet.: Phone number is switched off.
+Rufnummer oder Anfang: Phone number or beginning
+Rufnummer „%(value)s“ ist ungültig.: Phone number “%(value)s” is invalid.
+Rufnummern: Phone numbers
+Rufnummern angemeldet: Phone numbers registered
+Rufnummern und was bei einem Anruf passiert: Phone numbers and what happens on a call
+Ruft an mit: Calls with
+? Ruft jemand aus dem Telefonbuch an, zeigen alle Telefone seinen Namen statt der Nummer – auch in der Anrufliste. Die Telefone können das Telefonbuch außerdem abrufen, zum Suchen und Wählen.
+: When someone from the phone book calls, all phones show their name instead of the number – in the call list too. The phones can also retrieve the phone book for searching and dialling.
+Ruft raus mit: Calls out with
+Ruft raus mit Rufnummer: Calls out with phone number
+Ruhezeit: Quiet hours
+'Ruhezeit: Uhrzeit wie 22:00.': 'Quiet hours: time like 22:00.'
+'Ruhezeit: bitte Beginn und Ende angeben oder beides leer lassen.': 'Quiet hours: please enter start and end or leave both empty.'
+SIP-Benutzername: SIP user name
+SIP-Benutzername, Server und Passwort stehen im Placetel-Portal bei der Nebenstelle bzw. beim Trunk unter „Zugangsdaten“.: SIP user name, server and password are in the Placetel portal for the extension or trunk under “Zugangsdaten”.
+SIP-ID: SIP ID
+SIP-ID und SIP-Passwort stehen in der sipgate-Weboberfläche beim Telefon/Gerät unter „Zugangsdaten“.: SIP ID and SIP password are in the sipgate web interface for the phone/device under “Zugangsdaten”.
+SIP-Log: SIP log
+SIP-Mitschnitt: SIP capture
+SIP-Passwort: SIP password
+SIP-Port: SIP port
+'SIP-Port: Zahl von 1 bis 65535.': 'SIP port: number from 1 to 65535.'
+'SIP-Server 1: Server-Host': 'SIP server 1: server host'
+SSL/TLS (meist Port 465): SSL/TLS (usually port 465)
+STARTTLS (meist Port 587): STARTTLS (usually port 587)
+'Scannen geht nicht? Diesen Schlüssel von Hand eintragen (zeitbasiert, 6 Ziffern):': 'Scanning doesn''t work? Enter this key manually (time-based, 6 digits):'
+Schalter: Switch
+Schalter für %(name)s: Switch for %(name)s
+Schickt Faxe an: Sends faxes to
+Schickt an: Sends to
+? 'Schützt deinen Zugang zusätzlich: Nach dem Passwort fragt HomePBX einen 6-stelligen Code aus einer Authenticator-App auf deinem Handy. Freiwillig, für jeden Benutzer einzeln.'
+: 'Protects your account further: after the password, HomePBX asks for a 6-digit code from an authenticator app on your phone. Optional, for each user individually.'
+Senden: Send
+Server: Server
+Server %(server)s: Server %(server)s
+Server %(server)s über %(transport)s: Server %(server)s via %(transport)s
+Server / Domain: Server / domain
+Server / Domain / Registrar: Server / domain / registrar
+Sicherheit: Security
+Sicherung: Backup
+Sicherung herunterladen: Download backup
+? 'Sicherung ist in Ordnung: vom %(created)s, %(numbers)s Rufnummern, %(phones)s Telefone, %(mailboxes)s Mailboxen, %(ivrs)s Sprachmenüs, %(sounds)s Audiodateien. Es wurde nichts verändert.'
+: 'The backup is fine: from %(created)s, %(numbers)s phone numbers, %(phones)s phones, %(mailboxes)s mailboxes, %(ivrs)s voice menus, %(sounds)s audio files. Nothing was changed.'
+Sicherung ist nicht verschlüsselt: Backup is not encrypted
+'Sicherung nicht eingespielt, die Konfiguration daraus wäre fehlerhaft:': 'Backup not restored, the configuration from it would be faulty:'
+Sicherung prüfen: Check backup
+Sicherung wiederherstellen: Restore backup
+Sicherungsdatei: Backup file
+'Sie werden <strong>nur jetzt</strong> angezeigt: bitte ausdrucken oder im Passwort-Manager ablegen.': 'They are shown <strong>only now</strong>: please print them or store them in a password manager.'
+'Sieht nur das eigene Telefon: Anrufe, Mailbox, „Nicht stören“, Umleitung und den eigenen Zugang.': 'Only sees their own phone: calls, mailbox, “Do not disturb”, forwarding and their own account.'
+So erscheint der Anrufer auf den Telefonen (die ersten 40 Zeichen).: This is how the caller appears on the phones (the first 40 characters).
+So installierst du Updates: How to install updates
+So richtest du Groundwire ein: How to set up Groundwire
+So richtest du Zoiper ein: How to set up Zoiper
+So richtest du das Gerät ein: How to set up the device
+So richtest du das Yealink-Telefon ein: How to set up the Yealink phone
+? 'Solange eine Leitung abgemeldet ist, kommen Anrufe auf dieser Nummer nicht an, und ausgehende Anrufe darüber gehen nicht. Häufige Ursachen: Internet gestört, Störung beim Anbieter, geändertes Passwort.'
+: 'While a line is unregistered, calls to this number do not arrive and outgoing calls through it do not work. Common causes: internet outage, provider outage, changed password.'
+Soll ein Telefon mehrere Konten haben, legst du hier für jedes Konto ein eigenes Telefon an.: If a phone should have several accounts, create a separate phone here for each account.
+Sondernummern: Premium numbers
+Sondernummern sind für dieses Telefon gesperrt.: Premium numbers are blocked for this phone.
+Sonderrufnummern (0900, 0137 …) erlauben: Allow premium numbers (0900, 0137 …)
+Sonstige: Other
+Sonstiges: Other
+Speichern: Save
+Speichern. Nach wenigen Sekunden steht das Konto auf „Registriert“, und hier in der Liste erscheint „verbunden“.: Save. After a few seconds the account shows “Registered”, and here in the list “connected” appears.
+Sperre aufgehoben.: Block removed.
+Sperre aufheben: Remove block
+Sperre ändern: Change block
+Sperren: Block
+Sperrliste: Block list
+Spielt eine Audiodatei ab und leitet danach weiter, z. B. „Wir sind im Urlaub“ und dann zur Mailbox.: Plays an audio file and then forwards, e.g. “We are on holiday” and then to the mailbox.
+Sprachdaten (RTP) von Port: Voice data (RTP) from port
+Sprache: Language
+Sprache der E-Mails: Language of emails
+Sprache der Oberfläche: Language of the web interface
+Sprache gespeichert.: Language saved.
+Sprache gespeichert. Für Mailbox- und Fax-Mails bitte „Änderungen anwenden“.: Language saved. For mailbox and fax emails, please “Apply changes”.
+Sprachmenü: Voice menu
+Sprachmenü gelöscht.: Voice menu deleted.
+Sprachmenü löschen: Delete voice menu
+Sprachmenü „%(name)s“: Voice menu “%(name)s”
+Sprachmenüs: Voice menus
+Stand: State
+Stand gelöscht.: State deleted.
+Stand vom %(time)s endgültig löschen?: Permanently delete the state from %(time)s?
+Stand vom %(time)s löschen: Delete state from %(time)s
+Standardsprache der Oberfläche: Default language of the web interface
+Statistik: Statistics
+Status: Status
+Status je Telefon: Status per phone
+Steht bei den Zugangsdaten der Telefone als SIP-Server.: Shown as SIP server in the phones' credentials.
+Sterncodes & Umleitung: Star codes & forwarding
+Still auf die Mailbox: Silently to the mailbox
+Stoppen: Stop
+Stufe: Level
+Suchen: Search
+System: System
+Tag: Day
+Tage: Days
+Taste %(key)s: Key %(key)s
+Taste „%(digit)s“ ist nicht erlaubt (nur 0–9 und *).: Key “%(digit)s” is not allowed (only 0–9 and *).
+Tasten: Keys
+Telefon: Phone
+Telefon %(name)s: Phone %(name)s
+Telefon %(num)s: Phone %(num)s
+Telefon %(num)s %(name)s (%(sec)s s): Phone %(num)s %(name)s (%(sec)s s)
+Telefon %(number)s: Phone %(number)s
+Telefon aktiv: Phone active
+Telefon angelegt. Zugangsdaten siehe unten.: Phone created. See the credentials below.
+Telefon gelöscht.: Phone deleted.
+Telefon löschen: Delete phone
+Telefonbuch: Phone book
+Telefone: Phones
+Telefone verbunden: Phones connected
+Telekom privat (IP-Anschluss): Telekom residential (IP line)
+Telekom CompanyFlex SIP-Trunk: Telekom CompanyFlex SIP trunk
+Test-E-Mail: Test email
+Test-E-Mail an %(to)s verschickt.: Test email sent to %(to)s.
+Testet, ob sich eine Sicherung mit dem Passwort öffnen lässt und was sie enthält. Es wird nichts verändert.: Tests whether a backup can be opened with the password and what it contains. Nothing is changed.
+'Tonzone: zwei Kleinbuchstaben, z. B. de.': 'Tone zone: two lowercase letters, e.g. de.'
+Transport: Transport
+Transport %(value)s wird nicht unterstützt (nur UDP, TCP oder TLS).: Transport %(value)s is not supported (only UDP, TCP or TLS).
+Treffer: Hits
+Töne „Kein Anschluss“ (ohne Annehmen, kostet den Anrufer nichts): “Number not in service” tones (without answering, costs the caller nothing)
+UDP, kein Outbound-Proxy, kein STUN: UDP, no outbound proxy, no STUN
+Uhrzeit bitte als HH:MM angeben.: Please enter the time as HH:MM.
+? Umgeleitete Anrufe nach extern gehen über die Rufnummer raus, mit der das Telefon sonst anruft. Gruppen lassen Telefone mit „Nicht stören“ aus. Eine Umleitung nach extern kostet wie ein normaler Anruf.
+: Calls forwarded to outside numbers go out via the phone number the phone otherwise calls with. Groups skip phones with “Do not disturb”. Forwarding to an outside number costs the same as a normal call.
+Umgeschaltet. Bitte noch „Änderungen anwenden“.: Switched. Please also “Apply changes”.
+Umleiten: Forward
+Umleitung: Forwarding
+Umleitung ausschalten: Switch off forwarding
+Umleitung für %(num)s aus.: Forwarding for %(num)s off.
+Umleitung für %(num)s nach %(target)s an.: Forwarding for %(num)s to %(target)s on.
+Umschalten: Switch
+Umschalten fehlgeschlagen (%(error)s). Der bisherige Stand ist wieder aktiv.: Switching failed (%(error)s). The previous state is active again.
+'Umwandlung fehlgeschlagen: %(error)s': 'Conversion failed: %(error)s'
+Unbekannte Art.: Unknown type.
+Unbekannte Vorlage: Unknown template
+Unbekanntes Ziel: Unknown destination
+Unter Advanced Settings prüfen, dass als Transport <strong>UDP</strong> eingestellt ist (meist schon so), dann speichern.: Under Advanced Settings check that <strong>UDP</strong> is set as transport (usually already the case), then save.
+Updates: Updates
+'Updates:': 'Updates:'
+Verlauf: History
+Verpasst: Missed
+Verpasste Anrufe: Missed calls
+'Versand über %(server)s fehlgeschlagen: %(error)s': 'Sending via %(server)s failed: %(error)s'
+Verschlüsselung: Encryption
+Verwendet in: Used in
+Vodafone (DSL, Kabel, Glasfaser): Vodafone (DSL, cable, fibre)
+Vodafone gibt für jede Rufnummer eigene Zugangsdaten. Lege darum für jede Rufnummer eine eigene Leitung an.: Vodafone issues separate credentials for each phone number. So create a separate line for each phone number.
+Von: From
+Vor einer Wiederherstellung: Before a restore
+Vorher so für: Before that for
+Vorwahl sperren: Block prefix
+Wann: When
+Warten auf eine Taste (Sekunden): Wait for a key (seconds)
+Was: What
+Was gerade läuft. Aktualisiert sich alle paar Sekunden von selbst.: What is going on right now. Refreshes itself every few seconds.
+Was gesperrte Anrufer hören: What blocked callers hear
+Was passiert: What happens
+Was sperren?: What to block?
+? 'Weboberfläche des Telefons → <b>Directory</b> → <b>Remote Phone Book</b>: diese Adresse als URL eintragen, Name z. B. „HomePBX“. Benutzer und Passwort leer lassen.'
+: 'Phone web interface → <b>Directory</b> → <b>Remote Phone Book</b>: enter this address as URL, name e.g. “HomePBX”. Leave user and password empty.'
+Weiterleiten über: Forward via
+Weiterleiten über Rufnummer: Forward via phone number
+Weiterleitung: Forwarding
+'Weiterleitung im Kreis: %(path)s.': 'Forwarding in a loop: %(path)s.'
+? Welche Updates es für den HomePBX-Container gibt. Geprüft wird einmal am Tag automatisch. Installiert wird nichts von selbst.
+: Which updates are available for the HomePBX container. Checked automatically once a day. Nothing is installed automatically.
+Wenn keiner abnimmt: If nobody answers
+'Wenn keiner abnimmt, besetzt ist oder das Telefon aus ist:': 'If nobody answers, the line is busy or the phone is off:'
+? 'Wer hier steht, kommt nicht mehr durch: Kein Telefon klingelt. Am schnellsten sperrst du eine Nummer in der <a href="/anrufe">Anrufliste</a> mit „Sperren“. Änderungen wirken sofort. Die Fax-Nummer prüft die Anlage nicht, damit kein Fax verloren geht.'
+: 'Anyone listed here no longer gets through: no phone rings. The quickest way to block a number is “Block” in the <a href="/anrufe">call list</a>. Changes take effect immediately. The system does not check the fax number, so no fax gets lost.'
+? Wer sich an der Verwaltung anmelden darf. <strong>Administratoren</strong> dürfen alles, <strong>Benutzer</strong> sehen nur ihr eigenes Telefon.
+: Who may sign in to the administration. <strong>Administrators</strong> may do everything, <strong>users</strong> only see their own phone.
+Wiederherstellen: Restore
+Wiederholen: Repeat
+Wiederholungen bei keiner oder falscher Eingabe: Repetitions on no or wrong input
+Willkommen: Welcome
+Wohin Anrufe auf eine Rufnummer gehen, stellst du unter <a href="/eingehend">Eingehende Anrufe</a> ein.: Set where calls to a phone number go under <a href="/eingehend">Incoming calls</a>.
+? Wohin ein Anruf auf jede deiner Rufnummern geht. Für einen Anrufbeantworter die Nummer auf das Telefon leiten und beim Telefon unter „Anrufbeantworter“ die Mailbox einstellen.
+: Where a call to each of your phone numbers goes. For an answering machine, route the number to the phone and set the mailbox on the phone under “Answering machine”.
+? Wohin ein Anruf geht, stellst du unter <a href="/eingehend">Eingehende Anrufe</a> ein, mit welcher Nummer ein Telefon anruft, unter <a href="/telefone">Telefone</a>.
+: Set where a call goes under <a href="/eingehend">Incoming calls</a>, and which number a phone calls with under <a href="/telefone">Phones</a>.
+? Wählst du hier eine Rufnummer, rufen alle Telefone 110 und 112 mit dieser Nummer an, auch Telefone ohne eigene Rufnummer. Sonst nutzt jedes Telefon seine eigene Nummer, und Telefone ohne Rufnummer erreichen den Notruf nicht.
+: If you choose a phone number here, all phones call 110 and 112 with this number, including phones without their own phone number. Otherwise each phone uses its own number, and phones without a phone number cannot reach emergency services.
+'Während des Gesprächs: weiterverbinden mit Rückfrage': 'During a call: attended transfer'
+'Während des Gesprächs: weiterverbinden ohne Rückfrage, dann Zielnummer wählen': 'During a call: blind transfer, then dial the destination number'
+Yealink-Telefon: Yealink phone
+Zeichnet %(n)s Minuten lang alle SIP-Nachrichten auf. Passwörter werden geschwärzt.: Records all SIP messages for %(n)s minutes. Passwords are blacked out.
+Zeit: Time
+Zeit abgelaufen. Bitte noch einmal anmelden.: Time expired. Please sign in again.
+Zeiten: Times
+Zeiten, die als „in der Zeit“ gelten: Times that count as “during the hours”
+Zeitplan: Time plan
+'Zeitplan %(name)s: in der Zeit %(open)s, sonst %(closed)s': 'Time plan %(name)s: during the hours %(open)s, otherwise %(closed)s'
+Zeitplan gelöscht.: Time plan deleted.
+Zeitplan löschen: Delete time plan
+Zeitplan „%(name)s“: Time plan “%(name)s”
+Zeitpläne: Time plans
+'Zeitzone: z. B. Europe/Berlin.': 'Time zone: e.g. Europe/Berlin.'
+Ziel: Destination
+Ziel für %(num)s: Destination for %(num)s
+Ziel für Taste %(key)s: Destination for key %(key)s
+Ziel „%(kind)s“ gibt es in dieser Version noch nicht.: Destination “%(kind)s” does not exist in this version yet.
+Zoiper (Softphone): Zoiper (softphone)
+Zoiper muss laufen, damit das Gerät klingelt. Auf dem Mac am besten bei der Anmeldung automatisch starten lassen.: Zoiper has to be running for the device to ring. On the Mac, best let it start automatically at login.
+Zu meinem Telefon: To my phone
+Zu viele Fehlversuche. Bitte %(n)s Sekunden warten.: Too many failed attempts. Please wait %(n)s seconds.
+Zu viele falsche Codes. Bitte noch einmal anmelden.: Too many wrong codes. Please sign in again.
+Zuerst ein <a href="/telefone/neu">Telefon anlegen</a>.: First <a href="/telefone/neu">create a phone</a>.
+Zuerst unter <a href="/ansagen">Ansagen</a> eine Audiodatei hochladen.: First upload an audio file under <a href="/ansagen">Announcements</a>.
+Zugang: Account
+Zugang anlegen: Create account
+Zugangsdaten für das Telefon: Credentials for the phone
+Zugangsdaten stehen in den M-net-Auftragsunterlagen zum SIP-Trunk.: The credentials are in the M-net order documents for the SIP trunk.
+Zugangsnummer: Access number
+Zugangsnummer und Passwort stehen im Telekom-Administrationsportal bzw. Telefoniecenter (CompanyFlex SIP-Trunk). Nicht für die Cloud PBX.: Access number and password are in the Telekom admin portal or telephony centre (CompanyFlex SIP trunk). Not for Cloud PBX.
+Zugriff auf die Oberfläche: Access to the web interface
+Zugriff nur aus dem Heimnetz erlaubt.: Access only allowed from the home network.
+'Zuletzt geprüft:': 'Last checked:'
+Zum Inhalt springen: Skip to content
+? Zum Stand vom %(time)s zurückkehren? Die aktuelle Konfiguration wird ersetzt und Asterisk lädt sie neu. Der jetzige Stand wird vorher gesichert.
+: Go back to the state from %(time)s? The current configuration will be replaced and Asterisk reloads it. The current state is backed up first.
+Zur Übersicht: To the overview
+Zurück zu diesem Stand: Back to this state
+Zurück zum Stand vom %(time)s: Back to the state from %(time)s
+Zurück zur Anmeldung: Back to sign-in
+Zustand unbekannt: State unknown
+Zwei Pieptöne = aus.: Two beeps = off.
+Zwei-Faktor: Two-factor
+Zwei-Faktor ausschalten: Switch off two-factor
+Zwei-Faktor einrichten: Set up two-factor
+Zwei-Faktor ist eingeschaltet. Ausschalten, wenn das Handy verloren ist.: Two-factor is switched on. Switch it off if the phone has been lost.
+Zwei-Faktor-Anmeldung: Two-factor sign-in
+Zwei-Faktor-Anmeldung einrichten: Set up two-factor sign-in
+Zwei-Faktor-Anmeldung für den Benutzer ausgeschaltet. Er kann sie neu einrichten.: Two-factor sign-in switched off for the user. They can set it up again.
+Zwei-Faktor-Anmeldung ist ausgeschaltet.: Two-factor sign-in is switched off.
+abgehört: listened
+abgelehnt: rejected
+abgeschaltet: switched off
+aktiv: active
+aktive Gespräche: active calls
+aktuell: current
+alle Rufnummern: all phone numbers
+alle Stufen: all levels
+alle gleichzeitig: all at once
+als PDF per E-Mail: as PDF by email
+an: 'on'
+anderes Telefon hat abgenommen: another phone answered
+'anderes Ziel:': 'other destination:'
+angemeldet: registered
+angenommen: answered
+anonym: anonymous
+anonym (Nummer unterdrückt): anonymous (number withheld)
+antwortet nicht: not responding
+auch Nicht-SIP: non-SIP too
+auf Mailbox: to mailbox
+auflegen: hang up
+aus: 'off'
+aus der Anrufliste: from the call list
+ausgehend: outgoing
+beginnt mit %(prefix)s: starts with %(prefix)s
+besetzt: busy
+bis: to
+bis Port: to port
+bis, Zeile %(n)s: to, line %(n)s
+bitte wählen: please choose
+das Passwort von oben: the password from above
+davon %(n)s Sicherheit: of which %(n)s security
+davon %(num)s Sicherheitsupdate:
+- of which %(num)s security update
+- of which %(num)s security updates
+die Audiodatei für falsche Eingaben fehlt.: the audio file for wrong input is missing.
+du: you
+du@example.de: you@example.com
+easybell: easybell
+easybell VoIP-Anschluss oder SIP-Trunk (unverschlüsselt).: easybell VoIP line or SIP trunk (unencrypted).
+eingehend: incoming
+eingeschaltet: switched on
+erlaubt: allowed
+erreichbar: reachable
+fehlgeschlagen: failed
+fehlt: missing
+fest auf „außerhalb“: fixed to “outside the hours”
+fest auf „in der Zeit“: fixed to “during the hours”
+ffmpeg ist nicht installiert (apt install ffmpeg).: ffmpeg is not installed (apt install ffmpeg).
+gespeichert – leer lassen, um es zu behalten: saved – leave empty to keep it
+gesperrt: blocked
+gewählte Mailbox existiert nicht mehr.: the selected mailbox no longer exists.
+gewählte Rufnummer existiert nicht mehr.: the selected phone number no longer exists.
+gleichzeitig: at the same time
+holt Anruf heran: picks up call
+hört Ansage: hears announcement
+hört Mailbox ab: listens to mailbox
+iPhone (Groundwire) und Mac (Zoiper): iPhone (Groundwire) and Mac (Zoiper)
+im Container als root <code>apt full-upgrade</code>, danach hier „Jetzt prüfen“.: run <code>apt full-upgrade</code> as root in the container, then “Check now” here.
+im Sprachmenü: in the voice menu
+immer „außerhalb“: always “outside the hours”
+immer „in der Zeit“: always “during the hours”
+in der Zeit: during the hours
+intern: internal
+intern %(n)s: internal %(n)s
+ja: 'yes'
+keine: none
+keine (nur im Heimnetz): none (home network only)
+keine (nur intern): none (internal only)
+keine Audiodatei für die Begrüßung gewählt.: no audio file selected for the greeting.
+keine E-Mail: no email
+keine Eingabe: no input
+keine Rufnummer gewählt: no phone number selected
+keine Telefone: no phones
+keine – nur Piepton: none – beep only
+klingelt %(sec)s s: rings %(sec)s s
+klingelt bei %(targets)s: rings at %(targets)s
+'letzte Anmeldung: %(when)s': 'last sign-in: %(when)s'
+läuft: running
+mein Zugang: my account
+nach Zeitplan: by time plan
+nacheinander: one after another
+name@example.de: name@example.com
+nein: 'no'
+neu: new
+'neu: %(version)s': 'new: %(version)s'
+neue Mailbox-Nachrichten: new mailbox messages
+neuester: newest
+nicht angemeldet: not registered
+nicht angenommen: not answered
+nicht erreichbar: not reachable
+nicht erreicht: not reached
+nicht verbunden: not connected
+nicht von %(num)s Telefon:
+- not from %(num)s phone
+- not from %(num)s phones
+noch keine: none yet
+noch nie: never
+normal: normal
+nur bei „beginnt mit“, z. B. 0900: only with “starts with”, e.g. 0900
+nur intern: internal only
+o2 (Telefónica): o2 (Telefónica)
+o2-Festnetz. Benutzername ist die Rufnummer mit 49 vorne (ohne 0 und ohne +, ein + führt zu 403).: o2 landline. The user name is the phone number with 49 in front (without 0 and without +; a + leads to 403).
+ruft nach außen an mit %(num)s: calls outside with %(num)s
+sipgate: sipgate
+sipgate basic oder team. Anmeldung mit SIP-ID (z. B. 1234567e0).: sipgate basic or team. Registration with SIP ID (e.g. 1234567e0).
+sonst: otherwise
+spricht auf Mailbox: leaves a message
+telefon@example.de: phone@example.com
+umgeleitet nach %(target)s: forwarded to %(target)s
+umgeleitet →: forwarded →
+unbekannt: unknown
+unterdrückt: withheld
+unverändert lassen: leave unchanged
+vCard (.vcf): vCard (.vcf)
+? 'vCard ist zum Austausch gedacht und verlustfrei. CSV ist für Excel und LibreOffice: Namen, die mit =, +, - oder @ beginnen, bekommen dort ein '' vorangestellt, damit sie nicht als Formel laufen. Beim Rückimport wird es wieder entfernt.'
+: 'vCard is meant for exchange and lossless. CSV is for Excel and LibreOffice: names starting with =, +, - or @ get a '' prepended there so they don''t run as a formula. It is removed again when importing back.'
+? vCard-Datei (.vcf) aus iPhone, Mac-Kontakten, Google oder Fritzbox, oder eine CSV-Datei im Format des Exports. Was schon genauso im Telefonbuch steht, wird übersprungen.
+: vCard file (.vcf) from iPhone, Mac contacts, Google or Fritzbox, or a CSV file in the export format. Entries already in the phone book exactly like this are skipped.
+veraltet: outdated
+verbunden: connected
+verpasst: missed
+vom Anbieter abgelehnt (Zugangsdaten prüfen): rejected by the provider (check credentials)
+von: from
+von allen Telefonen: from all phones
+von, Zeile %(n)s: from, line %(n)s
+wartet %(n)s s auf eine Taste: waits %(n)s s for a key
+weg: gone
+weiter …: continue …
+wird weitergeleitet: is forwarded
+wählt: dials
+z. B. 0170… oder 101: e.g. 0170… or 101
+z. B. 0171 1234567: e.g. 0171 1234567
+z. B. 0171 1234567 oder 0900: e.g. 0171 1234567 or 0900
+z. B. 192.168.30.116: e.g. 192.168.30.116
+z. B. Alle Telefone: e.g. All phones
+z. B. Begrüßung Hauptmenü: e.g. Main menu greeting
+z. B. Büro: e.g. Office
+z. B. Bürozeiten: e.g. Office hours
+z. B. Familie: e.g. Family
+z. B. Fax Büro: e.g. Office fax
+z. B. Handy Anna: e.g. Anna's mobile
+z. B. Hauptmenü: e.g. Main menu
+z. B. Oma Ilse: e.g. Grandma Ilse
+z. B. Strom-Werbung: e.g. Energy sales calls
+z. B. Urlaubsansage: e.g. Holiday announcement
+z. B. smtp.example.de: e.g. smtp.example.com
+zuletzt: last
+zur Mailbox dieses Telefons: to this phone's mailbox
+zurück zu: back to
+Ändern: Change
+Änderungen an Heimnetzen, externer Adresse oder Ports brauchen nach dem Anwenden einen Neustart von Asterisk.: Changes to home networks, external address or ports require a restart of Asterisk after applying.
+Änderungen anwenden: Apply changes
+? Öffne eine Authenticator-App (z. B. die Passwörter-App auf dem iPhone, Google Authenticator, Microsoft Authenticator, 2FAS oder Bitwarden) und scanne diesen QR-Code.
+: Open an authenticator app (e.g. the Passwords app on the iPhone, Google Authenticator, Microsoft Authenticator, 2FAS or Bitwarden) and scan this QR code.
+Über: Via
+Über dieses Postfach verschickt HomePBX Mailbox-Nachrichten, Faxe und Warnungen.: HomePBX sends mailbox messages, faxes and alerts through this mailbox.
+Übernehmen: Apply
+Übersicht: Overview
+– kein Telefon –: – no phone –
+– keine (Anrufer hört dann besetzt) –: – none (caller then hears busy) –
+– nicht belegt –: – not assigned –
+„%(name)s“ gehört jetzt zu %(number)s %(phone)s (vorher %(before)s) – bitte prüfen.: “%(name)s” now belongs to %(number)s %(phone)s (previously %(before)s) – please check.
+„%(name)s“ hat kein Telefon mehr (Nummer gibt es in der Sicherung nicht).: “%(name)s” no longer has a phone (the number does not exist in the backup).
+„%(name)s“ hochgeladen (%(sec)s Sekunden).: “%(name)s” uploaded (%(sec)s seconds).
+„%(text)s“ ist kein gültiger Nummernanfang.: “%(text)s” is not a valid number beginning.
+„%(text)s“ ist keine gültige Rufnummer.: “%(text)s” is not a valid phone number.
+„Drücken Sie 1 für …“ – der Anrufer wählt per Taste, wohin der Anruf geht.: “Press 1 for …” – the caller chooses by key where the call goes.
+„Kein Anschluss“: “Number not in service”
+… länger als Minuten: … longer than minutes
+← Alle Benutzer: ← All users
+⦸ gesperrt: ⦸ blocked
+Leitung / Gerät: Line / device
+Pro Seite: Per page
+alle: all
+Anzeigen: Show
+'%(first)s–%(last)s von %(total)s': '%(first)s–%(last)s of %(total)s'
+Zurück: Back
+Seite %(seite)s von %(pages)s: Page %(seite)s of %(pages)s
+Weiter: Next
+Eintrag löschen: Delete entry
+Keine Wechsel in dieser Ansicht.: No changes in this view.
+Alle %(total)s Einträge dieser Ansicht endgültig löschen?: Permanently delete all %(total)s entries in this view?
+Alle %(total)s Einträge endgültig löschen?: Permanently delete all %(total)s entries?
+Alle Einträge dieser Ansicht löschen: Delete all entries in this view
+Alle Einträge löschen: Delete all entries
+'%(num)s Eintrag gelöscht.':
+- '%(num)s entry deleted.'
+- '%(num)s entries deleted.'
+"%(incoming)s eingehend, davon %(missed)s verpasst": "%(incoming)s incoming, %(missed)s of them missed"
+"%(n)s×": "%(n)s×"
+"Alle Anrufe mit Gegenseite, Ergebnis und Dauer. Sieh nach, wer angerufen hat, such nach einer Nummer oder einem Namen aus dem Telefonbuch und lade die Auswahl als Tabelle herunter.": "All calls with the other party, result and duration. See who called, search for a number or a name from the phone book, and download the selection as a table."
+"Als CSV herunterladen": "Download as CSV"
+"Anonymer Anrufer": "Anonymous caller"
+"Anrufe": "Calls"
+"Dauer (s)": "Duration (s)"
+"Eingehende Anrufe in der gewählten Auswahl, nach Anzahl.": "Incoming calls in the current selection, by number."
+"Gegenseite": "Other party"
+"Gesprächszeit %(time)s": "talk time %(time)s"
+"Hallo,\n\nfolgende Anrufe hast du verpasst:": "Hello,\n\nyou missed these calls:"
+"HomePBX: %(n)s verpasste Anrufe": "HomePBX: %(n)s missed calls"
+"HomePBX: Verpasster Anruf von %(who)s": "HomePBX: Missed call from %(who)s"
+"In dieser Zeit kommen keine Mails. Was danach noch ausgefallen ist, wird dann gemeldet; Entwarnungen und verpasste Anrufe kommen gesammelt hinterher.": "No mails are sent during this time. What is still down afterwards is reported then; all-clears and missed calls follow together."
+"Keine Anrufe in dieser Auswahl.": "No calls in this selection."
+"Meine Nummer": "My number"
+"Meine Nummer / Telefon": "My number / phone"
+"Nur melden, wenn eines dieser Telefone geklingelt hat. Nichts angekreuzt: alle verpassten Anrufe.": "Only report if one of these phones rang. Nothing ticked: all missed calls."
+"Suche (Nummer oder Name)": "Search (number or name)"
+"Verpasste Anrufe per Mail melden": "Report missed calls by mail"
+"Verpasste Anrufe: 0 (aus) oder 1 (an).": "Missed calls: 0 (off) or 1 (on)."
+"Verpasste Anrufe: Wartezeit in Minuten von 0 bis 120.": "Missed calls: waiting time in minutes, 0 to 120."
+"Wartezeit in Minuten (0 = sofort)": "Waiting time in minutes (0 = immediately)"
+"Wenn niemand abgenommen hat, kommt eine Mail mit Nummer, Name aus dem Telefonbuch, Uhrzeit und angerufener Nummer – zum Zurückrufen. Mehrere Anrufe innerhalb der Wartezeit stehen gemeinsam in einer Mail. Gesperrte Nummern, Faxe und Anrufe auf der Mailbox zählen nicht; wer später doch durchkommt oder zurückgerufen wurde, auch nicht.": "If nobody picked up, you get a mail with the number, the name from the phone book, the time and the number that was called, so you can call back. Several calls within the waiting time are put into one mail. Blocked numbers, faxes and calls that went to voicemail do not count, nor do callers who got through later or were called back."
+"Wer ruft am häufigsten an?": "Who calls most often?"
+"Zuletzt": "Last"
+"Zum Zurückrufen: Die Anrufliste in der Oberfläche zeigt alle Anrufe mit Namen aus dem Telefonbuch.": "To call back: the call list in the web interface shows all calls with names from the phone book."
+"Zurücksetzen": "Reset"
+"angerufen: %(line)s": "called: %(line)s"
+"geklingelt: %(phones)s": "rang: %(phones)s"
+"sonstige": "other"
+"z. B. 0171 oder Anna": "e.g. 0171 or Anna"
+"(+%(num)s weiterer)":
+- "(+%(num)s more)"
+- "(+%(num)s more)"
+"… und %(num)s weiterer Anrufer.":
+- "… and %(num)s more caller."
+- "… and %(num)s more callers."
+Alle Anrufe dieser Nummer anzeigen: Show all calls from this number
+? <strong>Accounts</strong> → <strong>Account 1</strong> (oder ein anderes freies Konto) → <strong>General Settings</strong> öffnen.
+: Open <strong>Accounts</strong> → <strong>Account 1</strong> (or another free account) → <strong>General Settings</strong>.
+? '<strong>Einstellungen</strong> → <strong>Telefonie</strong> → <strong>Verbindungen</strong> (bzw. Anschlüsse) öffnen und eine freie Verbindung bearbeiten. Bei den Maxwell- und N-Serien: „Settings → Telephony → Connections“.'
+: 'Open <strong>Settings</strong> → <strong>Telephony</strong> → <strong>Connections</strong> and edit a free connection. On the Maxwell and N series: “Settings → Telephony → Connections”.'
+<strong>Line</strong> (Leitung) → Reiter <strong>SIP</strong> öffnen und oben die Leitung wählen, z. B. SIP1.: Open <strong>Line</strong> → tab <strong>SIP</strong> and choose the line at the top, e.g. SIP1.
+<strong>Voice</strong> → <strong>Ext 1</strong> (bzw. die freie Nebenstelle des Geräts) öffnen.: Open <strong>Voice</strong> → <strong>Ext 1</strong> (or the free extension of the device).
+? Als Anbieter <strong>Anderer Anbieter</strong> wählen. Die Rufnummer der FRITZ!Box wird hier zu einer Nebenstelle der Anlage.
+: Choose <strong>Other provider</strong> (“Anderer Anbieter”). The FRITZ!Box number becomes an extension of this system.
+'Als Anbieter „anderer Anbieter“ bzw. eine eigene IP-Verbindung wählen und ausfüllen:': 'Choose “other provider” or a custom IP connection as the provider and fill in:'
+? Als Codec <strong>G.711 a-law</strong> (PCMA) vorn einstellen, bei Länder- bzw. Tonprofil <strong>Deutschland</strong> wählen, wenn es das Gerät anbietet, und speichern. Nach wenigen Sekunden steht der Anschluss auf „Registered“, und hier in der Liste erscheint „verbunden“.
+: Put <strong>G.711 a-law</strong> (PCMA) first as the codec, choose <strong>Germany</strong> as country or tone profile if the device offers it, and save. After a few seconds the port shows “Registered”, and the list here shows “connected”.
+Analogadapter (ATA): Analog adapter (ATA)
+Analogtelefon und Fax: Analog phone and fax
+Anmelden. Nach wenigen Sekunden steht das Konto auf „Verbunden“, und hier in der Liste erscheint „verbunden“.: Sign in. After a few seconds the account shows “Connected”, and the list here shows “connected”.
+Anzeigename: Display name
+Anzeigename (Display Name): Display name
+Anzeigename (Displayname): Display name
+Apps und Programme: Apps and programs
+Authenticate ID bzw. Auth ID: Authenticate ID or Auth ID
+Authentifizierungsname (Anmeldename): Authentication name (login name)
+Authentifizierungsname (Authentication Name): Authentication name
+Authentifizierungspasswort: Authentication password
+Benutzername (Anmeldename): User name (login name)
+Benutzername (Username): User name
+Benutzername / Rufnummer: User name / number
+Cisco SPA / Linksys: Cisco SPA / Linksys
+? Codecs und Port musst du meist nicht anfassen. Die Anlage nimmt G.722, G.711 a-law und G.711 µ-law an, SIP über UDP auf Port %(port)s. Kein STUN, kein Outbound-Proxy.
+: You usually do not need to touch codecs and port. The system accepts G.722, G.711 a-law and G.711 µ-law, SIP over UDP on port %(port)s. No STUN, no outbound proxy.
+DECT und FRITZ!Box: DECT and FRITZ!Box
+? Das Abrufen vom Server gibt es nur für Yealink-Tischtelefone. Andere Marken (Snom, Fanvil, Gigaset, Grandstream …) verwenden eigene Formate; dort den Namen bei Anrufen anzeigen lassen reicht, oder die Kontakte als vCard bzw. CSV exportieren und am Gerät importieren.
+: Fetching from the server only exists for Yealink desk phones. Other brands (Snom, Fanvil, Gigaset, Grandstream …) use their own formats; there the name shown on calls is enough, or export the contacts as vCard or CSV and import them on the device.
+'Das Telefonbuch der Anlage kann das Telefon abrufen: Anleitung unter <a href="/telefonbuch">Telefonbuch</a>.': 'The phone can fetch the system’s phone book: see the instructions under <a href="/telefonbuch">Phone book</a>.'
+Das Telefonbuch holt sich die Basis nicht von der Anlage. Die Namen von Anrufern zeigt das Mobilteil trotzdem an.: The base does not fetch the phone book from the system. The handset still shows the names of callers.
+? 'Den Adapter ans Netzwerk anschließen und seine Weboberfläche öffnen: im Browser die IP-Adresse des Adapters eingeben (steht im Router bei den Netzwerkgeräten).'
+: 'Connect the adapter to the network and open its web interface: enter the adapter’s IP address in the browser (it is listed in the router under the network devices).'
+? Die Beschreibung gilt für die Cisco-SPA- und Linksys-Telefone und -Adapter. Die Namen der Felder können je nach Modell und Firmware etwas abweichen.
+: This applies to Cisco SPA and Linksys phones and adapters. Field names may differ slightly depending on model and firmware.
+? Die Beschreibung passt zu den Tischtelefonen GXP und GRP; Grandstream-DECT-Basen (DP) haben dieselben Felder. Die Namen können je nach Modell und Firmware etwas abweichen.
+: This fits the GXP and GRP desk phones; Grandstream DECT bases (DP) have the same fields. Names may differ slightly depending on model and firmware.
+? 'Die FRITZ!Box meldet sich damit bei der Anlage an, so wie sie sich sonst bei einem Telefonanbieter anmeldet. Eine FRITZ!Box kann so mehrere Nummern der Anlage bedienen: Pro Nummer legst du hier ein eigenes Telefon an. Die FRITZ!App Fon verbindet sich nur mit der FRITZ!Box, nicht mit der Anlage. Die Menünamen hängen vom FRITZ!OS ab.'
+: 'The FRITZ!Box registers with the system the way it would register with a phone provider. A FRITZ!Box can serve several numbers of the system this way: create a separate phone here for each number. The FRITZ!App Fon only connects to the FRITZ!Box, not to the system. Menu names depend on the FRITZ!OS version.'
+? 'Die Felder heißen je nach Gerät unterschiedlich: Der Server heißt auch Registrar, Domain oder Proxy, der Auth-Name auch Login, Auth-ID oder Authenticate ID. Wähle oben bei „Gerät“ einen der Typen aus, dann steht hier eine Schritt-für-Schritt-Anleitung.'
+: 'Fields are named differently depending on the device: the server is also called registrar, domain or proxy, the auth name also login, auth ID or authenticate ID. Choose one of the types under “Device” above and a step-by-step guide appears here.'
+Die Namen der Felder können je nach Modell und Firmware etwas abweichen.: Field names may differ slightly depending on model and firmware.
+Die Namen der Menüs und Felder können je nach Modell und Firmware etwas abweichen.: Menu and field names may differ slightly depending on model and firmware.
+? Die Oberfläche der FRITZ!Box öffnen (meist <code>fritz.box</code>) und <strong>Telefonie</strong> → <strong>Eigene Rufnummern</strong> → <strong>Neue Rufnummer</strong> wählen.
+: Open the FRITZ!Box interface (usually <code>fritz.box</code>) and choose <strong>Telephony</strong> → <strong>Own numbers</strong> → <strong>New number</strong>.
+? 'Die Weboberfläche der Basis bzw. des Telefons öffnen: im Browser die IP-Adresse eingeben (steht im Router bei den Netzwerkgeräten oder im Menü des Telefons).'
+: 'Open the web interface of the base or phone: enter the IP address in the browser (it is listed in the router under the network devices or in the phone’s menu).'
+? 'Die Weboberfläche der Basis öffnen: im Browser die IP-Adresse der Basis eingeben (steht im Router bei den Netzwerkgeräten).'
+: 'Open the web interface of the base: enter the base’s IP address in the browser (it is listed in the router under the network devices).'
+? 'Die Weboberfläche des Geräts öffnen: im Browser die IP-Adresse eingeben (das Gerät zeigt sie im Menü unter Info bzw. Status an).'
+: 'Open the web interface of the device: enter its IP address in the browser (the device shows it in its menu under Info or Status).'
+? 'Die Weboberfläche des Geräts öffnen: im Browser die IP-Adresse eingeben (das Gerät zeigt sie im Menü unter Info bzw. Status an). Oben rechts auf <strong>Admin Login</strong> und <strong>advanced</strong> stellen.'
+: 'Open the web interface of the device: enter its IP address in the browser (the device shows it in its menu under Info or Status). At the top right switch to <strong>Admin Login</strong> and <strong>advanced</strong>.'
+Domain / SIP-Server: Domain / SIP server
+FRITZ!Box / FRITZ!Fon: FRITZ!Box / FRITZ!Fon
+Fanvil-Telefon: Fanvil phone
+? Für jedes Mobilteil, das eine eigene interne Nummer haben soll, legst du hier ein eigenes Telefon an und trägst die Daten als eigene Verbindung der Basis ein. Die Namen der Menüs und Felder unterscheiden sich je nach Modell und Firmware; bei den Gigaset-Basen für zu Hause heißt die Weboberfläche „Web-Konfigurator“.
+: For every handset that should have its own internal number, create a separate phone here and enter its data as its own connection on the base. Menu and field names differ depending on model and firmware; on Gigaset home bases the web interface is called “Web Configurator”.
+? 'Gewählt wird mit Tonwahl (MFV); Telefone mit Impulswahl funktionieren nicht. Faxgeräte kann die Anlage nicht senden lassen: HomePBX empfängt Faxe über eine Fax-Nummer als PDF per E-Mail, einen Faxversand gibt es nicht.'
+: 'Dialling must use tone dialling (DTMF); phones with pulse dialling do not work. Fax machines cannot send through the system: HomePBX receives faxes on a fax number as a PDF by email, there is no fax sending.'
+Gigaset (Maxwell, N-Serie, DECT-Basis): Gigaset (Maxwell, N series, DECT base)
+Grandstream-Telefon (GXP/GRP): Grandstream phone (GXP/GRP)
+Identität aktiv (Identity active): Identity active
+? In Linphone beim ersten Start (oder unter Einstellungen/Konten → Konto hinzufügen) <strong>Ein SIP-Konto verwenden</strong> (Use a SIP account) wählen, nicht „Konto erstellen“.
+: In Linphone, on first start (or under Settings/Accounts → Add account) choose <strong>Use a SIP account</strong>, not “Create account”.
+? In MicroSIP oben im Menü (Dreieck) <strong>Add Account</strong> wählen (beim ersten Start öffnet sich das Fenster von selbst).
+: In MicroSIP, open the menu at the top (triangle) and choose <strong>Add Account</strong> (on first start the window opens by itself).
+? In PhonerLite die <strong>Einstellungen</strong> öffnen und das SIP-Profil bzw. die Seite mit Registrar und Benutzername aufrufen (je nach Version unter „Netzwerk“ oder „SIP“).
+: In PhonerLite open the <strong>settings</strong> and go to the SIP profile or the page with registrar and user name (depending on the version under “Network” or “SIP”).
+Interne Rufnummer in der FRITZ!Box: Internal number in the FRITZ!Box
+Ja: 'Yes'
+Konto (Account): Account
+Konto aktiv (Account Active): Account active
+Links <strong>Identity 1</strong> (Identität) öffnen, Reiter <strong>Login</strong>.: On the left open <strong>Identity 1</strong>, tab <strong>Login</strong>.
+Linphone (Computer, Android, iPhone): Linphone (computer, Android, iPhone)
+MicroSIP (Windows): MicroSIP (Windows)
+? MicroSIP läuft nur unter Windows und muss laufen, damit das Gerät klingelt. In den Einstellungen lässt sich der Start mit Windows einschalten.
+: MicroSIP only runs on Windows and has to be running for the device to ring. In its settings you can turn on starting with Windows.
+? Mit „Apply“ speichern. Nach wenigen Sekunden steht die Leitung auf „Registered“, und hier in der Liste erscheint „verbunden“.
+: Save with “Apply”. After a few seconds the line shows “Registered”, and the list here shows “connected”.
+Mit „Save“ speichern. Unten im Fenster steht nach wenigen Sekunden „Online“, und hier in der Liste erscheint „verbunden“.: Save with “Save”. After a few seconds the bottom of the window shows “Online”, and the list here shows “connected”.
+? Mit „Submit All Changes“ speichern. Nach wenigen Sekunden steht die Nebenstelle auf „Registered“, und hier in der Liste erscheint „verbunden“.
+: Save with “Submit All Changes”. After a few seconds the extension shows “Registered”, and the list here shows “connected”.
+Name (Anzeigename): Name (display name)
+Outbound-Proxy: Outbound proxy
+Passwort (Authentication Password): Password (authentication password)
+PhonerLite (Windows): PhonerLite (Windows)
+? PhonerLite läuft nur unter Windows und muss laufen, damit das Gerät klingelt. Am besten beim Anmelden von Windows automatisch starten lassen. Die Namen der Felder können je nach Version etwas abweichen.
+: PhonerLite only runs on Windows and has to be running for the device to ring. Best let it start automatically when you sign in to Windows. Field names may differ slightly depending on the version.
+? 'Pro Telefonanschluss am Adapter (FXS-Port) legst du hier ein eigenes Telefon an. Beim Grandstream HT: Seite <strong>FXS Port</strong> (Anschluss 1 bzw. 2); beim Cisco SPA: <strong>Voice → Ext 1</strong>.'
+: 'For each phone port on the adapter (FXS port) create a separate phone here. On the Grandstream HT: page <strong>FXS Port</strong> (port 1 or 2); on the Cisco SPA: <strong>Voice → Ext 1</strong>.'
+Proxy: Proxy
+Proxy-Server-Adresse und Port: Proxy server address and port
+? Push-Benachrichtigungen gibt es bei Linphone nur über den Server von Linphone und bei HomePBX absichtlich nicht (die Anlage ist nicht aus dem Internet erreichbar). Auf dem Smartphone klingelt die App deshalb nur, solange sie im WLAN zu Hause aktiv ist.
+: With Linphone, push notifications only work through Linphone’s own server, and HomePBX deliberately has none (the system is not reachable from the internet). On a smartphone the app therefore only rings while it is active on the home Wi-Fi.
+SIP-Server (Primary SIP Server bzw. Proxy): SIP server (Primary SIP Server or proxy)
+SIP-Server (Server Address): SIP server (server address)
+Snom-Telefon: Snom phone
+So richtest du Linphone ein: How to set up Linphone
+So richtest du MicroSIP ein: How to set up MicroSIP
+So richtest du PhonerLite ein: How to set up PhonerLite
+So richtest du das Cisco-SPA-Gerät ein: How to set up the Cisco SPA device
+So richtest du das Fanvil-Telefon ein: How to set up the Fanvil phone
+So richtest du das Gigaset-Gerät ein: How to set up the Gigaset device
+So richtest du das Grandstream-Telefon ein: How to set up the Grandstream phone
+So richtest du das Snom-Telefon ein: How to set up the Snom phone
+So richtest du den Analogadapter ein: How to set up the analog adapter
+So richtest du die FRITZ!Box ein: How to set up the FRITZ!Box
+So richtest du die Yealink-DECT-Basis ein: How to set up the Yealink DECT base
+? Speichern, danach in den Einstellungen der Basis dem Mobilteil dieses Konto als Leitung zum Telefonieren und für ankommende Anrufe zuweisen. Nach wenigen Sekunden steht das Konto auf „Registriert“, und hier in der Liste erscheint „verbunden“.
+: Save, then in the base’s settings assign this account to the handset as its line for calling and for incoming calls. After a few seconds the account shows “Registered”, and the list here shows “connected”.
+? Speichern. Danach bei den Telefon-Einstellungen festlegen, welche Mobilteile diese Verbindung zum Telefonieren und für ankommende Anrufe benutzen. Nach wenigen Sekunden steht die Verbindung auf „Registriert“, und hier in der Liste erscheint „verbunden“.
+: Save. Then in the phone settings choose which handsets use this connection for calling and for incoming calls. After a few seconds the connection shows “Registered”, and the list here shows “connected”.
+? Speichern. Danach unter <strong>Telefonie → Telefoniegeräte</strong> bei den angeschlossenen Telefonen (FRITZ!Fon, andere DECT- oder analoge Telefone) diese Nummer als Rufnummer für ausgehende und ankommende Anrufe eintragen.
+: Save. Then under <strong>Telephony → Telephony devices</strong> enter this number for outgoing and incoming calls on the connected phones (FRITZ!Fon, other DECT or analog phones).
+Status der Leitung (Line Status): Line status
+Telefonnummer für die Anmeldung: Phone number for registration
+Tischtelefone: Desk phones
+? Unten auf „Save and Apply“ klicken. Nach wenigen Sekunden steht das Konto auf „Registered“, und hier in der Liste erscheint „verbunden“.
+: Click “Save and Apply” at the bottom. After a few seconds the account shows “Registered”, and the list here shows “connected”.
+? Unten auf „Übernehmen“ (Apply) klicken. Nach wenigen Sekunden steht die Identität auf „Registered“, und hier in der Liste erscheint „verbunden“.
+: Click “Apply” at the bottom. After a few seconds the identity shows “Registered”, and the list here shows “connected”.
+Unter <strong>Voice → SIP</strong> als „SIP Transport“ <strong>UDP</strong> einstellen.: Under <strong>Voice → SIP</strong> set “SIP Transport” to <strong>UDP</strong>.
+Yealink DECT (W-Serie): Yealink DECT (W series)
+beliebig, z. B. dieselbe Nummer: anything, e.g. the same number
+leer lassen: leave empty
+leer lassen oder derselbe Server: leave empty or the same server
+unter Network Settings: under Network Settings
+Übernehmen. Nach wenigen Sekunden zeigt PhonerLite „registriert“, und hier in der Liste erscheint „verbunden“.: Apply. After a few seconds PhonerLite shows “registered”, and the list here shows “connected”.
+dus.net: dus.net
+dus.net SIP-Zugang. Anmeldung mit Benutzername (meist 000 und Rufnummer ohne führende 0) und Passwort.: dus.net SIP access. Sign in with user name (usually 000 plus the phone number without the leading 0) and password.
+"Benutzername und Passwort stehen im dus.net-Kundenportal bei den SIP-Zugangsdaten. Die Vorlage nutzt sip.dus.net über TCP; die dus.net-Anleitung nennt proxy.dus.net über UDP. Falls die Anmeldung nicht klappt, unter „Leitungen“ Server und Transport anpassen.": "User name and password are in the dus.net customer portal under the SIP credentials. This template uses sip.dus.net over TCP; the dus.net guide names proxy.dus.net over UDP. If registration fails, adjust server and transport under “Leitungen”."
+Die Rufnummer, die zu diesem Zugang gehört.: The phone number that belongs to this access.
+"Meist 000 plus Rufnummer ohne führende 0. Genau so eintragen, wie dus.net ihn nennt.": Usually 000 plus the phone number without the leading 0. Enter it exactly as dus.net states it.
+Telekom Cloud PBX: Telekom Cloud PBX
+Telekom Cloud PBX (Business). Eine Anmeldung für die Rufnummer, Anmeldung über den Outbound-Proxy der Cloud PBX.: Telekom Cloud PBX (business). One registration for the phone number, registering through the Cloud PBX outbound proxy.
+"Die Rufnummer der Cloud PBX, z. B. +49 421 …": "The phone number of the Cloud PBX, e.g. +49 421 …"
+"Mit Domain, z. B. 0176…@tel.t-online.de": "With domain, e.g. 0176…@tel.t-online.de"
+SIP-Benutzer: SIP user
+"Mit oder ohne Domain, z. B. +49421…001@tel.t-online.de. Leer lassen, dann wird die Rufnummer genommen.": "With or without domain, e.g. +49421…001@tel.t-online.de. Leave empty to use the phone number."
+Port des Outbound-Proxys: Outbound proxy port
+Der Port des Outbound-Proxys muss eine Zahl von 1 bis 65535 sein.: The outbound proxy port must be a number from 1 to 65535.
+Der SIP-Benutzer enthält unzulässige Zeichen.: The SIP user contains invalid characters.
+"Leer lassen, dann wird der Port per DNS gefunden (TLS: 5061, sonst 5060).": "Leave empty to find the port through DNS (TLS: 5061, otherwise 5060)."
+"Medienverschlüsselung muss „no“ oder „sdes“ sein.": Media encryption must be “no” or “sdes”.
+"Alle Angaben stehen in den SIP-Zugangsdaten der Cloud PBX. Anmeldename und SIP-Benutzer sind zwei verschiedene Angaben: Der Anmeldename hat die Form 0176…@tel.t-online.de, der SIP-Benutzer die Form +49…001@tel.t-online.de. Als Outbound-Proxy ist hpbxsec.deutschland-lan.de voreingestellt (TLS, der Port wird per DNS gefunden). Der Name mit Kundenkennung davor (z. B. a1b2c3d4.hpbxsec…) steht zwar in den Zugangsdaten, passt aber nur über einen Platzhalter zum Zertifikat und wird von Asterisk abgelehnt.": "All values are in the SIP credentials of the Cloud PBX. Login name and SIP user are two different values: the login name looks like 0176…@tel.t-online.de, the SIP user like +49…001@tel.t-online.de. The outbound proxy is preset to hpbxsec.deutschland-lan.de (TLS, the port is found through DNS). The name with a customer ID in front (e.g. a1b2c3d4.hpbxsec…) appears in the credentials, but it only matches the certificate through a wildcard and Asterisk rejects it."
+"Ohne Port. Voreinstellung: hpbxsec.deutschland-lan.de (TLS). Den Namen mit Kundenkennung davor nicht verwenden.": "Without port. Preset: hpbxsec.deutschland-lan.de (TLS). Do not use the name with a customer ID in front."

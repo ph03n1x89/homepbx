@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "_tabs.html" import calls_tabs, contacts_tabs with context %}
+{% block title %}{{ _("Aktive Gespräche") }}{% endblock %}
+{% block head %}<script src="/static/live.js" defer></script>{% endblock %}
+{% block content %}
+{{ calls_tabs("/live") }}
+<h1>{{ _("Aktive Gespräche") }}</h1>
+<p class="muted">{{ _("Was gerade läuft. Aktualisiert sich alle paar Sekunden von selbst.") }}</p>
+<div id="live">
+{% if ami_error %}<p class="warn">{{ _("Asterisk ist gerade nicht erreichbar (%(error)s).", error=ami_error) }}</p>{% endif %}
+{% if not calls %}
+<p class="card empty">{{ _("Gerade kein Gespräch.") }}</p>
+{% else %}
+<p>{{ ngettext("<strong>%(num)s</strong> Gespräch", "<strong>%(num)s</strong> Gespräche", calls | length) }}</p>
+<table class="list">
+  <tr><th>{{ _("Telefon") }}</th><th>{{ _("Gesprächspartner") }}</th><th>{{ _("Richtung") }}</th><th>{{ _("Leitung") }}</th><th>{{ _("Status") }}</th><th>{{ _("Dauer") }}</th></tr>
+  {% for c in calls %}
+  <tr>
+    <td class="title">{{ c.phone or '–' }}</td>
+    <td data-label="{{ _('Partner') }}">{{ c.partner or '–' }}</td>
+    <td data-label="{{ _('Richtung') }}">{{ c.direction or '–' }}</td>
+    <td data-label="{{ _('Leitung') }}">{{ c.line or '–' }}</td>
+    <td data-label="{{ _('Status') }}">{% if c.connected %}<span class="badge ok">{{ c.state }}</span>{% else %}{{ c.state }}{% endif %}</td>
+    <td data-label="{{ _('Dauer') }}">{{ c.duration_text }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
+</div>
+{% endblock %}

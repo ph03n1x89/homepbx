@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% from "_tabs.html" import calls_tabs, contacts_tabs with context %}
+{% from "_list.html" import head, edit %}
+{% block title %}{{ _("Telefonbuch") }}{% endblock %}
+{% block content %}
+{{ contacts_tabs("/telefonbuch") }}
+<h1>{{ _("Telefonbuch") }}</h1>
+<p class="muted">{{ _("Ruft jemand aus dem Telefonbuch an, zeigen alle Telefone seinen Namen statt der Nummer – auch in der Anrufliste. Die Telefone können das Telefonbuch außerdem abrufen, zum Suchen und Wählen.") }}</p>
+<div class="toolbar">
+  <a class="button primary" href="/telefonbuch/neu">{{ _("+ Kontakt hinzufügen") }}</a>
+  <form method="get" action="/telefonbuch" class="pb-search" role="search">
+    <label class="sr-only" for="pb-q">{{ _("Suchen") }}</label>
+    <input id="pb-q" type="search" name="q" value="{{ q }}" placeholder="{{ _('Name oder Nummer suchen') }}">
+    <button>{{ _("Suchen") }}</button>
+    {% if q %}<a class="button" href="/telefonbuch">{{ _("Alle zeigen") }}</a>{% endif %}
+  </form>
+</div>
+<table class="list rich">
+  <tr><th>{{ _("Name") }}</th><th>{{ _("Rufnummern") }}</th><th><span class="sr-only">{{ _("Aktionen") }}</span></th></tr>
+  {% for c in contacts %}
+  <tr><td class="title">{{ head(c.name, c.company or None, '/telefonbuch/%d' % c.id) }}</td>
+      <td data-label="{{ _('Rufnummern') }}"><span class="li-two">{% for n in c.numbers %}<span><span class="li-num">{{ n.e164 | pretty }}</span> <span class="li-sub">{{ kinds.get(n.kind, n.kind) }}</span></span>{% endfor %}</span></td>
+      <td class="right">{{ edit('/telefonbuch/%d' % c.id) }}</td></tr>
+  {% else %}
+  <tr><td class="empty" colspan="3">{% if q %}{{ _("Nichts gefunden für „%(q)s“.", q=q) }}{% else %}{{ _("Noch keine Kontakte. Lege einen an oder übernimm deine Kontakte unten aus einer Datei.") }}{% endif %}</td></tr>
+  {% endfor %}
+</table>
+{% if total %}<p class="muted">{{ ngettext("%(num)s Kontakt im Telefonbuch.", "%(num)s Kontakte im Telefonbuch.", total) }}</p>{% endif %}
+
+<div class="cards2">
+<section class="card pb-card" aria-labelledby="pb-import">
+  <h2 id="pb-import">{{ _("Kontakte übernehmen") }}</h2>
+  <p class="hint">{{ _("vCard-Datei (.vcf) aus iPhone, Mac-Kontakten, Google oder Fritzbox, oder eine CSV-Datei im Format des Exports. Was schon genauso im Telefonbuch steht, wird übersprungen.") }}</p>
+  <form method="post" action="/telefonbuch/import" enctype="multipart/form-data" class="form">
+    <label>{{ _("Datei") }} <input type="file" name="file" accept=".vcf,.vcard,.csv,text/vcard,text/csv" required></label>
+    <div><button class="primary">{{ _("Übernehmen") }}</button></div>
+  </form>
+  <h3>{{ _("Exportieren") }}</h3>
+  <p><a class="button" href="/telefonbuch/export.vcf">{{ _("vCard (.vcf)") }}</a> <a class="button" href="/telefonbuch/export.csv">CSV</a></p>
+  <p class="hint">{{ _("vCard ist zum Austausch gedacht und verlustfrei. CSV ist für Excel und LibreOffice: Namen, die mit =, +, - oder @ beginnen, bekommen dort ein ' vorangestellt, damit sie nicht als Formel laufen. Beim Rückimport wird es wieder entfernt.") }}</p>
+</section>
+
+<section class="card pb-card" aria-labelledby="pb-phones">
+  <h2 id="pb-phones">{{ _("Auf den Telefonen") }}</h2>
+  <h3>Yealink</h3>
+  <p class="hint">{{ _("Das Abrufen vom Server gibt es nur für Yealink-Tischtelefone. Andere Marken (Snom, Fanvil, Gigaset, Grandstream …) verwenden eigene Formate; dort den Namen bei Anrufen anzeigen lassen reicht, oder die Kontakte als vCard bzw. CSV exportieren und am Gerät importieren.") }}</p>
+  <p class="hint">{{ _("Weboberfläche des Telefons → <b>Directory</b> → <b>Remote Phone Book</b>: diese Adresse als URL eintragen, Name z. B. „HomePBX“. Benutzer und Passwort leer lassen.") }}</p>
+  <p><code class="pb-url">{{ yealink_url }}</code></p>
+  <p class="hint">{{ _("Danach unter <b>Directory → Setting</b> „Remote Phone Book“ zu den Verzeichnissen hinzufügen. Wer die Adresse kennt, kann das Telefonbuch lesen – sie funktioniert nur im Heimnetz.") }}</p>
+  <form method="post" action="/telefonbuch/abruf-adresse"><button class="small">{{ _("Neue Adresse erzeugen") }}</button></form>
+  <h3>{{ _("iPhone (Groundwire) und Mac (Zoiper)") }}</h3>
+  <p class="hint">{{ _('Den Namen bei Anrufen zeigen beide schon ohne weiteres an. Zum Suchen und Wählen die <a href="/telefonbuch/export.vcf">vCard</a> öffnen und in die Kontakte übernehmen – Groundwire und Zoiper nutzen die Kontakte des Geräts.') }}</p>
+</section>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% from "_user_macros.html" import role_choice, phone_select %}
+{% set me = u.id == user.id %}
+{% block title %}{{ u.username }}{% endblock %}
+{% block content %}
+<p><a href="/benutzer">{{ _("← Alle Benutzer") }}</a></p>
+<h1>{{ u.username }}{% if me %} <span class="badge">{{ _("du") }}</span>{% endif %}</h1>
+<p class="muted">{{ _('Administrator') if u.is_admin else _('Benutzer') }} ·
+  {% if u.enabled %}{{ _("aktiv") }}{% else %}{{ _("gesperrt") }}{% endif %} · {{ _("letzte Anmeldung: %(when)s", when=u.last_login_text) }}</p>
+
+<form method="post" action="/benutzer/{{ u.id }}/rolle" class="card" aria-labelledby="rolle-titel">
+  <h2 id="rolle-titel">{{ _('Mein Telefon') if me else _('Rolle und Telefon') }}</h2>
+  {% if me %}
+  <input type="hidden" name="role" value="admin">
+  <p class="hint">{{ _("Deine eigene Rolle kannst du nicht ändern, damit du dich nicht aussperrst.") }}</p>
+  {% else %}
+  {{ role_choice(u.is_admin) }}
+  {% endif %}
+  <div class="field">{{ phone_select(phones, u.extension_id) }}</div>
+  <button class="primary">{{ _("Speichern") }}</button>
+</form>
+
+{% if me %}
+<p>{{ _('Eigenes Passwort und Zwei-Faktor änderst du unter <a href="/konto">Mein Zugang</a>.') }}</p>
+{% else %}
+<div class="cards2">
+  <form method="post" action="/benutzer/{{ u.id }}/passwort" class="card" aria-labelledby="pw-titel">
+    <h2 id="pw-titel">{{ _("Neues Passwort setzen") }}</h2>
+    <label>{{ _("Neues Passwort (mindestens 10 Zeichen)") }} <input type="password" name="password" minlength="10" autocomplete="new-password" required></label>
+    <label>{{ _("Wiederholen") }} <input type="password" name="password2" minlength="10" autocomplete="new-password" required></label>
+    <p class="hint">{{ _("Danach muss sich %(name)s neu anmelden.", name=u.username) }}</p>
+    <button>{{ _("Passwort setzen") }}</button>
+  </form>
+  <div class="card stack">
+    <h2>{{ _("Zugang") }}</h2>
+    {% if u.totp_on %}
+    <form method="post" action="/benutzer/{{ u.id }}/zwei-faktor-aus" class="form">
+      <p class="hint">{{ _("Zwei-Faktor ist eingeschaltet. Ausschalten, wenn das Handy verloren ist.") }}</p>
+      <button>{{ _("Zwei-Faktor ausschalten") }}</button>
+    </form>
+    {% endif %}
+    <form method="post" action="/benutzer/{{ u.id }}/sperren" class="form">
+      <p class="hint">{{ _('Gesperrte Zugänge können sich nicht anmelden.') if u.enabled else _('Dieser Zugang ist gesperrt.') }}</p>
+      <button>{{ _('Sperren') if u.enabled else _('Entsperren') }}</button>
+    </form>
+  </div>
+</div>
+<form method="post" action="/benutzer/{{ u.id }}/loeschen" class="danger-zone"><button class="danger">{{ _("%(name)s löschen", name=u.username) }}</button></form>
+{% endif %}
+{% endblock %}

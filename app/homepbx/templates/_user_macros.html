@@ -1,0 +1,19 @@
+{% macro role_choice(is_admin, describe=True) -%}
+<fieldset>
+  <legend>{{ _("Rolle") }}</legend>
+  <label class="choice"><input type="radio" name="role" value="benutzer"{% if not is_admin %} checked{% endif %}>
+    <strong>{{ _("Benutzer") }}</strong>
+    <span class="hint">{{ _("Sieht nur das eigene Telefon: Anrufe, Mailbox, „Nicht stören“, Umleitung und den eigenen Zugang.") }}</span></label>
+  <label class="choice"><input type="radio" name="role" value="admin"{% if is_admin %} checked{% endif %}>
+    <strong>{{ _("Administrator") }}</strong>
+    <span class="hint">{{ _("Darf alles einstellen, auch Leitungen, Benutzer, Sicherungen und Updates.") }}</span></label>
+</fieldset>
+{%- endmacro %}
+{% macro phone_select(phones, selected=None, id='telefon') -%}
+<label for="{{ id }}">{{ _("Telefon") }}</label>
+<select name="extension_id" id="{{ id }}" aria-describedby="{{ id }}-hinweis">
+  <option value="">{{ _("– kein Telefon –") }}</option>
+  {% for ph in phones %}<option value="{{ ph.id }}"{% if ph.id == selected %} selected{% endif %}>{{ ph.internal_number }} {{ ph.name }}</option>{% endfor %}
+</select>
+<p class="hint" id="{{ id }}-hinweis">{{ _("Für Benutzer nötig. Administratoren können sich ein Telefon zuordnen, dann haben sie „Mein Telefon“ im Menü.") }}</p>
+{%- endmacro %}

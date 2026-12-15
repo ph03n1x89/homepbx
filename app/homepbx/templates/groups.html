@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "_list.html" import target, head, edit %}
+{% block title %}{{ _("Gruppen") }}{% endblock %}
+{% block content %}
+<h1>{{ _("Gruppen") }}</h1>
+<p class="muted">{{ _("Eine Gruppe lässt mehrere Telefone klingeln, gleichzeitig oder nacheinander.") }}</p>
+<div class="toolbar"><a class="button primary" href="/gruppen/neu">{{ _("+ Gruppe hinzufügen") }}</a></div>
+<table class="list rich">
+  <tr><th>{{ _("Gruppe") }}</th><th>{{ _("Telefone") }}</th><th>{{ _("Klingeln") }}</th><th>{{ _("Wenn keiner abnimmt") }}</th><th><span class="sr-only">{{ _("Aktionen") }}</span></th></tr>
+  {% for g in groups %}
+  <tr><td class="title">{{ head(g.name, _('intern %(n)s', n=g.internal_number) if g.internal_number else None, '/gruppen/%d' % g.id) }}</td>
+      <td data-label="{{ _('Telefone') }}"><span class="chips">{% for m in g.members %}<span class="chip">{{ m.internal_number }} {{ m.name }}</span>{% else %}<span class="muted">{{ _("keine") }}</span>{% endfor %}</span></td>
+      <td data-label="{{ _('Klingeln') }}"><span class="badge">{{ _('nacheinander') if g.strategy == 'sequential' else _('gleichzeitig') }}</span></td>
+      <td data-label="{{ _('Keiner nimmt ab') }}">{{ target(target_label(g.fallback_type, g.fallback_id)) }}</td>
+      <td class="right">{{ edit('/gruppen/%d' % g.id) }}</td></tr>
+  {% else %}
+  <tr><td class="empty" colspan="5">{{ _("Noch keine Gruppe.") }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

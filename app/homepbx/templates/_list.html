@@ -1,0 +1,35 @@
+{# Bausteine für die Listen-Seiten (Telefone, Gruppen, Mailboxen …), Stil wie „Leitungen & Nummern“ #}
+{# Ziel wie „Mailbox: 800 test“ zweizeilig: Art klein darüber, Name darunter #}
+{% macro target(label) -%}
+{% set parts = label.split(': ', 1) %}
+{%- if parts | length == 2 %}<span class="li-two"><span class="li-sub">{{ parts[0] }}</span><span>{{ parts[1] }}</span></span>
+{%- else %}<span class="muted">{{ label }}</span>{% endif %}
+{%- endmacro %}
+
+{# Hauptzeile fett, Zusatz klein darunter #}
+{% macro head(main, sub=None, href=None) -%}
+<span class="li-two">{% if href %}<a class="li-main" href="{{ href }}">{{ main }}</a>{% else %}<span class="li-main">{{ main }}</span>{% endif %}{% if sub %}<span class="li-sub">{{ sub }}</span>{% endif %}</span>
+{%- endmacro %}
+
+{% macro edit(href) -%}<a class="button small" href="{{ href }}">{{ _("Ändern") }}</a>{%- endmacro %}
+
+{# Nummer aus der Anrufliste: Name aus dem Telefonbuch fett, Nummer klein darunter.
+   add=True: bei unbekannten Nummern ein Link „ins Telefonbuch“ (nur für Administratoren)
+   block="/anrufe": Anrufernummer mit Knopf „Sperren“ bzw. Hinweis „gesperrt“ (zurück auf diese Seite).
+   Kontakte aus dem Telefonbuch bekommen keinen „Sperren“-Knopf (versehentliches Sperren von Bekannten). #}
+{% macro caller(num, add=False, block=None) -%}
+{%- set admin = not user or user.is_admin -%}
+{%- set own = is_own_number(num) if num else False -%}
+{%- set nm = contact_name(num) if num else None -%}
+{%- set bl = blocked_entry(num) if block and admin and num and not own else None -%}
+{%- set can_block = block and admin and num and not own and num | length > 5 and num[:1] in '+0' -%}
+{%- if nm %}<span class="li-two"><span class="li-main">{{ nm }}</span><span class="li-sub">{{ num | pretty }}</span>{{ block_tag(num, bl, False, block) }}</span>
+{%- elif num %}<span class="li-two"><span>{{ num | pretty }}</span>{% if add and not own and not bl and num | length > 5 and num[:1] in '+0' and admin %}<a class="li-sub" href="/telefonbuch/neu?nummer={{ num | urlencode }}">{{ _("+ ins Telefonbuch") }}</a>{% endif %}{{ block_tag(num, bl, can_block, block) }}</span>
+{%- else %}{{ _("unbekannt") }}{% endif %}
+{%- endmacro %}
+
+{% macro block_tag(num, bl, can_block, back) -%}
+{%- if bl %}<a class="li-sub blocked-tag" href="/sperrliste/{{ bl.id }}">{{ _("⦸ gesperrt") }}</a>
+{%- elif can_block %}<form method="post" action="/sperrliste/schnell" class="block-form" data-confirm="{{ _('%(num)s sperren? Der Anrufer hört dann „Kein Anschluss“. Das lässt sich unter Sperrliste jederzeit ändern.', num=num | pretty) }}"><input type="hidden" name="nummer" value="{{ num }}"><input type="hidden" name="zurueck" value="{{ back }}"><button class="link block-link" aria-label="{{ _('%(num)s sperren', num=num | pretty) }}">{{ _("Sperren") }}</button></form>
+{%- endif %}
+{%- endmacro %}

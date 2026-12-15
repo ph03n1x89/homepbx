@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Ansagen") }}{% endblock %}
+{% block content %}
+<h1>{{ _("Ansagen") }}</h1>
+<p class="muted">{{ _("Eigene Aufnahmen für Ansagen, Sprachmenüs und Mailbox-Begrüßungen.") }}</p>
+
+<h2>{{ _("Audiodateien") }}</h2>
+<table class="list">
+  <tr><th>{{ _("Name") }}</th><th>{{ _("Länge") }}</th><th>{{ _("Anhören") }}</th><th>{{ _("Verwendet in") }}</th><th><span class="sr-only">{{ _("Aktionen") }}</span></th></tr>
+  {% for f in files %}
+  <tr><td class="title">{{ f.name }}</td><td data-label="{{ _('Länge') }}">{{ '%.0f' % f.duration }} s</td>
+      <td data-label="{{ _('Anhören') }}">{% if f.filename %}<audio controls preload="none" src="/audio/{{ f.id }}/anhoeren"></audio>{% endif %}</td>
+      <td data-label="{{ _('Verwendet in') }}">{{ f.uses | join(', ') or '–' }}</td>
+      <td class="right"><form method="post" action="/audio/{{ f.id }}/loeschen"><button class="small danger">{{ _("Löschen") }}</button></form></td></tr>
+  {% else %}
+  <tr><td class="empty" colspan="5">{{ _("Noch keine Audiodatei.") }}</td></tr>
+  {% endfor %}
+</table>
+<form method="post" action="/audio" enctype="multipart/form-data" class="card">
+  <h3>{{ _("Audiodatei hochladen") }}</h3>
+  <p class="hint">{{ _("MP3, M4A, WAV oder OGG, höchstens 20 MB. HomePBX wandelt sie passend um.") }}</p>
+  <div class="grid2">
+    <label>{{ _("Name") }} <input name="name" placeholder="{{ _('z. B. Begrüßung Hauptmenü') }}"></label>
+    <label>{{ _("Datei") }} <input type="file" name="file" accept="audio/*,.mp3,.m4a,.wav,.ogg" required></label>
+  </div>
+  <button class="primary">{{ _("Hochladen") }}</button>
+</form>
+
+<h2>{{ _("Ansagen als Ziel") }}</h2>
+<p class="muted">{{ _("Spielt eine Audiodatei ab und leitet danach weiter, z. B. „Wir sind im Urlaub“ und dann zur Mailbox.") }}</p>
+<div class="toolbar"><a class="button" href="/ansagen/neu">{{ _("+ Ansage als Ziel hinzufügen") }}</a></div>
+<table class="list">
+  <tr><th>{{ _("Name") }}</th><th>{{ _("Audiodatei") }}</th><th>{{ _("Danach") }}</th></tr>
+  {% for a in announcements %}
+  <tr><td class="title"><a href="/ansagen/{{ a.id }}">{{ a.name }}</a></td>
+      <td data-label="{{ _('Audiodatei') }}">{{ a.audio_name or '–' }}</td>
+      <td data-label="{{ _('Danach') }}">{{ target_label(a.then_type, a.then_id) }}</td></tr>
+  {% else %}
+  <tr><td class="empty" colspan="3">{{ _("Noch keine Ansage als Ziel.") }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

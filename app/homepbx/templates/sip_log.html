@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}{{ _("SIP-Log") }}{% endblock %}
+{% block content %}
+<h1>{{ _("SIP-Log") }}</h1>
+<p class="muted">{{ _("Hilft bei der Fehlersuche: Warum meldet sich eine Leitung nicht an, warum klingelt ein Telefon nicht?") }}</p>
+<div class="toolbar">
+  <a class="button {{ 'primary' if ansicht != 'mitschnitt' }}" href="/protokolle/sip">{{ _("Meldungen") }}</a>
+  <a class="button {{ 'primary' if ansicht == 'mitschnitt' }}" href="/protokolle/sip?ansicht=mitschnitt">{{ _("SIP-Mitschnitt") }}{% if trace.active %} <span class="badge ok">{{ _("läuft") }}</span>{% endif %}</a>
+</div>
+
+{% if ansicht == 'mitschnitt' %}
+<div class="card wide">
+  {% if trace.active %}
+  <div class="toolbar" style="margin:0">
+    <span class="grow">{{ ngettext("Der Mitschnitt läuft noch etwa %(num)s Minute und stoppt dann von selbst.", "Der Mitschnitt läuft noch etwa %(num)s Minuten und stoppt dann von selbst.", trace.minutes_left) }}</span>
+    <a class="button" href="/protokolle/sip?ansicht=mitschnitt{{ '&q=' ~ q if q }}">{{ _("Aktualisieren") }}</a>
+    <form method="post" action="/protokolle/sip/stopp"><button class="danger">{{ _("Stoppen") }}</button></form>
+  </div>
+  {% else %}
+  <div class="toolbar" style="margin:0">
+    <span class="grow">{{ _("Zeichnet %(n)s Minuten lang alle SIP-Nachrichten auf. Passwörter werden geschwärzt.", n=minutes) }}</span>
+    <form method="post" action="/protokolle/sip/start"><button class="primary">{{ _("Mitschnitt starten") }}</button></form>
+  </div>
+  {% endif %}
+  {% if not trace_ok %}<p class="warn">{{ _("Die Mitschnitt-Datei ist (noch) nicht lesbar. Sie entsteht beim ersten Mitschnitt.") }}</p>{% endif %}
+</div>
+<form method="get" action="/protokolle/sip" class="toolbar">
+  <input type="hidden" name="ansicht" value="mitschnitt">
+  <div class="grow"><input name="q" value="{{ q }}" placeholder="{{ _('Filter: Rufnummer, Gerät, IP, Call-ID …') }}" aria-label="{{ _('Filter') }}"></div>
+  <label class="check"><input type="checkbox" name="optionen" value="1" {{ 'checked' if optionen }}> {{ _("OPTIONS zeigen") }}</label>
+  <button>{{ _("Filtern") }}</button>
+  <a class="button" href="/protokolle/sip/mitschnitt.txt">{{ _("Herunterladen") }}</a>
+</form>
+{% for m in msgs %}
+<details class="sip">
+  <summary><span class="muted">{{ m.time }}</span><span class="dir">{{ m.dir }}</span>
+    <strong>{{ m.method or m.status }}</strong>{% if m.status %} <span class="muted">({{ m.cseq }})</span>{% endif %}
+    <span class="muted">{{ m.peer }}</span></summary>
+  <pre class="log">{{ m.text }}</pre>
+</details>
+{% else %}
+<p class="card empty">{{ _('Noch keine SIP-Nachrichten im Mitschnitt.') if trace.offset else _('Noch kein Mitschnitt.') }}</p>
+{% endfor %}
+
+{% else %}
+<form method="get" action="/protokolle/sip" class="toolbar">
+  <div class="grow"><input name="q" value="{{ q }}" placeholder="{{ _('Filter, z. B. 5550104 oder 200') }}" aria-label="{{ _('Filter') }}"></div>
+  <select name="level" style="width:auto" aria-label="{{ _('Stufe') }}">
+    <option value="">{{ _("alle Stufen") }}</option>
+    {% for l in ['ERROR', 'WARNING', 'NOTICE'] %}<option {{ 'selected' if level == l }}>{{ l }}</option>{% endfor %}
+  </select>
+  <label class="check"><input type="checkbox" name="alle" value="1" {{ 'checked' if alle }}> {{ _("auch Nicht-SIP") }}</label>
+  <button>{{ _("Filtern") }}</button>
+</form>
+{% if not log_ok %}<p class="warn">{{ _("Das Asterisk-Log ist für HomePBX nicht lesbar.") }}</p>{% endif %}
+<table class="list">
+  <tr><th>{{ _("Zeit") }}</th><th>{{ _("Stufe") }}</th><th>{{ _("Meldung") }}</th></tr>
+  {% for e in events %}
+  <tr><td class="title">{{ e.time }}</td>
+      <td data-label="{{ _('Stufe') }}"><span class="badge {{ 'bad' if e.level in ('ERROR', 'WARNING') else '' }}">{{ e.level }}</span></td>
+      <td data-label="{{ _('Meldung') }}" style="word-break:break-word">{{ e.text }}</td></tr>
+  {% else %}
+  <tr><td class="empty" colspan="3">{{ _("Keine passenden Meldungen.") }}</td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% endblock %}

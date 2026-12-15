@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status %}
+{% from "_flow.html" import steps %}
+{% from "_list.html" import caller, head with context %}
+{% block title %}{{ _("Übersicht") }}{% endblock %}
+{% block content %}
+<h1>{{ _("Übersicht") }}</h1>
+{% if ami_error %}<p class="warn">{{ _("Asterisk ist gerade nicht erreichbar (%(error)s). Der Status ist deshalb unbekannt.", error=ami_error) }}</p>{% endif %}
+
+<div class="tiles">
+  <a class="tile {{ 'ok' if stats.numbers_total and stats.numbers_ok == stats.numbers_total else ('bad' if stats.numbers_total else '') }}" href="/leitungen">
+    <div class="big">{{ stats.numbers_ok }} / {{ stats.numbers_total }}</div><div class="label">{{ _("Rufnummern angemeldet") }}</div></a>
+  <a class="tile {{ 'ok' if stats.phones_total and stats.phones_ok == stats.phones_total else '' }}" href="/telefone">
+    <div class="big">{{ stats.phones_ok }} / {{ stats.phones_total }}</div><div class="label">{{ _("Telefone verbunden") }}</div></a>
+  <a class="tile {{ 'bad' if stats.vm_new else '' }}" href="/mailboxen">
+    <div class="big">{{ stats.vm_new }}</div><div class="label">{{ _("neue Mailbox-Nachrichten") }}</div></a>
+  <a class="tile {{ 'ok' if stats.live else '' }}" href="/live">
+    <div class="big">{{ stats.live }}</div><div class="label">{{ _("aktive Gespräche") }}</div></a>
+  <a class="tile" href="/anrufe">
+    <div class="big">{{ stats.calls_today }}</div><div class="label">{{ _("Anrufe heute") }}</div></a>
+</div>
+
+{% if updates and (updates.count or updates.asterisk_newer or updates.reboot_required) %}
+{% set parts = [] %}
+{% if updates.count %}{% set __ = parts.append(ngettext('%(num)s Paket aktualisierbar', '%(num)s Pakete aktualisierbar', updates.count) ~ ((' (' ~ ngettext('davon %(num)s Sicherheitsupdate', 'davon %(num)s Sicherheitsupdates', updates.security_count) ~ ')') if updates.security_count else '')) %}{% endif %}
+{% if updates.asterisk_newer %}{% set __ = parts.append(_('Asterisk %(version)s verfügbar', version=updates.asterisk_latest)) %}{% endif %}
+{% if updates.reboot_required %}{% set __ = parts.append(_('Neustart des Containers nötig')) %}{% endif %}
+<p class="warn"><a href="/updates">{{ _("Updates:") }} {{ parts | join(' · ') }}</a></p>
+{% endif %}
+
+<h2>{{ _("Rufnummern und was bei einem Anruf passiert") }}</h2>
+{% if not numbers %}<p class="card empty">{{ _('Noch keine Leitung. <a href="/leitungen">Leitung hinzufügen</a>') }}</p>{% else %}
+<div class="fl-list">
+  {% for n in numbers %}
+  <div class="fl-row">
+    <div class="fl-head">
+      <div class="fl-number">{{ n.e164 | pretty }}</div>
+      <div class="fl-label">{{ n.label or '' }}</div>
+      <div class="fl-status">{{ status(n.status) }}</div>
+    </div>
+    <div class="fl-main">
+      {% if not n.enabled %}<p class="muted">{{ _("Rufnummer ist abgeschaltet.") }}</p>
+      {% else %}
+      {{ steps(n.flow) }}
+      {% for r in n.rules %}
+      <div class="fl-rule"><span class="fl-rule-label">{{ _("Anrufer") }} {{ r.label }}</span>{{ steps(r.steps) }}</div>
+      {% endfor %}
+      {% endif %}
+    </div>
+    <a class="fl-edit" href="/eingehend">{{ _("Ändern") }}</a>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<h2>{{ _("Telefone") }}</h2>
+{% if not extensions %}<p class="card empty">{{ _('Noch kein Telefon. <a href="/telefone/neu">Telefon hinzufügen</a>') }}</p>{% else %}
+<table class="list rich">
+  <tr><th>{{ _("Telefon") }}</th><th class="right">{{ _("Status") }}</th></tr>
+  {% for e in extensions %}
+  <tr><td class="title">{{ head(e.internal_number ~ ' ' ~ e.name, device_kinds.get(e.device_kind, e.device_kind), '/telefone/%d' % e.id) }}</td>
+      <td data-label="{{ _('Status') }}" class="right">{% if not e.enabled %}<span class="badge">{{ _("abgeschaltet") }}</span>{% else %}{{ status(e.status) }}{% endif %}</td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+
+{% if recent %}
+<h2>{{ _("Letzte Anrufe") }}</h2>
+<table class="list rich">
+  <tr><th>{{ _("Zeit") }}</th><th>{{ _("Von") }}</th><th>{{ _("An") }}</th><th>{{ _("Ergebnis") }}</th></tr>
+  {% for c in recent %}
+  <tr><td class="title"><span class="li-num">{{ c.start }}</span></td><td data-label="{{ _('Von') }}">{{ caller(c.src, block="/") }}</td><td data-label="{{ _('An') }}">{{ caller(c.dst) }}</td>
+      <td data-label="{{ _('Ergebnis') }}">{{ c.result }}</td></tr>
+  {% endfor %}
+</table>
+<p><a href="/anrufe">{{ _("Alle Anrufe") }}</a></p>
+{% endif %}
+{% endblock %}

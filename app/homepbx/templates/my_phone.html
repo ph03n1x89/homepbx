@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% from "_list.html" import caller with context %}
+{% block title %}{{ _("Mein Telefon") }}{% endblock %}
+{% block content %}
+<h1>{{ _("Mein Telefon") }}</h1>
+{% if not ext %}
+<p class="warn">{{ _("Dir ist noch kein Telefon zugeordnet. Bitte frag die Person, die die Telefonanlage verwaltet.") }}</p>
+{% else %}
+<p class="muted"><strong>{{ ext.internal_number }} {{ ext.name }}</strong>{% if out_number %} · {{ _("ruft nach außen an mit %(num)s", num=out_number.e164 | pretty) }}{% if out_number.label %} ({{ out_number.label }}){% endif %}{% endif %}</p>
+{% if ami_error %}<p class="warn">{{ _("Die Telefonanlage antwortet gerade nicht. „Nicht stören“ und Umleitung lassen sich deshalb nicht anzeigen oder ändern.") }}</p>{% endif %}
+
+<div class="card form">
+  <h2>{{ _("Nicht stören") }}</h2>
+  <form method="post" action="/mein-telefon/nicht-stoeren" class="inline">
+    {% if dnd %}<span class="badge bad">{{ _("an") }}</span> {{ _("Dein Telefon klingelt nicht.") }} <input type="hidden" name="on" value="0"><button type="submit">{{ _("Ausschalten") }}</button>
+    {% else %}<span class="muted">{{ _("aus") }}</span> <input type="hidden" name="on" value="1"><button type="submit">{{ _("Einschalten") }}</button>{% endif %}
+  </form>
+  <p class="hint">{{ _("Am Telefon geht es auch: *76 schaltet um.") }}</p>
+</div>
+
+<div class="card form">
+  <h2>{{ _("Umleitung") }}</h2>
+  {% if cf %}
+  <form method="post" action="/mein-telefon/umleitung" class="inline">
+    <span class="badge warn">→ {{ cf }}</span> {{ _("Alle Anrufe für dein Telefon gehen dorthin.") }} <input type="hidden" name="off" value="1"><button type="submit">{{ _("Ausschalten") }}</button>
+  </form>
+  {% else %}
+  <form method="post" action="/mein-telefon/umleitung" class="field">
+    <label for="cf-target">{{ _("Ziel") }}</label>
+    <div class="input-row">
+      <input id="cf-target" name="target" placeholder="{{ _('z. B. 0170… oder 101') }}" inputmode="tel" autocomplete="off" required aria-describedby="cf-hint">
+      <button type="submit">{{ _("Umleiten") }}</button>
+    </div>
+  </form>
+  {% endif %}
+  <p class="hint" id="cf-hint">{{ _("Interne Nummer oder Rufnummer mit Vorwahl. Auslands- und Sondernummern gehen nur, wenn sie für dein Telefon freigeschaltet sind. Am Telefon: *21 + Nummer, aus mit *22.") }}</p>
+</div>
+
+<h2 id="mailbox">{{ _("Mailbox") }}</h2>
+{% if not box %}
+<p class="muted">{{ _("Dein Telefon hat keine Mailbox.") }}</p>
+{% else %}
+<p class="muted">{{ _("Mailbox %(n)s", n=box.number) }}{% if box.name %} {{ box.name }}{% endif %}. {{ _("Am Telefon abhören: *97.") }}</p>
+<table class="list">
+  <tr><th>{{ _("Zeit") }}</th><th>{{ _("Von") }}</th><th>{{ _("Länge") }}</th><th>{{ _("Status") }}</th><th>{{ _("Anhören") }}</th><th><span class="sr-only">{{ _("Aktionen") }}</span></th></tr>
+  {% for m in messages %}
+  <tr><td class="title">{{ m.time }}</td><td data-label="{{ _('Von') }}">{{ m.callerid }}</td><td data-label="{{ _('Länge') }}">{{ m.duration }} s</td>
+      <td data-label="{{ _('Status') }}">{% if m.folder == 'INBOX' %}<span class="badge bad">{{ _("neu") }}</span>{% else %}{{ _(m.folder_label) }}{% endif %}</td>
+      <td data-label="{{ _('Anhören') }}">{% if m.has_audio %}<audio controls preload="none" src="/mein-telefon/nachricht/{{ m.folder }}/{{ m.name }}"></audio>{% endif %}</td>
+      <td class="right"><form method="post" action="/mein-telefon/nachricht/{{ m.folder }}/{{ m.name }}/loeschen"><button class="small danger">{{ _("Löschen") }}</button></form></td></tr>
+  {% else %}
+  <tr><td class="empty" colspan="6">{{ _("Keine Nachrichten.") }}</td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+
+<h2>{{ _("Meine Anrufe") }}</h2>
+<p class="muted">{{ _("Die letzten 50 Anrufe, an denen dein Telefon beteiligt war.") }}</p>
+<table class="list">
+  <tr><th>{{ _("Zeit") }}</th><th>{{ _("Richtung") }}</th><th>{{ _("Nummer") }}</th><th>{{ _("Ergebnis") }}</th><th class="right">{{ _("Dauer") }}</th></tr>
+  {% for c in calls %}
+  <tr><td class="title">{{ c.start | datum }}</td><td data-label="{{ _('Richtung') }}">{{ _(c.direction) }}</td>
+      <td data-label="{{ _('Nummer') }}">{{ caller(c.other) }}</td><td data-label="{{ _('Ergebnis') }}">{{ _(c.result) }}</td>
+      <td data-label="{{ _('Dauer') }}" class="right">{{ c.billsec }} s</td></tr>
+  {% else %}
+  <tr><td class="empty" colspan="5">{{ _("Noch keine Anrufe.") }}</td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% endblock %}

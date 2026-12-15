@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Code eingeben") }}{% endblock %}
+{% block bare %}
+<form method="post" action="/login/code" class="card">
+  <h2>{{ _("Code eingeben") }}</h2>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <p>{{ _("Bitte den 6-stelligen Code aus deiner Authenticator-App eingeben.") }}</p>
+  <label>{{ _("Code") }} <input name="code" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="20" required autofocus></label>
+  <button class="primary">{{ _("Anmelden") }}</button>
+  <p class="hint">{{ _("Handy nicht zur Hand? Einen deiner Notfall-Codes (z. B. ABCDE-FGHJK) eingeben. Jeder gilt nur einmal.") }}</p>
+  <p class="hint"><a href="/login">{{ _("Zurück zur Anmeldung") }}</a></p>
+</form>
+{% endblock %}

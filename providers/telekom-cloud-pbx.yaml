@@ -1,0 +1,36 @@
+# Provider-Vorlage: Telekom Cloud PBX (DeutschlandLAN Cloud PBX / Business-Cloud-Anschluss)
+# STATUS: getestet am 15.12.2026 (Anmeldung per TLS/SRTP, Anrufe eingehend und ausgehend, auch mit +49-Wahl). Standard ist TLS (Proxy …hpbxsec…):
+# Der Name …hpbx… (Port 5060, unverschlüsselt) hat im DNS keinen Adresseintrag und lässt sich nicht erreichen.
+# Der Proxy ohne Kundenkennung (hpbxsec.deutschland-lan.de) steht exakt im Zertifikat; mit Kennung davor
+# (a1b2c3d4.hpbxsec…) lehnt Asterisk/pjproject 2.17 das Zertifikat ab („server identity does not match“).
+# Anders als bei „Telekom privat“: eine Anmeldung für die Rufnummer, Outbound-Proxy
+# (Rechnername steht in den Zugangsdaten), Anmeldename und SIP-Benutzer sind getrennte Angaben.
+id: telekom-cloud-pbx
+order: 15
+status: getestet
+name: Telekom Cloud PBX
+description: Telekom Cloud PBX (Business). Eine Anmeldung für die Rufnummer, Anmeldung über den Outbound-Proxy der Cloud PBX.
+hint: "Alle Angaben stehen in den SIP-Zugangsdaten der Cloud PBX. Anmeldename und SIP-Benutzer sind zwei verschiedene Angaben: Der Anmeldename hat die Form 0176…@tel.t-online.de, der SIP-Benutzer die Form +49…001@tel.t-online.de. Als Outbound-Proxy ist hpbxsec.deutschland-lan.de voreingestellt (TLS, der Port wird per DNS gefunden). Der Name mit Kundenkennung davor (z. B. a1b2c3d4.hpbxsec…) steht zwar in den Zugangsdaten, passt aber nur über einen Platzhalter zum Zertifikat und wird von Asterisk abgelehnt."
+ask:
+  - {key: numbers, label: Rufnummer, help: "Die Rufnummer der Cloud PBX, z. B. +49 421 …"}
+  - {key: auth_username, label: Anmeldename, help: "Mit Domain, z. B. 0176…@tel.t-online.de"}
+  - {key: auth_password, label: Passwort, secret: true}
+  - {key: sip_user, label: SIP-Benutzer, help: "Mit oder ohne Domain, z. B. +49421…001@tel.t-online.de. Leer lassen, dann wird die Rufnummer genommen."}
+  - {key: outbound_proxy, label: Outbound-Proxy, help: "Ohne Port. Voreinstellung: hpbxsec.deutschland-lan.de (TLS). Den Namen mit Kundenkennung davor nicht verwenden."}
+  - {key: outbound_proxy_port, label: Port des Outbound-Proxys, help: "Leer lassen, dann wird der Port per DNS gefunden (TLS: 5061, sonst 5060)."}
+  - {key: transport, label: Transport, choices: [tls, tcp, udp], default: tls}
+sip:
+  server: tel.t-online.de
+  outbound_proxy: hpbxsec.deutschland-lan.de
+  transport: tls
+  register_per_number: false
+  registration_expiration: 480
+  client_user_format: e164
+  contact_user_format: e164
+  from_user_format: sip_user     # Absender = SIP-Benutzer (…001); mit der Rufnummer lehnt die Telekom mit 403 ab
+  from_domain: tel.t-online.de
+  # Eingehende Anrufe kommen von den Telekom-Servern (217.0.138.0/23), nicht unter dem Namen des Registrars
+  identify_match: tel.t-online.de,217.0.138.0/23
+  codecs: [g722, alaw, ulaw]
+  dtmf_mode: auto
+  direct_media: false

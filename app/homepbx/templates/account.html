@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Mein Zugang") }}{% endblock %}
+{% block content %}
+<h1>{{ _("Mein Zugang") }}</h1>
+<p class="muted">{{ _("Angemeldet als <strong>%(name)s</strong>.", name=user.username) }}</p>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form method="post" action="/konto" class="card">
+  <h2>{{ _("Passwort ändern") }}</h2>
+  <label>{{ _("Aktuelles Passwort") }} <input type="password" name="current" autocomplete="current-password" required></label>
+  <label>{{ _("Neues Passwort (mindestens 10 Zeichen)") }} <input type="password" name="password" autocomplete="new-password" minlength="10" required></label>
+  <label>{{ _("Neues Passwort wiederholen") }} <input type="password" name="password2" autocomplete="new-password" minlength="10" required></label>
+  <button class="primary">{{ _("Passwort ändern") }}</button>
+</form>
+<div class="card">
+  <h2>{{ _("Zwei-Faktor-Anmeldung") }}</h2>
+  {% if totp_on %}
+  <p><span class="badge ok">{{ _("eingeschaltet") }}</span> {{ _("Bei der Anmeldung fragt HomePBX nach dem Passwort zusätzlich einen Code aus deiner Authenticator-App.") }}
+    {{ ngettext("Noch %(num)s Notfall-Code übrig.", "Noch %(num)s Notfall-Codes übrig.", recovery_left) }}</p>
+  <form method="post" action="/konto/zwei-faktor/notfallcodes" class="form">
+    <h3>{{ _("Neue Notfall-Codes") }}</h3>
+    <label>{{ _("Dein Passwort") }} <input type="password" name="current" autocomplete="current-password" required></label>
+    <button>{{ _("Neue Notfall-Codes erzeugen") }}</button>
+  </form>
+  <form method="post" action="/konto/zwei-faktor/aus" class="form">
+    <h3>{{ _("Ausschalten") }}</h3>
+    <label>{{ _("Dein Passwort") }} <input type="password" name="current" autocomplete="current-password" required></label>
+    <label>{{ _("Code aus der App oder Notfall-Code") }} <input name="code" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="20" required></label>
+    <button class="danger">{{ _("Zwei-Faktor ausschalten") }}</button>
+  </form>
+  {% else %}
+  <p>{{ _("Schützt deinen Zugang zusätzlich: Nach dem Passwort fragt HomePBX einen 6-stelligen Code aus einer Authenticator-App auf deinem Handy. Freiwillig, für jeden Benutzer einzeln.") }}</p>
+  <p><a href="/konto/zwei-faktor" class="button primary">{{ _("Einrichten") }}</a></p>
+  {% endif %}
+  <p class="hint">{{ _("Handy verloren und keine Notfall-Codes? Ein anderer Benutzer kann es unter „Benutzer“ ausschalten, oder auf der Anlage:") }}
+    <code>runuser -u homepbx -- env HOMEPBX_DATA=/var/lib/homepbx /opt/homepbx/venv/bin/homepbx zwei-faktor-aus {{ user.username }}</code></p>
+</div>
+<form method="post" action="/sprache/waehlen" class="card" id="sprache">
+  <h2>{{ _("Sprache") }}</h2>
+  <input type="hidden" name="next" value="/konto">
+  <label>{{ _("Sprache der Oberfläche") }}
+    <select name="lang">
+      <option value="auto"{% if lang_choice == 'auto' %} selected{% endif %}>{{ _("Automatisch (wie Anlage bzw. Browser)") }}</option>
+      {% for code, name in languages() %}<option value="{{ code }}" lang="{{ code }}"{% if lang_choice == code %} selected{% endif %}>{{ name }}</option>{% endfor %}
+    </select></label>
+  <p class="hint">{{ _("Gilt für deinen Zugang auf allen Geräten. Umschalten geht auch jederzeit unten in der Seitenleiste.") }}</p>
+  <button class="primary">{{ _("Speichern") }}</button>
+</form>
+{% endblock %}

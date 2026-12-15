@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ c.name if c and c.id else _('Neuer Kontakt') }}{% endblock %}
+{% block content %}
+<h1>{{ c.name if c and c.id else _('Neuer Kontakt') }}</h1>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form method="post" action="{{ '/telefonbuch/%d' % c.id if c and c.id else '/telefonbuch/neu' }}" class="card">
+  <label>{{ _("Name") }} <input name="name" value="{{ c.name if c else '' }}" required maxlength="80" placeholder="{{ _('z. B. Oma Ilse') }}" autofocus></label>
+  <p class="hint">{{ _("So erscheint der Anrufer auf den Telefonen (die ersten 40 Zeichen).") }}</p>
+  <label>{{ _("Firma (optional)") }} <input name="company" value="{{ c.company if c else '' }}" maxlength="80"></label>
+  <fieldset><legend>{{ _("Rufnummern") }}</legend>
+    {% set rows = numbers | list %}
+    {% for i in range([3, rows | length + 1] | max) %}
+    {% set n = rows[i] if i < rows | length else None %}
+    <div class="pb-row">
+      <label><span class="sr-only">{{ _("Art der Nummer") }} {{ i + 1 }}</span>
+        {% set sel = n.kind if n else (['mobile', 'home', 'work'][i] if i < 3 else 'other') %}
+        <select name="kind">{% for k, v in kinds.items() %}<option value="{{ k }}" {{ 'selected' if k == sel }}>{{ v }}</option>{% endfor %}</select></label>
+      <label><span class="sr-only">{{ _("Rufnummer") }} {{ i + 1 }}</span>
+        <input name="number" inputmode="tel" value="{{ n.e164 | pretty if n else '' }}" placeholder="{{ _('z. B. 0171 1234567') }}"></label>
+    </div>
+    {% endfor %}
+    <p class="hint">{{ _("Leere Felder werden ignoriert. Ohne Vorwahl gilt die eigene Ortsvorwahl aus den Einstellungen.") }}</p>
+  </fieldset>
+  <div class="actions"><button class="primary">{{ _("Speichern") }}</button><a class="button" href="/telefonbuch">{{ _("Abbrechen") }}</a></div>
+</form>
+{% if c and c.id %}<form method="post" action="/telefonbuch/{{ c.id }}/loeschen" class="danger-zone"><button class="danger">{{ _("Kontakt löschen") }}</button></form>{% endif %}
+{% endblock %}

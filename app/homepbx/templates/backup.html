@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Sicherung") }}{% endblock %}
+{% block content %}
+<h1>{{ _("Sicherung") }}</h1>
+<p class="muted">{{ _("Die Sicherung enthält die komplette Konfiguration: Leitungen, Rufnummern, Telefone, Gruppen, Mailboxen, Sprachmenüs, Zeitpläne, Ansagen (Audiodateien), Fax und Einstellungen. Nicht enthalten sind Mailbox-Nachrichten, die Anrufliste und die Benutzer dieser Oberfläche.") }}</p>
+
+<section class="card" id="staende" aria-labelledby="staende-h">
+  <h2 id="staende-h">{{ _("Gespeicherte Stände auf der Anlage") }}</h2>
+  <p class="muted">{{ _("Bei jedem „Änderungen anwenden“ speichert HomePBX den kompletten Stand (die letzten %(n)s), dazu den Stand vor jeder Wiederherstellung (die letzten 5). Ältere fallen automatisch weg. Zurückspielen ersetzt die Konfiguration wie beim Wiederherstellen unten; der aktuelle Stand wird vorher gesichert. Benutzer dieser Oberfläche bleiben unverändert.", n=keep_applied) }}</p>
+  {% if states %}
+  <table class="list rich states">
+    <tr><th>{{ _("Stand") }}</th><th>{{ _("Art") }}</th><th>{{ _("Größe") }}</th><th><span class="sr-only">{{ _("Aktionen") }}</span></th></tr>
+    {% for st in states %}
+    <tr>
+      <td class="title"><span class="li-num">{{ st.time }}</span>{% if loop.first %} <span class="badge ok">{{ _("neuester") }}</span>{% endif %}</td>
+      <td data-label="{{ _('Art') }}">{{ st.kind }}</td>
+      <td data-label="{{ _('Größe') }}" class="li-num">{{ (st.size / 1024) | round(0) | int }} KB</td>
+      <td class="right"><div class="actions">
+        <form method="post" action="/sicherung/stand/{{ st.name }}/zurueck" data-confirm="{{ _('Zum Stand vom %(time)s zurückkehren? Die aktuelle Konfiguration wird ersetzt und Asterisk lädt sie neu. Der jetzige Stand wird vorher gesichert.', time=st.time) }}"><button class="small" aria-label="{{ _('Zurück zum Stand vom %(time)s', time=st.time) }}">{{ _("Zurück zu diesem Stand") }}</button></form>
+        <form method="post" action="/sicherung/stand/{{ st.name }}/loeschen" data-confirm="{{ _('Stand vom %(time)s endgültig löschen?', time=st.time) }}"><button class="small danger" aria-label="{{ _('Stand vom %(time)s löschen', time=st.time) }}">{{ _("Löschen") }}</button></form>
+      </div></td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p class="muted">{{ _("Noch keine Stände gespeichert. Der erste entsteht beim nächsten „Änderungen anwenden“.") }}</p>
+  {% endif %}
+</section>
+
+<form method="post" action="/sicherung/herunterladen" class="card">
+  <h2>{{ _("Sicherung herunterladen") }}</h2>
+  <p>{{ _("Die Datei enthält alle Zugangsdaten (SIP-Passwörter, Telekom-Passwort, SMTP) und wird deshalb immer mit einem Passwort verschlüsselt.") }}</p>
+  <p class="warn">{{ _("Das Passwort ist der einzige Schlüssel. Ohne es lässt sich die Sicherung nicht mehr öffnen. Am besten im Passwort-Manager ablegen.") }}</p>
+  <label>{{ _("Passwort für die Sicherung (mind. %(n)s Zeichen)", n=min_password) }}
+    <input type="password" name="password" autocomplete="new-password" required minlength="{{ min_password }}"></label>
+  <label>{{ _("Passwort wiederholen") }}
+    <input type="password" name="password2" autocomplete="new-password" required minlength="{{ min_password }}"></label>
+  <div><button class="primary" type="submit">{{ _("Sicherung herunterladen") }}</button></div>
+</form>
+
+<form method="post" action="/sicherung/pruefen" enctype="multipart/form-data" class="card">
+  <h2>{{ _("Sicherung prüfen") }}</h2>
+  <p>{{ _("Testet, ob sich eine Sicherung mit dem Passwort öffnen lässt und was sie enthält. Es wird nichts verändert.") }}</p>
+  <label>{{ _("Sicherungsdatei") }}
+    <input type="file" name="file" required></label>
+  <label>{{ _("Passwort der Sicherung") }}
+    <input type="password" name="password" autocomplete="off"></label>
+  <div><button type="submit">{{ _("Prüfen") }}</button></div>
+</form>
+
+<form method="post" action="/sicherung/wiederherstellen" enctype="multipart/form-data" class="card">
+  <h2>{{ _("Sicherung wiederherstellen") }}</h2>
+  <p>{{ _("Ersetzt die komplette Konfiguration durch die der Sicherung und lädt Asterisk neu. Laufende Gespräche bleiben bestehen. Vorher wird der aktuelle Stand automatisch gesichert.") }}</p>
+  <label>{{ _("Sicherungsdatei") }}
+    <input type="file" name="file" required></label>
+  <label>{{ _("Passwort der Sicherung (bei älteren Sicherungen ohne Passwort leer lassen)") }}
+    <input type="password" name="password" autocomplete="off"></label>
+  <label class="check"><input type="checkbox" name="confirm"> {{ _("Ja, den aktuellen Stand ersetzen") }}</label>
+  <div><button type="submit">{{ _("Wiederherstellen") }}</button></div>
+</form>
+
+
+{% if local %}
+<form method="post" action="/sicherung/datei" class="card">
+  <h2>{{ _("Gespeicherten Stand herunterladen") }}</h2>
+  <p class="muted">{{ _("Die Stände liegen nur auf der Anlage. Zum Herunterladen werden sie mit einem Passwort verschlüsselt.") }}</p>
+  <label>{{ _("Stand") }}
+    <select name="name">{% for st in states %}<option value="{{ st.name }}">{{ st.time }} · {{ st.kind }}</option>{% endfor %}</select></label>
+  <label>{{ _("Passwort für die Datei (mind. %(n)s Zeichen)", n=min_password) }}
+    <input type="password" name="password" autocomplete="new-password" required minlength="{{ min_password }}"></label>
+  <label>{{ _("Passwort wiederholen") }}
+    <input type="password" name="password2" autocomplete="new-password" required minlength="{{ min_password }}"></label>
+  <div><button type="submit">{{ _("Herunterladen") }}</button></div>
+</form>
+{% endif %}
+
+{% endblock %}

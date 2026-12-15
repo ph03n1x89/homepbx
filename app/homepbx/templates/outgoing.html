@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% from "_macros.html" import number_select %}
+{% block title %}{{ _("Ausgehende Anrufe") }}{% endblock %}
+{% block content %}
+<h1>{{ _("Ausgehende Anrufe") }}</h1>
+<p class="muted">{{ _("Mit welcher Rufnummer ein Telefon nach außen anruft und wohin es anrufen darf. Ändern kannst du das beim jeweiligen Telefon.") }}</p>
+
+<section class="trunk" aria-labelledby="out-h">
+  <div class="trunk-head">
+    <div class="trunk-title">
+      <h2 id="out-h">{{ _("Telefone") }}</h2>
+      <p class="trunk-meta"><span>{{ _("Festnetz und Handy in Deutschland gehen immer") }}</span><span>{{ _("Ausland und Sondernummern nur, wenn freigeschaltet") }}</span></p>
+    </div>
+  </div>
+  <table class="list trunk-numbers">
+    <tr><th>{{ _("Telefon") }}</th><th>{{ _("Ruft an mit") }}</th><th>{{ _("Ausland") }}</th><th>{{ _("Sondernummern") }}</th><th><span class="sr-only">{{ _("Aktionen") }}</span></th></tr>
+    {% for e in extensions %}
+    <tr>
+      <td class="title"><span class="tn-number">{{ e.internal_number }} {{ e.name }}</span>{% if not e.enabled %}<span class="tn-label">{{ _("abgeschaltet") }}</span>{% endif %}</td>
+      <td data-label="{{ _('Ruft an mit') }}">{% if e.out_e164 %}<span class="tn-out"><span class="tn-plain">{{ e.out_e164 | pretty }}</span>{% if e.out_label %}<span class="tn-label">{{ e.out_label }}</span>{% endif %}</span>{% else %}<span class="badge">{{ _("nur intern") }}</span>{% endif %}</td>
+      <td data-label="{{ _('Ausland') }}">{% if e.allow_international %}<span class="badge warn">{{ _("erlaubt") }}</span>{% else %}<span class="badge">{{ _("gesperrt") }}</span>{% endif %}</td>
+      <td data-label="{{ _('Sondernummern') }}">{% if e.allow_premium %}<span class="badge warn">{{ _("erlaubt") }}</span>{% else %}<span class="badge">{{ _("gesperrt") }}</span>{% endif %}</td>
+      <td class="right"><a class="button small" href="/telefone/{{ e.id }}">{{ _("Ändern") }}</a></td>
+    </tr>
+    {% else %}
+    <tr><td class="empty" colspan="5">{{ _('Noch kein Telefon. <a href="/telefone/neu">Telefon hinzufügen</a>') }}</td></tr>
+    {% endfor %}
+  </table>
+</section>
+
+<section class="card" aria-labelledby="sos-h">
+  {% set without = extensions | selectattr('enabled') | rejectattr('out_e164') | list %}
+  <div class="card-head"><h2 id="sos-h">{{ _("Notruf 110 und 112") }}</h2>
+    {% if settings.emergency_number_id or not without %}<span class="badge ok">{{ _("von allen Telefonen") }}</span>
+    {% else %}<span class="badge bad">{{ ngettext("nicht von %(num)s Telefon", "nicht von %(num)s Telefonen", without | length) }}</span>{% endif %}</div>
+  <p class="muted sos-text">{{ _("Wählst du hier eine Rufnummer, rufen alle Telefone 110 und 112 mit dieser Nummer an, auch Telefone ohne eigene Rufnummer. Sonst nutzt jedes Telefon seine eigene Nummer, und Telefone ohne Rufnummer erreichen den Notruf nicht.") }}</p>
+  <form method="post" action="/ausgehend/notruf" class="field">
+    <label for="sos-number">{{ _("Rufnummer für Notrufe") }}</label>
+    <div class="input-row wide">
+      {{ number_select('number_id', numbers, (settings.emergency_number_id | int) if settings.emergency_number_id else None, _('Eigene Rufnummer des Telefons'), id='sos-number') }}
+      <button>{{ _("Speichern") }}</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

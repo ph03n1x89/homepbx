@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Updates") }}{% endblock %}
+{% block content %}
+<h1>{{ _("Updates") }}</h1>
+<p class="muted">{{ _("Welche Updates es für den HomePBX-Container gibt. Geprüft wird einmal am Tag automatisch. Installiert wird nichts von selbst.") }}</p>
+
+<form method="post" action="/updates/pruefen" class="inline">
+  <button type="submit"{% if pending_request %} disabled{% endif %}>{{ _('Prüfung läuft …') if pending_request else _('Jetzt prüfen') }}</button>
+</form>
+
+{% if not info %}
+<p class="card empty">{{ _("Noch keine Prüfung gelaufen. Klick auf „Jetzt prüfen“.") }}</p>
+{% else %}
+<div class="tiles">
+  <div class="tile {{ 'bad' if info.security_count else ('warn' if info.count else 'ok') }}">
+    <div class="big">{{ info.count }}</div><div class="label">{{ _("Pakete aktualisierbar") }}{% if info.security_count %}, {{ _("davon %(n)s Sicherheit", n=info.security_count) }}{% endif %}</div></div>
+  <div class="tile {{ 'warn' if info.asterisk_newer else 'ok' }}">
+    <div class="big">{{ info.asterisk_installed or '?' }}</div>
+    <div class="label">Asterisk{% if info.asterisk_newer %} · {{ _("neu: %(version)s", version=info.asterisk_latest) }}{% elif info.asterisk_latest %} · {{ _("aktuell") }}{% endif %}</div></div>
+  <div class="tile {{ 'bad' if info.reboot_required else 'ok' }}">
+    <div class="big">{{ _('ja') if info.reboot_required else _('nein') }}</div><div class="label">{{ _("Neustart nötig") }}</div></div>
+</div>
+<p class="muted">{{ _("Zuletzt geprüft:") }} {{ info.checked }}{% if info.stale %} <span class="badge">{{ _("veraltet") }}</span>{% endif %}</p>
+{% for e in info.errors %}<p class="warn">{{ e }}</p>{% endfor %}
+
+{% if info.packages %}
+<h2>{{ _("Pakete") }}</h2>
+<table class="list">
+  <tr><th>{{ _("Paket") }}</th><th>{{ _("Installiert") }}</th><th>{{ _("Neu") }}</th><th>{{ _("Art") }}</th></tr>
+  {% for p in info.packages %}
+  <tr><td class="title">{{ p.name }}</td><td data-label="{{ _('Installiert') }}">{{ p.old }}</td><td data-label="{{ _('Neu') }}">{{ p.new }}</td>
+      <td data-label="{{ _('Art') }}">{% if p.security %}<span class="badge bad">{{ _("Sicherheit") }}</span>{% else %}{{ _("normal") }}{% endif %}</td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+
+<h2>{{ _("So installierst du Updates") }}</h2>
+<div class="card">
+  <p><strong>{{ _("Pakete:") }}</strong> {{ _("im Container als root <code>apt full-upgrade</code>, danach hier „Jetzt prüfen“.") }}</p>
+  {% if info.asterisk_newer %}<p><strong>Asterisk {{ info.asterisk_latest }}:</strong> {{ _("Asterisk ist selbst gebaut und kommt nicht über apt. Im Container als root im HomePBX-Ordner %(command)s ausführen. Das Skript prüft die Signatur des Downloads, baut im laufenden Betrieb und startet Asterisk erst neu, wenn kein Gespräch läuft. Vorher in Proxmox einen Snapshot anlegen.", command=('<code>bash install/update-asterisk.sh %s</code>' | format(info.asterisk_latest | e)) | safe) }}</p>{% endif %}
+  {% if info.reboot_required %}<p><strong>{{ _("Neustart:") }}</strong> {{ _("Ein Paket verlangt einen Neustart des Containers. Laufende Gespräche brechen dabei ab.") }}</p>{% endif %}
+</div>
+{% endif %}
+{% endblock %}

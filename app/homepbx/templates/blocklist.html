@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% from "_tabs.html" import calls_tabs, contacts_tabs with context %}
+{% from "_list.html" import head, edit %}
+{% block title %}{{ _("Sperrliste") }}{% endblock %}
+{% block content %}
+{{ contacts_tabs("/sperrliste") }}
+<h1>{{ _("Sperrliste") }}</h1>
+<p class="muted">{{ _('Wer hier steht, kommt nicht mehr durch: Kein Telefon klingelt. Am schnellsten sperrst du eine Nummer in der <a href="/anrufe">Anrufliste</a> mit „Sperren“. Änderungen wirken sofort. Die Fax-Nummer prüft die Anlage nicht, damit kein Fax verloren geht.') }}</p>
+<div class="toolbar">
+  <a class="button primary" href="/sperrliste/neu">{{ _("+ Nummer sperren") }}</a>
+  <a class="button" href="/sperrliste/neu?art=prefix">{{ _("+ Vorwahl sperren") }}</a>
+  {% if not anonymous %}<a class="button" href="/sperrliste/neu?art=anonymous">{{ _("Anonyme Anrufer sperren") }}</a>{% endif %}
+</div>
+<table class="list rich">
+  <tr><th>{{ _("Gesperrt") }}</th><th>{{ _("Anrufer hört") }}</th><th>{{ _("Treffer") }}</th><th><span class="sr-only">{{ _("Aktionen") }}</span></th></tr>
+  {% for e in entries %}
+  <tr><td class="title">{{ head(label(e), e.note or None, '/sperrliste/%d' % e.id) }}</td>
+      <td data-label="{{ _('Anrufer hört') }}">{{ actions.get(e.action, e.action) }}</td>
+      <td data-label="{{ _('Treffer') }}">{% if e.hits is none %}<span class="muted">–</span>{% elif e.hits %}<span class="li-two"><span>{{ e.hits }}×</span>{% if e.last %}<span class="li-sub">{{ _("zuletzt") }} {{ e.last }}</span>{% endif %}</span>{% else %}<span class="muted">{{ _("noch keine") }}</span>{% endif %}</td>
+      <td class="right">{{ edit('/sperrliste/%d' % e.id) }}</td></tr>
+  {% else %}
+  <tr><td class="empty" colspan="4">{{ _("Noch nichts gesperrt. Ruft ein Werbeanrufer an, sperre ihn in der Anrufliste mit einem Klick.") }}</td></tr>
+  {% endfor %}
+</table>
+{% if not hits_ok and entries %}<p class="hint">{{ _("Die Trefferzahlen kommen von Asterisk, das gerade nicht erreichbar ist.") }}</p>{% endif %}
+{% if anonymous %}<p class="hint">{{ _('Anonyme Anrufer sind gesperrt. Die Regel „anonym“ unter <a href="/eingehend">Eingehende Anrufe</a> greift dann nicht mehr.') }}</p>{% endif %}
+
+<section class="card" aria-labelledby="bl-opt">
+  <h2 id="bl-opt">{{ _("Was gesperrte Anrufer hören") }}</h2>
+  <form method="post" action="/sperrliste/einstellungen" class="form">
+    <label>{{ _("Mailbox für „Still auf die Mailbox“") }}
+      <select name="block_mailbox_id">
+        <option value="">{{ _("– keine (Anrufer hört dann besetzt) –") }}</option>
+        {% for m in mailboxes %}<option value="{{ m.id }}" {{ 'selected' if block_mailbox_id == m.id | string }}>{{ m.number }} {{ m.name }}</option>{% endfor %}
+      </select></label>
+    <p class="hint">{{ _("Am besten eine eigene Mailbox, z. B. die für anonyme Anrufer. Gesperrte Anrufer landen dort, ohne dass ein Telefon klingelt.") }}</p>
+    <label>{{ _("Ansage für „Kein Anschluss“") }}
+      <select name="block_audio_id">
+        <option value="">{{ _("Töne „Kein Anschluss“ (ohne Annehmen, kostet den Anrufer nichts)") }}</option>
+        {% for f in files %}<option value="{{ f.id }}" {{ 'selected' if block_audio_id == f.id | string }}>{{ _("Eigene Ansage:") }} {{ f.name }}</option>{% endfor %}
+      </select></label>
+    <p class="hint">{{ _('Eigene Ansagen lädst du unter <a href="/ansagen">Ansagen</a> hoch. Sie werden nach dem Annehmen abgespielt.') }}</p>
+    <div><button class="primary">{{ _("Speichern") }}</button></div>
+  </form>
+</section>
+{% endblock %}

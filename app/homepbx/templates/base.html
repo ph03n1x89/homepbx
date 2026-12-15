@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="{{ lang() }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{% block title %}HomePBX{% endblock %} · HomePBX</title>
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/static/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+  <meta name="theme-color" content="#1f6feb">
+  {% block head %}{% endblock %}
+  <script src="/static/theme.js"></script>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+{% if bare %}
+<body class="bare">
+<main class="bare-main">
+  <div class="brand big"><img src="/static/icon.svg" alt="" width="56" height="56">HomePBX</div>
+  {% block bare %}{% endblock %}
+  {% include "_language.html" %}
+</main>
+</body>
+{% else %}
+{% set p = request.url.path %}
+{% macro item(href, label, prefix=None, also=()) -%}
+{%- set active = (p == href if prefix is none else p.startswith(prefix)) or (also and p.startswith(also)) -%}
+<a href="{{ href }}"{% if active %} class="on" aria-current="page"{% endif %}>{{ label }}</a>
+{%- endmacro %}
+<body>
+<a class="skip" href="#inhalt">{{ _("Zum Inhalt springen") }}</a>
+<header class="topbar">
+  <button type="button" class="burger" aria-controls="seitenmenue" aria-expanded="false"><span aria-hidden="true">☰</span> {{ _("Menü") }}</button>
+  <a class="brand" href="{{ '/' if not user or user.is_admin else '/mein-telefon' }}"><img src="/static/icon.svg" alt="" width="26" height="26">HomePBX</a>
+</header>
+<div class="nav-backdrop" aria-hidden="true"></div>
+<aside class="sidebar" id="seitenmenue">
+  <a class="brand" href="{{ '/' if not user or user.is_admin else '/mein-telefon' }}"><img src="/static/icon.svg" alt="" width="26" height="26">HomePBX</a>
+  <nav aria-label="{{ _("Hauptmenü") }}">
+    {% if user and user.extension_id %}{{ item('/mein-telefon', _('Mein Telefon'), '/mein-telefon') }}{% endif %}
+    {% if not user or user.is_admin %}
+    {{ item('/', _('Übersicht')) }}
+    {{ item('/anrufe', _('Anrufliste'), '/anrufe', ('/live', '/statistik')) }}
+    {{ item('/telefonbuch', _('Telefonbuch'), '/telefonbuch', ('/sperrliste',)) }}
+    <div class="nav-group">{{ _("Anschluss") }}</div>
+    {{ item('/leitungen', _('Leitungen & Nummern'), '/leitungen') }}
+    {{ item('/eingehend', _('Eingehende Anrufe'), '/eingehend') }}
+    {{ item('/ausgehend', _('Ausgehende Anrufe'), '/ausgehend') }}
+    <div class="nav-group">{{ _("Geräte") }}</div>
+    {{ item('/telefone', _('Telefone'), '/telefone') }}
+    {{ item('/gruppen', _('Gruppen'), '/gruppen') }}
+    <div class="nav-group">{{ _("Funktionen") }}</div>
+    {{ item('/mailboxen', _('Mailboxen'), '/mailboxen') }}
+    {{ item('/fax', _('Fax'), '/fax') }}
+    {{ item('/sprachmenues', _('Sprachmenüs'), '/sprachmenues') }}
+    {% set bausteine = ('/zeitplaene', '/ansagen', '/externe-ziele') %}
+    <details class="nav-fold"{% if p.startswith(bausteine) %} open{% endif %}>
+      <summary>{{ _("Bausteine") }}</summary>
+      {{ item('/zeitplaene', _('Zeitpläne'), '/zeitplaene') }}
+      {{ item('/ansagen', _('Ansagen'), '/ansagen') }}
+      {{ item('/externe-ziele', _('Externe Ziele'), '/externe-ziele') }}
+    </details>
+    {% set diagnose = ('/protokolle', '/sterncodes') %}
+    <details class="nav-fold"{% if p.startswith(diagnose) %} open{% endif %}>
+      <summary>{{ _("Diagnose") }}</summary>
+      {{ item('/protokolle/erreichbarkeit', _('Erreichbarkeit'), '/protokolle/erreichbarkeit') }}
+      {{ item('/protokolle/sip', _('SIP-Log'), '/protokolle/sip') }}
+      {{ item('/sterncodes', _('Sterncodes & Umleitung'), '/sterncodes') }}
+    </details>
+    {% set system = ('/einstellungen', '/benutzer', '/updates', '/sicherung') %}
+    <details class="nav-fold"{% if p.startswith(system) %} open{% endif %}>
+      <summary>{{ _("System") }}</summary>
+      {{ item('/einstellungen', _('Einstellungen'), '/einstellungen') }}
+      {{ item('/benutzer', _('Benutzer'), '/benutzer') }}
+      {{ item('/updates', _('Updates'), '/updates') }}
+      {{ item('/sicherung', _('Sicherung'), '/sicherung') }}
+    </details>
+    {% elif not user.extension_id %}
+    {{ item('/mein-telefon', _('Mein Telefon'), '/mein-telefon') }}
+    {% endif %}
+  </nav>
+  <div class="side-foot">
+  {% if user %}
+  <div class="who">
+    <a href="/konto"{% if p == '/konto' %} class="on" aria-current="page"{% endif %}><span aria-hidden="true">👤 </span>{{ user.username }}<span class="sr-only"> – {{ _("mein Zugang") }}</span></a>
+    <form method="post" action="/abmelden"><button class="link">{{ _("Abmelden") }}</button></form>
+  </div>
+  {% endif %}
+  <details class="nav-fold look">
+    <summary>{{ _("Darstellung & Sprache") }}</summary>
+    <div class="theme-switch" hidden>
+      <label for="theme-select">{{ _("Darstellung") }}</label>
+      <select id="theme-select">
+        <option value="auto">{{ _("Automatisch (wie das System)") }}</option>
+        <option value="light">{{ _("Hell") }}</option>
+        <option value="dark">{{ _("Dunkel") }}</option>
+      </select>
+    </div>
+    {% include "_language.html" %}
+  </details>
+  </div>
+</aside>
+<div class="page">
+  {% if pending and user and user.is_admin %}
+  <div class="pending" role="status">
+    <span>{{ _("Es gibt Änderungen, die noch nicht aktiv sind.") }}</span>
+    <form method="post" action="/anwenden"><button class="primary">{{ _("Änderungen anwenden") }}</button></form>
+  </div>
+  {% endif %}
+  <main id="inhalt" tabindex="-1">
+    {% if msg %}<p class="flash" role="status">{{ msg }}</p>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+</body>
+{% endif %}
+</html>

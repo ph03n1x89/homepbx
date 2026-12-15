@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ f.name if f else _('Neues Fax-Ziel') }}{% endblock %}
+{% block content %}
+<h1>{{ f.name if f else _('Neues Fax-Ziel') }}</h1>
+<form method="post" action="{{ '/fax/%d' % f.id if f else '/fax' }}" class="card">
+  <label>{{ _("Name") }} <input name="name" value="{{ f.name if f else '' }}" placeholder="{{ _('z. B. Fax Büro') }}" required></label>
+  <label>{{ _("E-Mail für empfangene Faxe") }} <input type="email" name="email" value="{{ f.email if f else '' }}" placeholder="{{ _('name@example.de') }}" required></label>
+  <div class="actions"><button class="primary">{{ _("Speichern") }}</button><a class="button" href="/fax">{{ _("Abbrechen") }}</a></div>
+</form>
+{% if f %}<form method="post" action="/fax/{{ f.id }}/loeschen" class="danger-zone"><button class="danger">{{ _("Fax-Ziel löschen") }}</button></form>{% endif %}
+{% endblock %}
